@@ -193,6 +193,21 @@ h1,h2,h3{font-family:'Oswald',sans-serif;font-weight:700;color:var(--brand);text
 @media(max-width:640px){.foot-bottom .wrap{flex-direction:column;gap:8px;text-align:center}}
 
 /* Sticky mobile CTA */
+.paycard{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:40px;box-shadow:var(--shadow-lg)}
+@media(max-width:820px){.paycard{grid-template-columns:1fr;padding:28px}}
+.paylist{list-style:none;display:grid;gap:11px;margin-bottom:22px}
+.paylist li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:#333}
+.paylist li .ico{flex-shrink:0;width:20px;height:20px;border-radius:50%;background:#1aa35c;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin-top:1px}
+.trustrow{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);font-weight:600}
+.paymock{display:flex;justify-content:center}
+.paymockcard{background:linear-gradient(160deg,#fff,#f7f5f0);border:1px solid var(--line);border-radius:18px;padding:22px;width:100%;max-width:300px;box-shadow:var(--shadow-lg)}
+.pmtop{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:14px;text-transform:uppercase;letter-spacing:.03em}
+.pmlive{color:#1aa35c}
+.pmrow{display:flex;justify-content:space-between;font-size:14px;color:#333;padding:5px 0}
+.pmdivider{height:1px;background:var(--line);margin:8px 0}
+.pmtotal{font-weight:700;color:var(--ink);font-size:16px}
+.pmsplit{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);background:#f3f1ec;border-radius:10px;padding:8px 10px;margin:12px 0}
+.pmbtn{width:100%;background:linear-gradient(135deg,#ed7328,#d85f17);color:#fff;border:none;padding:13px;border-radius:12px;font-weight:700;font-size:14px;cursor:default;box-shadow:0 10px 22px -10px rgba(237,115,40,.55)}
 .stickycta{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px -16px rgba(0,0,0,.25);padding:12px 16px;display:none;align-items:center;justify-content:space-between;gap:12px;transform:translateY(100%);transition:transform .3s ease}
 .stickycta.show{transform:translateY(0)}
 .stickycta b{font-size:13.5px}
@@ -298,6 +313,43 @@ h1,h2,h3{font-family:'Oswald',sans-serif;font-weight:700;color:var(--brand);text
     <div class="fcard"><div class="icowrap"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></div><h3>Yönetim paneli &amp; raporlar</h3><p>Ciro, ürün bazlı satış, masa doluluğu ve saatlik yoğunluk. Menü ve fiyat yönetimi tek yerden.</p></div>
     <div class="fcard"><div class="icowrap"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v6h6"/><path d="M4 22h14a2 2 0 0 0 2-2V8l-6-6H6a2 2 0 0 0-2 2v4"/><path d="M2 15h10M9 18l3-3-3-3"/></svg></div><h3>Online ödeme &amp; hesap bölme</h3><p>Masadan güvenli online ödeme, eşit ya da ürün bazlı hesap bölme ve iade işlemleri tek akışta.</p></div>
     <div class="fcard"><div class="icowrap"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg></div><h3>Çok şubeli yapı</h3><p>Her şubenin menüsü, fiyatı ve raporu ayrı yönetilir; sahibi tümünü tek panelden görür.</p></div>
+    <div class="fcard"><div class="icowrap"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div><h3>Tedarikçi yönetimi &amp; fiyat karşılaştırma</h3><p>Tedarikçi tekliflerini ve ürün fiyatlarını karşılaştırın, en uygun kaynağı panelden seçin.</p></div>
+    <div class="fcard"><div class="icowrap"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><h3>Happy Hour dinamik fiyatlandırma</h3><p>Belirlediğiniz saat aralığında seçili ürünlere otomatik indirim uygulanır, menüde canlı yansır.</p></div>
+    <div class="fcard"><div class="icowrap"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20.91 8.84 8.56 21.19a1.93 1.93 0 0 1-2.73 0L3.84 19.2a1.93 1.93 0 0 1 0-2.73L16.19 4.11"/><path d="m18 6-2.5-2.5"/><path d="m5 14 2.5 2.5"/></svg></div><h3>Stok takibi</h3><p>Ürün bazlı stok seviyeleri izlenir; "son porsiyon" ve tükenen ürünler otomatik menüden işaretlenir.</p></div>
+    <div class="fcard"><div class="icowrap"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div><h3>Muhasebe &amp; kâr raporu</h3><p>Maliyet, satış ve kâr marjı ürün bazında hesaplanır; gün/ay sonu muhasebe raporları tek tıkla alınır.</p></div>
+  </div>
+</div></section>
+
+<section class="blk" id="odeme"><div class="wrap">
+  <div class="paycard reveal">
+    <div class="paycopy">
+      <span class="eyebrow" style="text-align:left">Online Ödeme</span>
+      <h2 style="text-align:left">Masadan güvenli ödeme, saniyeler içinde</h2>
+      <p style="color:var(--muted);font-size:15px;margin-bottom:20px">Müşteriniz hesabı masadan kapatır, siz kasada beklemezsiniz. Tek kişi öder, hesap eşit ya da ürün bazlı bölünür — iade gerekirse tek tıkla yapılır.</p>
+      <ul class="paylist">
+        <li><span class="ico">✓</span> Masadan online kart ödemesi, kasaya gerek kalmadan</li>
+        <li><span class="ico">✓</span> Hesabı eşit ya da sipariş edilen ürüne göre bölme</li>
+        <li><span class="ico">✓</span> Tek tıkla iade ve iptal işlemleri</li>
+        <li><span class="ico">✓</span> Her ödeme otomatik olarak günlük raporda görünür</li>
+      </ul>
+      <div class="trustrow">
+        <span>🔒 SSL korumalı</span>
+        <span>🧾 Otomatik fiş</span>
+        <span>🛡️ KVKK uyumlu</span>
+      </div>
+    </div>
+    <div class="paymock">
+      <div class="paymockcard">
+        <div class="pmtop"><span>Masa 12 — Hesap</span><span class="pmlive">🔒 Güvenli</span></div>
+        <div class="pmrow"><span>Izgara Tabağı</span><b>₺220</b></div>
+        <div class="pmrow"><span>Ayran x2</span><b>₺60</b></div>
+        <div class="pmrow"><span>Tatlı</span><b>₺90</b></div>
+        <div class="pmdivider"></div>
+        <div class="pmrow pmtotal"><span>Toplam</span><b>₺370</b></div>
+        <div class="pmsplit"><span>👥 Hesap bölme</span><span>2 kişi · ₺185</span></div>
+        <button class="pmbtn" type="button">💳 Güvenle Öde</button>
+      </div>
+    </div>
   </div>
 </div></section>
 
