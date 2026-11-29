@@ -91,9 +91,13 @@ header.hero{padding:88px 0 46px;text-align:center;position:relative;overflow:hid
 .chip{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.05em;font-weight:700;color:var(--accent2);padding:8px 18px;border-radius:999px;background:rgba(237,115,40,.12);margin-bottom:24px;box-shadow:0 1px 0 rgba(255,255,255,.4) inset}
 .chip .dot{width:7px;height:7px;border-radius:50%;background:#1aa35c;box-shadow:0 0 0 0 rgba(26,163,92,.5);animation:pulse 1.6s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(26,163,92,.5)}70%{box-shadow:0 0 0 8px rgba(26,163,92,0)}100%{box-shadow:0 0 0 0 rgba(26,163,92,0)}}
-header.hero h1{font-size:clamp(32px,5.8vw,58px);line-height:1.06;margin-bottom:20px;max-width:860px;margin-inline:auto;letter-spacing:-.01em}
-header.hero h1 .hl{position:relative;color:var(--accent2);display:inline-block}
-header.hero p.lead{font-size:clamp(16px,2.2vw,19.5px);color:var(--muted);max-width:640px;margin:0 auto 34px}
+header.hero h1{font-family:'Oswald',sans-serif;font-weight:600;text-transform:none;letter-spacing:-.015em;font-size:clamp(34px,6vw,62px);line-height:1.12;margin-bottom:22px;max-width:760px;margin-inline:auto;color:var(--ink)}
+header.hero h1 .hl{position:relative;display:inline-block;background:linear-gradient(135deg,#ed7328,#d4480f);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic}
+header.hero h1 .hl::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.04em;height:.14em;background:rgba(237,115,40,.22);border-radius:4px;z-index:-1}
+header.hero p.lead{font-size:clamp(16.5px,2.1vw,20px);color:var(--muted);max-width:580px;margin:0 auto 22px;font-weight:450}
+.leadpoints{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;margin:0 auto 32px}
+.leadpoints span{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:var(--brand)}
+.leadpoints .ico{width:16px;height:16px;color:#1aa35c;flex-shrink:0}
 .cta{display:inline-flex;gap:14px;flex-wrap:wrap;justify-content:center}
 .cta a{text-decoration:none;font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.06em;font-size:13.5px;padding:17px 34px;border-radius:32px;transition:transform .18s ease,box-shadow .18s ease;position:relative}
 .cta .p{background:linear-gradient(135deg,#ed7328,#d85f17);color:#fff;box-shadow:0 14px 30px -10px rgba(237,115,40,.55)}
@@ -232,8 +236,13 @@ h1,h2,h3{font-family:'Oswald',sans-serif;font-weight:700;color:var(--brand);text
   <div class="aurora"></div>
   <div class="wrap">
     <span class="chip"><span class="dot"></span> Restoranlar İçin Temassız Sipariş Sistemi</span>
-    <h1>Masadan Mutfağa, <span class="hl">Saniyeler</span> İçinde</h1>
-    <p class="lead">Müşteriniz masadaki NFC etiketini okutur veya QR kodu tarar, menüden seçip sipariş gönderir — siz siparişi anında mutfak ekranınızda görürsünüz. Garson çağırma, sipariş hataları ve uzun bekleme süreleri tarihe karışır.</p>
+    <h1>Masadan mutfağa,<br><span class="hl">saniyeler</span> içinde.</h1>
+    <p class="lead">Müşteriniz masadaki NFC etiketini okutur ya da QR kodu tarar; siparişi anında mutfak ekranınızda görürsünüz.</p>
+    <div class="leadpoints">
+      <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Garson çağırma yok</span>
+      <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Sipariş hatası yok</span>
+      <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Uzun bekleme yok</span>
+    </div>
     <div class="cta">
       <a class="p" href="#iletisim">Ücretsiz Demo Talep Et →</a>
       <a class="s" href="#nasil">Nasıl Çalışır?</a>
