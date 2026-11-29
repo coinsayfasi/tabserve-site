@@ -1,11 +1,11 @@
 {
-  "name": "Tabserve — Travel & Rental Apps",
-  "short_name": "Tabserve",
-  "description": "Practical travel, packing and landlord guides + the apps that turn them into action.",
+  "name": "TabServe — Temassız Sipariş Sistemi",
+  "short_name": "TabServe",
+  "description": "Restoranlar için NFC/QR tabanlı temassız sipariş ve yönetim sistemi.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#fbfaf7",
-  "theme_color": "#2f6bff",
+  "background_color": "#fbf9f6",
+  "theme_color": "#234386",
   "icons": [
     {
       "src": "/favicon-32x32.png",
