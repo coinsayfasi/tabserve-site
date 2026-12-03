@@ -49,6 +49,13 @@ a{color:var(--accent);text-decoration:none}
 .foot-bottom{border-top:1px solid var(--line)}
 .foot-bottom .wrap{display:flex;justify-content:space-between;padding:18px 22px;font-size:13px;color:var(--muted);max-width:1080px;margin:0 auto}
 @media(max-width:640px){.foot-bottom .wrap{flex-direction:column;gap:8px;text-align:center}}
+.ekip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:14px 0 6px}
+@media(max-width:600px){.ekip{grid-template-columns:1fr}}
+.ekip-kart{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+.ekip-kart img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:center 20%;flex-shrink:0}
+.ekip-kart h3{font-size:15.5px;line-height:1.3;margin:0 0 2px;color:var(--ink)}
+.ekip-kart p{font-size:13.5px!important;color:var(--muted)!important;line-height:1.45;margin:0}
+.ekip-kart .rol{color:var(--accent2)!important;font-weight:600;font-size:12.5px!important;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
 </style>
 <script src="/assets/analytics.js?v=3" defer></script>
 </head>
@@ -62,7 +69,16 @@ a{color:var(--accent);text-decoration:none}
   <h1>Hakkımızda</h1>
   <p class="meta">TabServe'in hikâyesi ve misyonu</p>
 
-  <p><strong>TabServe</strong>, restoranlar için NFC/QR tabanlı temassız sipariş ve yönetim sistemi geliştiren, Aycan Merve Güneş tarafından kurulmuş bağımsız bir yazılım girişimidir.</p>
+  <p><strong>TabServe</strong>, restoranlar için NFC/QR tabanlı temassız sipariş ve yönetim sistemi geliştiren, kadın girişimci Aycan Merve Güneş tarafından kurulmuş bir yazılım girişimidir. Ürünü, üç akademisyenin danışmanlığında; sahadaki restoran deneyimini akademik bilgiyle birleştirerek geliştiriyoruz.</p>
+
+  <h2>Ekip ve rehberlerimiz</h2>
+  <p>Restoran sahasından gelen deneyimi; gastronomi pazarlaması, veri bilimi ve sosyal bilimler alanındaki akademik rehberlikle aynı masada buluşturuyoruz.</p>
+  <div class="ekip">
+    <div class="ekip-kart"><img src="/assets/ekip/aycan-merve-gunes.jpg" alt="TabServe kurucusu Aycan Merve Güneş" width="72" height="72" loading="lazy"><div><p class="rol">Kurucu</p><h3>Aycan Merve Güneş</h3><p>Satış &amp; pazarlama · restoran sahasında satış ve servis deneyimi</p></div></div>
+    <div class="ekip-kart"><img src="/assets/ekip/zuhrem-yaman.jpg" alt="Doç. Dr. Zührem Yaman" width="72" height="72" loading="lazy"><div><p class="rol">Akademik danışman</p><h3>Doç. Dr. Zührem Yaman</h3><p>Selçuk Üniversitesi · Gastronomi ve pazarlama, tüketici davranışı</p></div></div>
+    <div class="ekip-kart"><img src="/assets/ekip/elmas-akin-altinci.jpg" alt="Arş. Gör. Dr. Elmas Akın Altıncı" width="72" height="72" loading="lazy"><div><p class="rol">Akademik danışman</p><h3>Arş. Gör. Dr. Elmas Akın Altıncı</h3><p>Ankara Yıldırım Beyazıt Üniversitesi · Sosyal hizmet, saha araştırması ve etik süreçler</p></div></div>
+    <div class="ekip-kart"><img src="/assets/ekip/demet-akarcay-ulutas.jpg" alt="Doç. Dr. Demet Akarçay Ulutaş" width="72" height="72" loading="lazy"><div><p class="rol">Akademik danışman</p><h3>Doç. Dr. Demet Akarçay Ulutaş</h3><p>Veri bilimi ve iş zekâsı · KVKK uyumlu raporlama ve veri süreçleri</p></div></div>
+  </div>
 
   <h2>Neden TabServe</h2>
   <p>Restoran işletmek, yoğun saatlerde doğru siparişi doğru masaya zamanında ulaştırmakla ilgilidir. TabServe, müşterinin masadan verdiği siparişi anında mutfağa ve kasaya taşıyarak kağıt fiş, yanlış not ve uzun bekleme sürelerini ortadan kaldırır.</p>
