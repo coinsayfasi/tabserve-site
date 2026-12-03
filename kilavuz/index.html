@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel Kılavuzu — TabServe</title>
+<meta name="description" content="TabServe yönetim panelindeki her bölümün ne işe yaradığını ve nasıl kullanıldığını anlatan, ekran görüntülü kılavuz.">
+<link rel="canonical" href="https://www.tabserve.com.tr/kilavuz/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TabServe Panel Kılavuzu">
+<meta property="og:description" content="Yönetim panelindeki her bölüm, ekran görüntüleriyle ve adım adım.">
+<meta property="og:url" content="https://www.tabserve.com.tr/kilavuz/">
+<meta property="og:image" content="https://www.tabserve.com.tr/assets/tabserve-og-v2.png">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/oswald-700.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter.woff2" crossorigin>
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/inter.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/inter-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/oswald-700.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/oswald-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--bg:#fbf9f6;--card:#fff;--ink:#1a1a1a;--muted:#5b5b5b;--brand:#234386;--accent2:#ed7328;--ok:#0f5132;--line:rgba(0,0,0,.1);--shadow:0 8px 24px rgba(0,0,0,.06)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--brand);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+nav.ust{position:sticky;top:0;z-index:40;background:rgba(251,249,246,.92);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+nav.ust .nwrap{max-width:1080px;margin:0 auto;padding:0 22px;display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--ink);text-decoration:none;font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.logo img{width:30px;height:30px;border-radius:9px}
+.nav-links a{color:var(--muted);font-size:14.5px;font-weight:600;margin-left:22px}
+.nav-links a:hover{color:var(--ink)}
+@media(max-width:560px){.nav-links a:not(.cta){display:none}}
+.nav-links .cta{color:#fff;background:var(--accent2);padding:8px 14px;border-radius:999px}
+h1,h2,.fh{font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.hero{padding:44px 0 10px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:14px}
+.crumb a{color:var(--muted)}
+.hero h1{font-size:clamp(30px,5vw,44px);color:var(--brand);line-height:1.15}
+.hero p{color:var(--muted);font-size:17px;max-width:680px;margin-top:10px}
+.onemli{display:flex;gap:14px;align-items:flex-start;background:#fff4e8;border:1.5px solid rgba(237,115,40,.55);border-radius:16px;padding:18px 20px;margin:26px 0 8px}
+.onemli .ik{flex:0 0 40px;height:40px;border-radius:12px;background:var(--accent2);color:#fff;display:grid;place-items:center;font-size:20px}
+.onemli b{color:#9a3d06}
+.onemli p{font-size:15px;color:#3b2a1d}
+.icindekiler{margin:26px 0 6px;display:flex;flex-wrap:wrap;gap:8px}
+.icindekiler a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;color:var(--ink)}
+.icindekiler a:hover{border-color:var(--brand);color:var(--brand)}
+section{padding-top:34px}
+section > h2{font-size:24px;color:var(--brand);display:flex;align-items:center;gap:10px}
+section > h2 .sayi{font-family:'Inter',sans-serif;font-size:12px;font-weight:700;letter-spacing:0;text-transform:none;background:rgba(35,67,134,.1);color:var(--brand);border-radius:999px;padding:2px 9px}
+.alt{color:var(--muted);margin:4px 0 16px}
+.adimlar{counter-reset:a;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.adimlar li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 58px;position:relative;box-shadow:var(--shadow)}
+.adimlar li::before{counter-increment:a;content:counter(a);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--accent2);color:#fff;font-weight:800;display:grid;place-items:center}
+.adimlar b{display:block}
+.adimlar span{color:var(--muted);font-size:14.5px}
+.izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.kart{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.kart .gorsel{display:block;background:#eef0f3;border-bottom:1px solid var(--line)}
+.kart .gorsel img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top left;display:block}
+.kart .ic{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
+.kart h3{font-size:17px;line-height:1.3}
+.kart .ne{font-size:14.5px;color:#2b2b2b}
+.kart ol{padding-left:18px;font-size:14px;color:#3f3f3f}
+.kart ol li{margin:2px 0}
+.etiket{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ornek{font-size:13.5px;border-radius:10px;padding:9px 11px;background:rgba(35,67,134,.06);color:#22314f;border-left:3px solid var(--brand)}
+.ornek b{color:var(--brand)}
+.indir{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:var(--brand);color:#fff;font-weight:700;padding:10px 18px;border-radius:999px;font-size:14.5px}
+.kutu{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow)}
+.kutu h3{font-size:17px;margin-bottom:8px}
+.kutu table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.kutu td,.kutu th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
+.kutu th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.tablo-sar{overflow-x:auto}
+.ipucu,.not{font-size:13.5px;border-radius:10px;padding:8px 10px}
+.ipucu{background:rgba(15,81,50,.07);color:var(--ok)}
+.not{background:rgba(237,115,40,.09);color:#8a3a06}
+.son{margin:44px 0 0;background:var(--brand);color:#fff;border-radius:18px;padding:26px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.son h2{font-size:22px;color:#fff}
+.son p{opacity:.9}
+.son a{background:var(--accent2);color:#fff;font-weight:700;padding:11px 20px;border-radius:999px}
+.site-footer{margin-top:60px;border-top:1px solid var(--line);background:#fff}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:32px;padding:44px 22px 30px;max-width:1080px;margin:0 auto}
+@media(max-width:640px){.foot-grid{grid-template-columns:1fr 1fr}}
+.foot-col a{display:block;color:var(--muted);font-size:14px;margin-bottom:11px}
+.foot-brand p{color:var(--muted);font-size:14px;margin-top:12px;max-width:280px}
+.fh{font-size:12.5px;letter-spacing:.1em;color:var(--ink);margin-bottom:14px}
+.foot-bottom{border-top:1px solid var(--line)}
+.foot-bottom .wrap{display:flex;justify-content:space-between;padding:18px 22px;font-size:13px;color:var(--muted)}
+@media(max-width:640px){.foot-bottom .wrap{flex-direction:column;gap:8px;text-align:center}}
+@media print{nav.ust,.icindekiler,.son,.site-footer,.indir{display:none}body{background:#fff}.kart,.adimlar li,.kutu{break-inside:avoid;box-shadow:none !important}.onemli,.kutu,.adimlar li{break-inside:avoid}.izgara{grid-template-columns:repeat(2,1fr)}}
+</style>
+<script src="/assets/analytics.js?v=3" defer></script>
+</head>
+<body>
+<nav class="ust"><div class="nwrap">
+  <a class="logo" href="/"><img src="/assets/logo.svg" alt="TabServe">TabServe</a>
+  <div class="nav-links"><a href="/#ozellikler">Özellikler</a><a href="/#nasil">Nasıl Çalışır</a><a class="cta" href="/#iletisim">Demo Talep Et</a></div>
+</div></nav>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="crumb"><a href="/">Ana Sayfa</a> › Panel Kılavuzu</div>
+    <h1>Panel Kılavuzu</h1>
+    <p>TabServe yönetim panelindeki her bölümün ne işe yaradığı, nasıl kullanıldığı ve gerçek hayattan örnekleri. Bölümler, paneldeki sol menüyle aynı sırada.</p>
+    <a class="indir" href="/kilavuz/TabServe-Panel-Kilavuzu.pdf" download>⬇ PDF olarak indir</a>
+  </header>
+
+  <div class="onemli">
+    <div class="ik" aria-hidden="true">🔒</div>
+    <p><b>Misafirleriniz menüye yalnızca masadan ulaşır.</b> Ya masadaki QR kodu okutup PIN'i girer ya da telefonunu masadaki NFC etiketine yaklaştırır. Menünün herkese açık bir linki yoktur, bu yüzden masada olmayan biri sipariş veremez. PIN'i "Masa QR &amp; NFC" bölümünden istediğiniz an yenileyebilirsiniz; eski PIN hemen geçersiz olur.</p>
+  </div>
+
+  <div class="icindekiler" aria-label="İçindekiler">
+    <a href="#baslangic">İlk gün</a><a href="#bugun">Bugün</a><a href="#menu">Menü &amp; Kampanya</a><a href="#kasa">Kasa &amp; Finans</a><a href="#ekip">Ekip &amp; Bildirimler</a><a href="#ekranlar">Ekranlar &amp; Yazıcı</a><a href="#sube">Şube &amp; Ayarlar</a><a href="#tedarikci">Tedarikçi</a><a href="#tedarikci-paneli">Tedarikçiye panel açma</a>
+  </div>
+
+  <section id="baslangic">
+    <h2>İlk gün: 6 adımda hazır</h2>
+    <p class="alt">Bu sırayla ilerlerseniz aynı gün sipariş almaya başlarsınız.</p>
+    <ol class="adimlar">
+      <li><b>Şube Profili</b><span>Adresinizi, telefonunuzu, KDV oranınızı ve logonuzu girin.</span></li>
+      <li><b>Menü ve fiyatlar</b><span>Ürünlerinizi, fiyatlarınızı ve fotoğraflarınızı ekleyin; her ürünün mutfağa mı bara mı gideceğini seçin.</span></li>
+      <li><b>Masa QR kartları</b><span>Renginizi seçin, kartları yazdırıp masalara koyun.</span></li>
+      <li><b>Mutfak ve bar ekranı</b><span>Mutfaktaki ve bardaki tablet ya da TV'de tam ekranı açık bırakın.</span></li>
+      <li><b>Telegram</b><span>Garsonlarınızı ekleyin; yeni siparişler, garson çağrıları ve "ürün hazır" haberleri telefonlarına gelsin.</span></li>
+      <li><b>Deneme siparişi</b><span>Bir masanın QR'ını okutup sipariş verin; ekranlara ve panele düştüğünü görün.</span></li>
+    </ol>
+  </section>
+
+  <section id="bugun">
+    <h2>Bugün <span class="sayi">4 bölüm</span></h2>
+    <p class="alt">Günün işleyişini anlık takip ettiğiniz ekranlar.</p>
+    <div class="izgara">
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/dashboard.jpg"><img src="/assets/kilavuz/dashboard.jpg" alt="Dashboard ekranı" loading="lazy"></a><div class="ic">
+        <h3>Dashboard</h3>
+        <p class="ne">Panele girince ilk gördüğünüz özet. Bugünkü ciro, sipariş sayısı, ortalama teslim süresi, kâr, açık siparişler, en çok satanlar ve azalan stoklar.</p>
+        <p class="ipucu">Üstteki "Bugün / Dün" ve "Bu Ay" düğmeleriyle karşılaştırma yapın.</p>
+        <p class="ornek"><b>Örnek:</b> Saat 15:00'te ciro 1.990 TL, dün aynı saatte 1.000 TL ise kartta "+%99 Dün" yazar. Ortalama teslim süresi yükseliyorsa mutfak yoğun demektir.</p></div></article>
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/siparis-loglari.jpg"><img src="/assets/kilavuz/siparis-loglari.jpg" alt="Sipariş Logları ekranı" loading="lazy"></a><div class="ic">
+        <h3>Sipariş Logları</h3>
+        <p class="ne">Verilmiş bütün siparişlerin geçmişi.</p>
+        <ol><li>Tarih ve masa seçip "Filtrele"ye basın.</li><li>Alttaki kutuda günün toplam cirosunu ve en çok satanları görün.</li></ol>
+        <p class="ornek"><b>Örnek:</b> Dün akşam Masa 5'in hesabında itiraz mı var? Dünün tarihini ve Masa 5'i seçip "Filtrele"ye basın; hangi ürünün kaçta sipariş edildiği görünür.</p></div></article>
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/aktif-siparisler.jpg"><img src="/assets/kilavuz/aktif-siparisler.jpg" alt="Aktif Siparişler ekranı" loading="lazy"></a><div class="ic">
+        <h3>Aktif Siparişler</h3>
+        <p class="ne">Şu an açık olan siparişler ve garson çağrıları, masa masa. Gelen her şeyi buradan takip edersiniz; sayfa kendini yeniler.</p>
+        <ol><li>Siparişin durumunu seçin: Beklemede, Hazırlanıyor, Hazır, Teslim ya da İptal.</li><li>Hesap ödenince ödeme yöntemini seçip "Tamamla"ya basın.</li><li>Garson çağrısını "Görüldü" ile kapatın.</li></ol>
+        <p class="ornek"><b>Örnek:</b> Masa 4 iki ayran ve bir lahmacun ister. Kart "Beklemede" düşer. Mutfak hazırlamaya başlayınca "Hazırlanıyor", garson masaya götürünce "Teslim" olur. Misafir nakit öderse "Nakit" seçip "Tamamla"ya basarsınız; ödeme kasaya işlenir.</p></div></article>
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/rezervasyonlar.jpg"><img src="/assets/kilavuz/rezervasyonlar.jpg" alt="Rezervasyonlar ekranı" loading="lazy"></a><div class="ic">
+        <h3>Rezervasyonlar</h3>
+        <p class="ne">Rezervasyon defteriniz.</p>
+        <ol><li>"Yeni Rezervasyon" ile kayıt ekleyin.</li><li>Misafir gelince durumu "Masada", bitince "Tamamlandı" yapın. Gelmeyenleri "Gelmedi" olarak işaretleyin.</li></ol>
+        <p class="ornek"><b>Örnek:</b> Cumartesi 10:00'a 6 kişilik kahvaltı rezervasyonu girersiniz; misafirler gelince "Masada" yaparsınız. Ay sonunda kaç rezervasyonun gelmediğini bu listeden görürsünüz.</p></div></article>
+    </div>
+  </section>
+
+  <section id="menu">
+    <h2>Menü &amp; Kampanya <span class="sayi">6 bölüm</span></h2>
+    <p class="alt">Menünüzü, fiyatlarınızı ve kampanyalarınızı yönettiğiniz yer.</p>
+    <div class="izgara">
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/menu-duzenle.jpg"><img src="/assets/kilavuz/menu-duzenle.jpg" alt="Menü Düzenle ekranı" loading="lazy"></a><div class="ic">
+        <h3>Menü Düzenle</h3>
+        <p class="ne">Ürünlerinizi, kategorilerinizi ve fotoğraflarınızı eklediğiniz yer.</p>
+        <ol><li>"Ürünler &amp; Görseller"den ürün ekleyin ya da düzenleyin.</li><li>"Menüyü Çevir"e basın; menünüz İngilizce, Arapça ve Rusçaya otomatik çevrilir.</li><li>İsterseniz dolar ve euro kurunu girin; yabancı misafir fiyatın yaklaşık karşılığını görür.</li></ol>
+        <p class="ornek"><b>Örnek:</b> "Serpme kahvaltı" yazarsınız; İngilizce seçen misafir "Turkish breakfast spread" görür. Kur 1 USD = 34 TL ise 680 TL'lik ürünün yanında yaklaşık 20 USD yazar. Ödeme yine TL alınır.</p></div></article>
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/stok-fiyat.jpg"><img src="/assets/kilavuz/stok-fiyat.jpg" alt="Stok ve Fiyat ekranı" loading="lazy"></a><div class="ic">
+        <h3>Stok &amp; Fiyat</h3>
+        <p class="ne">Her ürünün fiyatı, stoğu, maliyeti, kalorisi ve içeriği tek tabloda.</p>
+        <ol><li>Fiyat ve stok miktarını girin; azaldığında uyarı almak için limit belirleyin.</li><li>Ürünün mutfağa mı bara mı gideceğini seçin.</li><li>Öne çıkarmak istediğiniz ürünleri "Önerilen" yapın.</li></ol>
+        <p class="ipucu">Stok bitince ürün menüde otomatik "Tükendi" görünür.</p>
+        <p class="ornek"><b>Örnek:</b> Cheesecake stoğuna 12, uyarı limitine 3 yazarsınız. Her satışta stok düşer; 3'e inince panelde stok uyarısı çıkar, 0 olunca menüde "Tükendi" görünür ve sipariş alınmaz. Ayranı "bar" seçerseniz ayran siparişi mutfağa değil bar ekranına düşer.</p></div></article>
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/surdurulebilirlik.jpg"><img src="/assets/kilavuz/surdurulebilirlik.jpg" alt="Sürdürülebilirlik ekranı" loading="lazy"></a><div class="ic">
+        <h3>Sürdürülebilirlik</h3>
+        <p class="ne">Her ürününüzün karbon ayak izi, malzemelerine göre otomatik hesaplanır. Misafir bu bilgiyi ürün detayında görür.</p>
+        <p class="ornek"><b>Örnek:</b> Adana kebabın karbon ayak izi etin miktarına göre hesaplanır; misafir ürün detayında bu değeri görür. Çevreye duyarlı misafirler için güçlü bir mesajdır.</p></div></article>
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/kampanya-banner.jpg"><img src="/assets/kilavuz/kampanya-banner.jpg" alt="Kampanya Banner ekranı" loading="lazy"></a><div class="ic">
+        <h3>Kampanya Banner</h3>
+        <p class="ne">Menünün en üstünde kampanya duyurusu ya da <b>reklam alanı</b>. Kendi kampanyanızı duyurabilir, anlaşmalı markaların reklamını göstererek ek gelir de elde edebilirsiniz.</p>
+        <ol><li>Başlık ve mesajı yazın.</li><li>"Şerit" (üstte kayan yazı) ya da "Popup" (ekranın ortasında pencere) seçin.</li><li>İsterseniz başlangıç ve bitiş tarihi verin; kampanya o tarihlerde kendiliğinden açılıp kapanır.</li></ol>
+        <p class="not">Görsel eklemek için resmin internet adresini (https://… ile başlayan) yapıştırın.</p>
+        <p class="ornek"><b>Örnek:</b> "Hafta içi 15:00-17:00 arası tüm kahvelerde %20 indirim" yazıp popup seçersiniz; misafir menüyü açınca bu duyuruyu görür. Bitiş tarihine pazar 23:59 girerseniz kampanya kendiliğinden kalkar.</p>
+        <p class="ornek"><b>Reklam örneği:</b> Çalıştığınız kahve markasıyla anlaşırsınız; markanın görseli ve "Yeni soğuk kahve serisi" mesajı bir ay boyunca menünüzün üstünde şerit olarak döner. Butonu markanın sayfasına yönlendirebilirsiniz.</p></div></article>
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/happy-hour.jpg"><img src="/assets/kilavuz/happy-hour.jpg" alt="Happy Hour ekranı" loading="lazy"></a><div class="ic">
+        <h3>Happy Hour</h3>
+        <p class="ne">Belirlediğiniz saatlerde otomatik indirim.</p>
+        <ol><li>Ürünü, indirim oranını ve saat aralığını girip kaydedin.</li><li>Bütün bir kategoriye uygulamak için "Toplu Happy Hour Ayarı"nı kullanın.</li></ol>
+        <p class="ipucu">İndirimdeki ürünler menüde en üstte gösterilir.</p>
+        <p class="ornek"><b>Örnek:</b> Türk kahvesine 14:00-17:00 arası %20 tanımlarsınız. 100 TL'lik kahve bu saatlerde menüde otomatik 80 TL görünür, saat 17:00'de eski fiyatına döner.</p></div></article>
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/hava-onerileri.jpg"><img src="/assets/kilavuz/hava-onerileri.jpg" alt="Hava Önerileri ekranı" loading="lazy"></a><div class="ic">
+        <h3>Hava Önerileri</h3>
+        <p class="ne">Hava durumuna göre menüde öneri mesajı. Örneğin soğukta "Sıcak içeceklerimizi deneyin", sıcakta serinletici içecekler.</p>
+        <ol><li>"Yeni Öneri"ye basın, sıcaklık aralığını ve mesajı yazın.</li></ol>
+        <p class="ornek"><b>Örnek:</b> 25-40°C için "Serinletici limonatamızı denediniz mi? 🍋" yazarsınız. Hava 31°C olduğunda menüyü açan misafir bu mesajı görür.</p></div></article>
+    </div>
+  </section>
+
+  <section id="kasa">
+    <h2>Kasa &amp; Finans <span class="sayi">7 bölüm</span></h2>
+    <p class="alt">Kasanızı, nakdinizi ve kârınızı takip ettiğiniz yer.</p>
+    <div class="izgara">
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/nakit-kontrol.jpg"><img src="/assets/kilavuz/nakit-kontrol.jpg" alt="Nakit Kontrol ekranı" loading="lazy"></a><div class="ic">
+        <h3>Nakit Kontrol</h3>
+        <p class="ne">Kasanızın günlük özeti: açık kasalar, bekleyen nakit ödemeler ve dikkat edilmesi gereken farklar.</p>
+        <p class="ornek"><b>Örnek:</b> Kasayı açmadan alınan bir nakit ödeme "Bekleyen Nakit Kayıtları" kutusunda görünür; "Kasa Aç (Otomatik Aktar)" ile açtığınız kasaya işlenir.</p></div></article>
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/kasa-acilis.jpg"><img src="/assets/kilavuz/kasa-acilis.jpg" alt="Kasa Açılış ekranı" loading="lazy"></a><div class="ic">
+        <h3>Kasa Açılış</h3>
+        <p class="ne">Güne başlarken kasayı açarsınız.</p>
+        <ol><li>Kasayı seçin, içindeki başlangıç parasını yazın ve "Kasayı Aç"a basın.</li></ol>
+        <p class="ornek"><b>Örnek:</b> Sabah çekmecede 500 TL bozuk para var: "Ana Kasa"yı seçip 500 yazarsınız. Akşamki hesap bu tutardan başlar.</p></div></article>
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/kasa-kapanis.jpg"><img src="/assets/kilavuz/kasa-kapanis.jpg" alt="Kasa Kapanış ekranı" loading="lazy"></a><div class="ic">
+        <h3>Kasa Kapanış</h3>
+        <p class="ne">Gün sonunda kasayı kapatırsınız.</p>
+        <ol><li>Kasadaki parayı sayıp tutarı yazın.</li><li>Sistem olması gereken tutarla karşılaştırır, fark varsa gösterir.</li></ol>
+        <p class="ornek"><b>Örnek:</b> Aşağıdaki "Kasa nasıl işler?" kutusunda adım adım anlatıldı.</p></div></article>
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/anomaliler.jpg"><img src="/assets/kilavuz/anomaliler.jpg" alt="Anomaliler ekranı" loading="lazy"></a><div class="ic">
+        <h3>Anomaliler</h3>
+        <p class="ne">Kasada beklenmeyen farklar ve olağandışı işlemler, önem sırasına göre listelenir.</p>
+        <ol><li>Her kaydı inceleyin, sonra "çözüldü" olarak işaretleyin.</li></ol>
+        <p class="ornek"><b>Örnek:</b> Gece 01:30'da kasaya nakit işlem girilirse sistem bunu seviye 5 olarak işaretler; sabah ilk iş bunu kontrol edersiniz.</p></div></article>
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/kasiyer-raporu.jpg"><img src="/assets/kilavuz/kasiyer-raporu.jpg" alt="Kasiyer Raporu ekranı" loading="lazy"></a><div class="ic">
+        <h3>Kasiyer Raporu</h3>
+        <p class="ne">Seçtiğiniz tarihler arasında her kasiyerin nakit işlemleri.</p>
+        <p class="ornek"><b>Örnek:</b> Son bir ayı seçip kasiyerlerinizin kaç nakit işlem yaptığını ve kapanışlarda fark verip vermediğini karşılaştırırsınız.</p></div></article>
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/gunluk-kar.jpg"><img src="/assets/kilavuz/gunluk-kar.jpg" alt="Günlük Kâr ekranı" loading="lazy"></a><div class="ic">
+        <h3>Günlük Kâr</h3>
+        <p class="ne">Ne kadar sattınız, ne kadar kazandınız.</p>
+        <ol><li>Günlük, haftalık ya da aylık seçip "Raporu Getir"e basın.</li><li>İsterseniz rapor e-postanıza da gelir.</li></ol>
+        <p class="ornek"><b>Örnek:</b> Gün içinde 10.000 TL satış yaptınız, ürünlerin maliyeti 3.500 TL ise rapor 6.500 TL brüt kâr gösterir. Maliyeti "Stok &amp; Fiyat"ta girdiğiniz değerlerden hesaplanır.</p></div></article>
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/muhasebe.jpg"><img src="/assets/kilavuz/muhasebe.jpg" alt="Muhasebe ekranı" loading="lazy"></a><div class="ic">
+        <h3>Muhasebe</h3>
+        <p class="ne">Gelir, gider ve KDV tek yerde.</p>
+        <ol><li>Sistem dışı gelirleri ve giderleri (fatura, fiş) elle ekleyin.</li><li>CSV olarak indirip muhasebecinize gönderin ya da aylık raporu alın.</li></ol>
+        <p class="ornek"><b>Örnek:</b> Manavdan 1.200 TL'lik faturayı "Gider", kategori "Malzeme", tedarikçi "Manav Ali" olarak girersiniz. Ay sonunda gider listesini CSV indirip muhasebecinize yollarsınız.</p></div></article>
+    </div>
+    <div class="kutu" style="margin-top:18px">
+      <h3>Kasa nasıl işler? Örnek bir gün</h3>
+      <p class="ne">Sabah kasayı <b>500 TL</b> ile açtınız. Gün içinde misafirler <b>3.200 TL</b> nakit ödedi, kasadan para çıkmadı. Akşam kasada olması gereken: <b>500 + 3.200 = 3.700 TL</b>. Kapanışta <b>3.500 TL</b> saydınız: <b>200 TL açık</b> var.</p>
+      <ul style="padding-left:18px;font-size:14.5px;margin-top:8px">
+        <li>Fark 10 TL'yi geçtiği için kapanış <b>onaya</b> düşer.</li>
+        <li>"Anomaliler" ekranında kayıt açılır; 200 TL açık <b>seviye 3</b> sayılır.</li>
+        <li>İnceleyip onaylarsınız, kaydı "çözüldü" yaparsınız.</li>
+      </ul>
+      <div class="tablo-sar"><table>
+        <thead><tr><th>Sistem neye anomali der?</th><th>Önem seviyesi</th></tr></thead>
+        <tbody>
+          <tr><td>Kasa kapanışında 10 TL'den büyük fark</td><td>2 · 100 TL'den itibaren 3 · 250 TL'den itibaren 4 · 500 TL'den itibaren 5</td></tr>
+          <tr><td>Tek seferde 1.000 TL'yi aşan nakit işlem</td><td>3 · 2.500 TL'den itibaren 4 · 5.000 TL'den itibaren 5</td></tr>
+          <tr><td>Gece 00:00-06:00 arasında nakit işlem</td><td>4 · 03:00'ten önceyse 5</td></tr>
+          <tr><td>Aynı kasiyerin 10 dakikada 20'den fazla işlem yapması</td><td>3 · 35 işlemden itibaren 4 · 50'den itibaren 5</td></tr>
+        </tbody>
+      </table></div>
+      <p class="ipucu" style="margin-top:10px">Fark, tutarın yüzdesi olarak da değerlendirilir: küçük bir kasada %8'i aşan fark seviye 3'e, %15'i aşan 4'e, %25'i aşan 5'e çıkar.</p>
+    </div>
+  </section>
+
+  <section id="ekip">
+    <h2>Ekip &amp; Bildirimler <span class="sayi">3 bölüm</span></h2>
+    <p class="alt">Personeliniz ve anlık bildirimler.</p>
+    <div class="izgara">
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/telegram.jpg"><img src="/assets/kilavuz/telegram.jpg" alt="Telegram ekranı" loading="lazy"></a><div class="ic">
+        <h3>Telegram</h3>
+        <p class="ne">Garsonlarınız yeni siparişleri ve garson çağrılarını telefonlarında, Telegram'dan anında alır. Mesajın altındaki düğmelerle siparişi "hazır" ya da "teslim edildi" yapabilirler.</p>
+        <ol><li>Garson Telegram'da <b>@userinfobot</b>'u açıp /start yazar ve çıkan numarayı (ID) size söyler.</li><li>Bu numarayı ve garsonun adını girip "Garson Ekle"ye basın.</li></ol>
+        <p class="ipucu">İlk kurulumda biz de yardımcı oluyoruz.</p>
+        <p class="ornek"><b>Örnek:</b> Masa 7 "Garson Çağır"a basar; Ahmet'in telefonuna "Masa 7 garson çağırıyor" mesajı gelir. Yeni siparişte mesajın altındaki düğmeyle siparişi "Teslim edildi" yapar.</p></div></article>
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/personel-performans.jpg"><img src="/assets/kilavuz/personel-performans.jpg" alt="Personel Performans ekranı" loading="lazy"></a><div class="ic">
+        <h3>Personel Performans</h3>
+        <p class="ne">Kim kaç sipariş aldı, ne kadar sürede teslim etti, ne kadar ciro yaptı. Saatlik yoğunluk tablosu vardiya planlamanıza yardımcı olur.</p>
+        <p class="ornek"><b>Örnek:</b> Tabloda 12:00-14:00 arası siparişlerin iki katına çıktığını görürseniz o saatlere bir garson daha koyarsınız. Teslim süresi uzun çıkan personelle konuşabilirsiniz.</p></div></article>
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/kullanicilar.jpg"><img src="/assets/kilavuz/kullanicilar.jpg" alt="Kullanıcı Yönetimi ekranı" loading="lazy"></a><div class="ic">
+        <h3>Kullanıcı Yönetimi</h3>
+        <p class="ne">Personeliniz için panel hesabı açarsınız.</p>
+        <ol><li>Kullanıcı adı ve şifre belirleyin, rolünü seçin.</li></ol>
+        <p class="ornek"><b>Örnek:</b> Garsonunuz Ayşe için "ayse" kullanıcısı açıp rolünü "Garson" seçersiniz. Ayşe panele girince yalnızca aktif siparişleri ve sipariş kayıtlarını görür; kasaya ve raporlara erişemez.</p>
+        <p class="not">Şifre değişikliği için şimdilik bize yazın.</p></div></article>
+    </div>
+    <div class="kutu" style="margin-top:18px">
+      <h3>Hangi rol neyi görür?</h3>
+      <div class="tablo-sar"><table>
+        <thead><tr><th>Rol</th><th>Kimin için</th><th>Neler yapabilir</th></tr></thead>
+        <tbody>
+          <tr><td><b>Genel müdür</b></td><td>İşletme sahibi</td><td>Şubenin tamamı: menü, stok, kampanya, kasa, raporlar, personel hesapları, masalar, Telegram</td></tr>
+          <tr><td><b>Admin</b></td><td>Müdür</td><td>Genel müdürle hemen hemen aynı; genel müdür hesabı açamaz, kampanya banner'ını yönetemez</td></tr>
+          <tr><td><b>Şube yetkilisi</b></td><td>Vardiya sorumlusu</td><td>Menüye ürün ekleme, stok güncelleme, aktif siparişler, masa tanımlama, kasa</td></tr>
+          <tr><td><b>Kasiyer</b></td><td>Kasa</td><td>Kasa açılış/kapanış ve sipariş kayıtları</td></tr>
+          <tr><td><b>Garson</b></td><td>Salon</td><td>Aktif siparişler ve sipariş kayıtları</td></tr>
+          <tr><td><b>Tedarikçi</b></td><td>Tedarikçi firmanız</td><td>Yalnızca kendi tedarikçi paneli (aşağıda)</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section id="ekranlar">
+    <h2>Ekranlar &amp; Yazıcı <span class="sayi">6 bölüm</span></h2>
+    <p class="alt">Mutfak ve bardaki ekranlar, fiş yazıcıları.</p>
+    <div class="izgara">
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/mutfak-paneli.jpg"><img src="/assets/kilavuz/mutfak-paneli.jpg" alt="Mutfak Paneli ekranı" loading="lazy"></a><div class="ic">
+        <h3>Mutfak Paneli · Bar Paneli</h3>
+        <p class="ne">O istasyonun hazırlaması gereken ürünler.</p>
+        <ol><li>Hazırlamaya başlayınca "Hazırlanıyor", bitince "Hazır", masaya gidince "Teslim" yapın.</li></ol>
+        <p class="ipucu"><b>"Hazır"a basınca otomatik bildirim gider:</b> garsonların Telegram'ına "Masa 3 · Adana Kebap hazır" mesajı düşer; misafirin menü ekranında siparişinin durumu canlı güncellenir, bildirimlere izin verdiyse telefonuna da "Siparişiniz hazır" bildirimi gelir. "Teslim edildi" ve "İptal" için de aynı şekilde haber verilir.</p>
+        <p class="ornek"><b>Örnek:</b> Masa 2 bir adana ve bir limonata ister: adana mutfak paneline, limonata bar paneline düşer. Herkes yalnızca kendi işini görür.</p></div></article>
+      <article class="kart"><div class="ic">
+        <h3>Mutfak Tam Ekran · Bar Tam Ekran</h3>
+        <p class="ne">Mutfaktaki ve bardaki tablet ya da TV için büyük ekran görünümü. Yeni siparişler kendiliğinden düşer; buradan "Hazır" yaptığınız ürün için garsona ve misafire otomatik bildirim gider.</p>
+        <p class="ipucu">8 dakikayı geçen sipariş sarıya, 15 dakikayı geçen kırmızıya döner; gecikme gözden kaçmaz.</p>
+        <p class="ornek"><b>Örnek:</b> Mutfaktaki tablette ekran açık; Masa 3'ün adana siparişi düşer. 9. dakikada kart sarıya döner, şef önce onu hazırlar.</p></div></article>
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/ortak-kontrol.jpg"><img src="/assets/kilavuz/ortak-kontrol.jpg" alt="Ortak Kontrol ekranı" loading="lazy"></a><div class="ic">
+        <h3>Ortak Kontrol</h3>
+        <p class="ne">Mutfak ve barı birlikte gösterir: kaç sipariş açık, hangi istasyonda kaç ürün bekliyor, en uzun bekleyen sipariş kaç dakikadır bekliyor.</p>
+        <p class="ornek"><b>Örnek:</b> Müdür olarak tek ekrandan "mutfakta 6, barda 1 ürün bekliyor, en uzun bekleyen 12 dakika" bilgisini görür, gerekirse mutfağa destek gönderirsiniz.</p></div></article>
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/yazici-yonetimi.jpg"><img src="/assets/kilavuz/yazici-yonetimi.jpg" alt="Yazıcı Yönetimi ekranı" loading="lazy"></a><div class="ic">
+        <h3>Yazıcı Yönetimi</h3>
+        <p class="ne">Fiş yazıcılarınız, hangi istasyona baskı yaptıkları ve basılan fişler.</p>
+        <p class="ipucu">İlk yazıcı kurulumunu sizinle birlikte yapıyoruz.</p>
+        <p class="ornek"><b>Örnek:</b> Mutfağa ve bara birer termal yazıcı tanımlanır; yemek siparişi mutfak yazıcısından, içecek siparişi bar yazıcısından fiş olarak çıkar.</p></div></article>
+      <article class="kart"><div class="ic">
+        <h3>Menüyü Önizle</h3>
+        <p class="ne">Misafirin gördüğü menüyü QR okutmadan, panelden görürsünüz. Yaptığınız değişiklikleri kontrol etmek için idealdir.</p>
+        <p class="ornek"><b>Örnek:</b> Yeni tatlıyı ekledikten sonra "Menüyü Önizle"ye basıp fotoğrafının ve fiyatının misafire nasıl göründüğüne bakarsınız.</p></div></article>
+    </div>
+  </section>
+
+  <section id="sube">
+    <h2>Şube &amp; Ayarlar <span class="sayi">7 bölüm</span></h2>
+    <p class="alt">İşletme bilgileriniz, masalarınız ve görünürlüğünüz.</p>
+    <div class="izgara">
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/masa-qr-kartlari.jpg"><img src="/assets/kilavuz/masa-qr-kartlari.jpg" alt="Masa QR Kartları sayfası" loading="lazy"></a><div class="ic">
+        <h3>Masa QR Kartları</h3>
+        <p class="ne">Her masa için işletmenizin adı, logosu ve renginde hazır QR kartı.</p>
+        <ol><li>Üstten renginizi seçin, kartlar anında değişir.</li><li>"Yazdır"a basın; kartlar A4'e dörder dörder dizilir.</li></ol>
+        <p class="ipucu">Yazdırırken "Arka plan grafikleri" seçeneğini açın, renkler kâğıda çıksın.</p>
+        <p class="ornek"><b>Örnek:</b> 12 masanız varsa 3 sayfa çıktı alırsınız. Kartları lamine edip masa standına koyarsanız uzun süre dayanır.</p></div></article>
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/masa-qr-nfc.jpg"><img src="/assets/kilavuz/masa-qr-nfc.jpg" alt="Masa QR ve NFC ekranı" loading="lazy"></a><div class="ic">
+        <h3>Masa QR &amp; NFC</h3>
+        <p class="ne">Masalarınızı ve QR giriş PIN'inizi yönetirsiniz.</p>
+        <ol><li>NFC etiketi olan masaları tanımlayın.</li><li>Güncel PIN'i görün; vardiya başında "Yeni PIN Oluştur" ile değiştirip masalara küçük bir kâğıtla bırakın.</li></ol>
+        <p class="ornek"><b>Örnek:</b> Biri QR'ın fotoğrafını çekip evden sipariş vermeye kalkarsa PIN'i bilmediği için menüye giremez. PIN'i her sabah yenilerseniz dünkü PIN de işe yaramaz.</p></div></article>
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/sube-profili.jpg"><img src="/assets/kilavuz/sube-profili.jpg" alt="Şube Profili ekranı" loading="lazy"></a><div class="ic">
+        <h3>Şube Profili</h3>
+        <p class="ne">İşletme adınız, adresiniz, telefonunuz, açık/kapalı durumunuz, harita konumunuz, KDV oranınız ve logonuz.</p>
+        <p class="ipucu">Ürüne ayrı KDV girmezseniz buradaki oran kullanılır.</p>
+        <p class="ornek"><b>Örnek:</b> Logonuzu yüklediğinizde menünün üstünde ve masa QR kartlarının ortasında görünür.</p></div></article>
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/sube-yonetimi.jpg"><img src="/assets/kilavuz/sube-yonetimi.jpg" alt="Şube Yönetimi ekranı" loading="lazy"></a><div class="ic">
+        <h3>Şube Yönetimi</h3>
+        <p class="ne">Şubenizin kayıt bilgileri.</p>
+        <p class="not">Yeni şube açmak isterseniz bize yazın, birlikte kuralım.</p></div></article>
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/sosyal-medya.jpg"><img src="/assets/kilavuz/sosyal-medya.jpg" alt="Sosyal Medya ekranı" loading="lazy"></a><div class="ic">
+        <h3>Sosyal Medya</h3>
+        <p class="ne">Instagram, Facebook, LinkedIn ve web sitenizin adresleri menüde görünür.</p>
+        <p class="ipucu">Google değerlendirme linkinizi girin: menüde 4-5 yıldız veren misafirler otomatik olarak Google'a yönlendirilir, yorum sayınız artar.</p>
+        <p class="ornek"><b>Örnek:</b> Memnun bir misafir menüde 5 yıldız verir ve Google yorum sayfanıza yönlendirilir. 1-3 yıldız verenler yönlendirilmez; onların yorumunu "Yorum Yönetimi"nde görürsünüz.</p></div></article>
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/sube-lisansi.jpg"><img src="/assets/kilavuz/sube-lisansi.jpg" alt="Şube Lisansı ekranı" loading="lazy"></a><div class="ic">
+        <h3>Şube Lisansı</h3>
+        <p class="ne">Lisansınızın ne zamana kadar geçerli olduğu ve kalan gün sayısı.</p>
+        <p class="ornek"><b>Örnek:</b> Lisansın bitmesine 7 gün kala "Yaklaşan Bitiş" kutusunda görünür; yenilemek için bize yazarsınız.</p></div></article>
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/yorumlar.jpg"><img src="/assets/kilavuz/yorumlar.jpg" alt="Yorum Yönetimi ekranı" loading="lazy"></a><div class="ic">
+        <h3>Yorum Yönetimi</h3>
+        <p class="ne">Misafirlerin menüden bıraktığı yorumlar ve puanlar.</p>
+        <p class="ornek"><b>Örnek:</b> "Çorba soğuk geldi" gibi bir yorumu burada görüp mutfakla paylaşırsınız; aynı şikâyet tekrar ediyorsa bir şeyler değiştirme zamanıdır.</p></div></article>
+    </div>
+  </section>
+
+  <section id="tedarikci">
+    <h2>Tedarikçi <span class="sayi">4 bölüm</span></h2>
+    <p class="alt">Alım tarafı: tedarikçileriniz, talepleriniz ve fiyatlar.</p>
+    <div class="izgara">
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/tedarikciler.jpg"><img src="/assets/kilavuz/tedarikciler.jpg" alt="Tedarikçiler ekranı" loading="lazy"></a><div class="ic">
+        <h3>Tedarikçiler</h3>
+        <p class="ne">Tedarikçilerinizin rehberi: iletişim bilgileri ve ne sağladıkları (gıda, içecek, temizlik…).</p>
+        <p class="ipucu">Muhasebede gider girerken tedarikçiyi seçebilirsiniz.</p>
+        <p class="ornek"><b>Örnek:</b> "Manav Ali"yi Gıda kategorisinde, telefonu ve teslim günüyle (Salı-Cuma) kaydedersiniz; kimi ne zaman arayacağınız tek yerde durur.</p></div></article>
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/tedarikci-dashboard.jpg"><img src="/assets/kilavuz/tedarikci-dashboard.jpg" alt="Tedarikçi Dashboard ekranı" loading="lazy"></a><div class="ic">
+        <h3>Tedarikçi Dashboard</h3>
+        <p class="ne">Aynı ürünü hangi tedarikçinin daha ucuza verdiğini karşılaştırırsınız.</p>
+        <ol><li>Ürün kodunu (SKU) yazıp "Karşılaştır"a basın.</li></ol>
+        <p class="ornek"><b>Örnek:</b> İki tedarikçiniz domatesi farklı fiyatlarla yüklediyse, domatesin kodunu yazıp hangisinin daha ucuz olduğunu ve teslim süresini yan yana görürsünüz.</p></div></article>
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/tedarikci-listesi.jpg"><img src="/assets/kilavuz/tedarikci-listesi.jpg" alt="Tedarikçi Listesi ekranı" loading="lazy"></a><div class="ic">
+        <h3>Tedarikçi Listesi</h3>
+        <p class="ne">Tedarikçileri şubenize bağlar, para birimini ve ödeme vadesini (ör. 30 gün) belirlersiniz.</p>
+        <p class="ornek"><b>Örnek:</b> Et tedarikçinizi şubenize "TRY, 30 gün vade" ile bağlarsınız; bu tedarikçi artık size fiyat yükleyebilir.</p></div></article>
+      <article class="kart"><a class="gorsel" href="/assets/kilavuz/urun-talepleri.jpg"><img src="/assets/kilavuz/urun-talepleri.jpg" alt="Ürün Talepleri ekranı" loading="lazy"></a><div class="ic">
+        <h3>Ürün Talepleri</h3>
+        <p class="ne">Tedarikçinize ürün talebi gönderir, notlarıyla birlikte takip edersiniz.</p>
+        <p class="ornek"><b>Örnek:</b> "Haftaya 20 kg dana kıyma lazım" diye talep açarsınız; tedarikçi kendi panelinden not düşer ve durumu günceller.</p></div></article>
+    </div>
+  </section>
+
+  <section id="tedarikci-paneli">
+    <h2>Tedarikçinize panel açma</h2>
+    <p class="alt">Tedarikçileriniz kendi hesaplarıyla girip fiyatlarını size kendileri iletir; telefonla fiyat sormanıza gerek kalmaz.</p>
+    <ol class="adimlar">
+      <li><b>Tedarikçiyi kaydedin</b><span>"Tedarikçi Listesi"nde "Yeni Tedarikçi Ekle" ile firmayı ekleyin ve şubenize bağlayın.</span></li>
+      <li><b>Hesap açın</b><span>"Kullanıcı Yönetimi"nde kullanıcı adı ve şifre belirleyin. Rol: <b>Tedarikçi</b>, TabServe Rolü: <b>SUPPLIER_USER</b>, TabServe Tedarikçi: firmanızı seçin.</span></li>
+      <li><b>Bilgileri iletin</b><span>Kullanıcı adını ve şifreyi tedarikçinize verin. Giriş adresi aynıdır: siparis.tabserve.com.tr/giris</span></li>
+    </ol>
+    <div class="kutu" style="margin-top:14px">
+      <h3>Tedarikçi giriş yapınca neler görür?</h3>
+      <ul style="padding-left:18px;font-size:14.5px">
+        <li><b>Kendi paneli:</b> Bağlı olduğu işletmeler, ürün sayısı, bekleyen talepler. Sizin menünüzü, kasanızı ya da raporlarınızı <b>göremez</b>.</li>
+        <li><b>Ürünler:</b> Ürünlerini ekler, fiyatlarını günceller.</li>
+        <li><b>Fiyat yükleme:</b> Fiyat listesini tek seferde CSV dosyasıyla yükler.</li>
+        <li><b>Ürün talepleri:</b> Sizin açtığınız taleplere not düşer, durumunu günceller.</li>
+      </ul>
+      <p class="ornek" style="margin-top:10px"><b>Örnek CSV satırı:</b> SKU Kodu: DOM-001 · Ürün: Domates 10 kg · Birim: kg · Kategori: Sebze · Fiyat: 45,50 · Para birimi: TRY · Geçerlilik: 01.12.2026 - 31.12.2026. Tedarikçi bu satırı yükler; siz "Tedarikçi Dashboard"da DOM-001'i aratıp diğer tedarikçilerle karşılaştırırsınız.</p>
+    </div>
+  </section>
+
+  <div class="son">
+    <div><h2>Takıldığınız bir yer mi var?</h2><p>Kurulumdan günlük kullanıma kadar yanınızdayız.</p></div>
+    <a href="/#iletisim">Bize ulaşın</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="/"><img src="/assets/logo.svg" alt="TabServe" width="30" height="30">TabServe</a>
+      <p>Restoranlar için NFC/QR tabanlı temassız sipariş ve yönetim sistemi.</p>
+    </div>
+    <div class="foot-col"><p class="fh">Sistem</p>
+      <a href="/#ozellikler">Özellikler</a>
+      <a href="/#nasil">Nasıl Çalışır</a>
+      <a href="/kilavuz/">Panel Kılavuzu</a>
+      <a href="/#iletisim">Demo Talep Et</a></div>
+    <div class="foot-col"><p class="fh">Yasal</p>
+      <a href="/privacy.html">Gizlilik Politikası</a>
+      <a href="/cookies.html">Çerez Politikası</a>
+      <a href="/terms.html">Kullanım Şartları</a></div>
+  </div>
+  <div class="foot-bottom"><div class="wrap">
+    <span>© 2026 TabServe · Aycan Merve Güneş</span>
+    <span>Türkiye'de ♥ ile yapıldı</span>
+  </div></div>
+</footer>
+</body>
+</html>
