@@ -19,11 +19,11 @@
 </head>
 <body>
 <div id="menu"></div>
-<script src="../assets/qrmenu.js?v=1"></script>
+<script src="../assets/qrmenu.js?v=2"></script>
 <script>
 document.getElementById('tsmcss').textContent=TSMenu.CSS;
 async function goster(){const el=document.getElementById('menu');
-  try{const m=await TSMenu.coz(location.hash.slice(1));if(!m)throw 0;el.innerHTML=TSMenu.html(m);document.title=(m.a||'Menü')+' · Menü';}
+  try{const m=await TSMenu.coz(location.hash.slice(1));if(!m)throw 0;el.innerHTML=TSMenu.html(m);TSMenu.bagla(el);document.title=(m.a||'Menü')+' · Menü';}
   catch(e){el.innerHTML='<div class="hata"><p>Bu menü bağlantısı açılamadı.</p><p><a href="/ucretsiz-qr-menu/">Ücretsiz QR menü oluşturun</a></p></div>'}}
 addEventListener('hashchange',goster);goster();
 </script>
