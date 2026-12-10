@@ -191,6 +191,37 @@ input.g:focus,textarea.g:focus{border-color:var(--brand2);box-shadow:0 0 0 4px r
 .yukselt p{font-size:13.5px;color:var(--muted);margin-bottom:10px}
 .mobqr{display:none}@media(max-width:900px){.mobqr{display:block;position:fixed;left:16px;right:16px;bottom:14px;z-index:80;text-align:center;text-decoration:none;background:var(--accent2);color:#fff;font-weight:700;padding:14px;border-radius:999px;box-shadow:0 14px 30px -10px rgba(237,115,40,.6)}body{padding-bottom:80px}}
 #qrSonuc{scroll-margin-top:80px}
+
+.ur{grid-template-columns:minmax(0,1.6fr) 96px auto auto!important}
+.ur .d{grid-column:1/3}
+.foto{border:1px dashed rgba(0,0,0,.25);background:#fff;border-radius:10px;width:38px;height:38px;cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.foto:hover{border-color:var(--accent2);background:#fff4ec}
+.fotobant{display:flex;gap:12px;align-items:center;background:#fff4ec;border:1px solid rgba(237,115,40,.25);border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:13.5px;color:#5b3a1e;cursor:pointer}
+.fotobant b{color:#c4531a}
+.fotobant .fb-ok{margin-left:auto;font-weight:800;color:#c4531a;white-space:nowrap}
+#tsModal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center;background:rgba(12,16,28,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#tsModal.acik{display:flex}
+@media(min-width:760px){#tsModal{align-items:center}}
+.md{background:#fff;width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;animation:mdA .4s cubic-bezier(.2,.9,.2,1)}
+@media(min-width:760px){.md{border-radius:26px}}
+@keyframes mdA{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.md-ust{position:relative;padding:34px 30px 26px;color:#fff;background:radial-gradient(70% 90% at 100% 0%,rgba(237,115,40,.55),transparent 60%),linear-gradient(150deg,#1b3570,#0f1f44)}
+.md-ust .kp{position:absolute;right:16px;top:14px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer}
+.md-ust small{display:inline-block;font-weight:800;font-size:11.5px;letter-spacing:.14em;background:#ed7328;padding:6px 12px;border-radius:999px}
+.md-ust h3{font-family:'Oswald',sans-serif;font-size:clamp(26px,4.4vw,36px);line-height:1.12;margin:14px 0 8px;color:#fff}
+.md-ust p{opacity:.85;font-size:15px;max-width:560px}
+.md-ic{padding:24px 30px 30px}
+.grup{margin-bottom:20px}
+.grup h4{font-family:'Oswald',sans-serif;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#ed7328;margin-bottom:10px}
+.ozl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){.ozl{grid-template-columns:1fr}}
+.ozl>div{display:flex;gap:12px;align-items:flex-start;background:#f7f8fb;border:1px solid rgba(0,0,0,.06);border-radius:14px;padding:13px 14px;font-size:13.5px;color:#4a5163;line-height:1.45}
+.ozl i{font-style:normal;font-size:20px;line-height:1}
+.ozl b{display:block;color:#17191c;font-size:14.5px;margin-bottom:2px}
+.md-alt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,rgba(35,67,134,.07),rgba(237,115,40,.09));border-radius:18px;padding:18px 20px;margin-top:6px}
+.md-alt .t b{display:block;font-family:'Oswald',sans-serif;font-size:21px;color:#1b3570}
+.md-alt .t span{font-size:13px;color:#5b5b5b}
+.md-alt .dugmeler{margin:0}
 #tost{position:fixed;left:50%;bottom:26px;transform:translate(-50%,160%);background:#17191c;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;font-size:14px;z-index:90;transition:transform .4s cubic-bezier(.2,1.2,.3,1)}
 #tost.on{transform:translate(-50%,0)}
 </style>
@@ -224,6 +255,7 @@ input.g:focus,textarea.g:focus{border-color:var(--brand2);box-shadow:0 0 0 4px r
       </div>
     </div>
     <div class="kutu"><h3><span class="n">2</span>Menünüz</h3>
+      <div class="fotobant" data-tsac="1"><span style="font-size:22px">📷</span><div><b>Ürün fotoğrafı eklemek ister misiniz?</b><br>Fotoğraflı, 4 dilli ve sipariş alan menü TabServe’de.</div><span class="fb-ok">Detaylar →</span></div>
       <div id="katlar"></div>
       <div class="dugmeler"><button class="btn b" id="katEkle">+ Kategori ekle</button><button class="btn" id="temizle">Örneği temizle</button></div>
       <p class="ipucu">İpucu: “Toplu ekle” ile ürünleri satır satır yapıştırabilirsiniz (ör. <b>Latte 120</b>).</p>
@@ -297,10 +329,18 @@ input.g:focus,textarea.g:focus{border-color:var(--brand2);box-shadow:0 0 0 4px r
     <span><a href="/">Ana sayfa</a><a href="/kilavuz/">Panel Kılavuzu</a><a href="/privacy.html">Gizlilik</a><a href="/cookies.html">Çerezler</a></span>
   </div></div>
 </footer>
+<div id="tsModal" role="dialog" aria-modal="true" aria-labelledby="mdBaslik"><div class="md">
+  <div class="md-ust"><button class="kp" data-tskapat aria-label="Kapat">×</button><small>TABSERVE · 1 AY ÜCRETSİZ</small>
+  <h3 id="mdBaslik">Fotoğraflı menü ve çok daha fazlası</h3>
+  <p>Ücretsiz QR menünüzü TabServe’e taşıyın: ürünleriniz tek dosyayla aktarılır, yeniden yazmanız gerekmez. Menünüz sipariş alan, mutfağa ve kasaya bağlı bir sisteme dönüşür.</p></div>
+  <div class="md-ic"><div class="grup"><h4>Menünüz</h4><div class="ozl"><div><i>📷</i><div><b>Ürün fotoğrafları</b>Her ürüne kaliteli fotoğraf; fotoğraflı ürünler daha çok seçilir.</div></div><div><i>🌍</i><div><b>4 dilli menü</b>Türkçe, İngilizce, Arapça ve Rusça; turist misafir kendi dilinde okur.</div></div><div><i>🪄</i><div><b>Tümünü AI Doldur</b>Ürün içeriği, alerjen ve tahmini kalori ile çeviriler tek tıkla hazırlanır; siz onaylarsınız.</div></div><div><i>✏️</i><div><b>QR değişmeden güncelleme</b>Fiyatı ya da ürünü panelden değiştirin; masadaki QR aynı kalır, yeniden baskı yok.</div></div><div><i>⏰</i><div><b>Happy hour</b>Belirlediğiniz saatlerde indirimli ürünler menüde otomatik öne çıkar.</div></div></div></div><div class="grup"><h4>Sipariş</h4><div class="ozl"><div><i>📲</i><div><b>Masadan sipariş</b>Misafir QR’ı okutur ya da NFC etikete dokunur; uygulama indirmeden sipariş verir.</div></div><div><i>👨‍🍳</i><div><b>Mutfak ve bar ekranı</b>Sipariş anında doğru istasyona düşer; yanlış ve unutulan sipariş kalmaz.</div></div><div><i>🙋</i><div><b>Garson sahiplenme</b>Garson siparişi tek dokunuşla üstlenir; kim hangi masaya bakıyor belli olur.</div></div><div><i>🔔</i><div><b>Anlık bildirim</b>Yeni siparişler personelin telefonuna Telegram üzerinden bildirilir.</div></div></div></div><div class="grup"><h4>İşletmeniz</h4><div class="ozl"><div><i>💰</i><div><b>Kasa ve muhasebe</b>Günlük ciro ve hesaplar tek panelde; Excel ve PDF rapor.</div></div><div><i>📦</i><div><b>Stok takibi</b>Ürün ve malzeme stoklarınızı izleyin.</div></div><div><i>📈</i><div><b>Kâr raporu</b>Hangi ürün kazandırıyor, hangisi kaybettiriyor; ürün bazında görün.</div></div><div><i>🏆</i><div><b>Personel performansı</b>Ekibinizin sipariş ve servis performansını takip edin.</div></div><div><i>📅</i><div><b>Rezervasyon</b>Masa rezervasyonlarını aynı panelden yönetin.</div></div><div><i>🏬</i><div><b>Çoklu şube</b>Birden fazla şubeyi tek hesaptan yönetin.</div></div></div></div>
+  <div class="md-alt"><div class="t"><b>1 ay ücretsiz, taahhüt yok</b><span>Kurulumu ve menü aktarımını biz yapıyoruz · Ek donanım gerekmez · 0507 782 09 89</span></div>
+  <div class="dugmeler"><a class="btn p" href="https://wa.me/905077820989?text=Merhaba%2C%20%C3%BCcretsiz%20QR%20men%C3%BC%20arac%C4%B1n%C4%B1%20kulland%C4%B1m%2C%20foto%C4%9Fraf%C4%B1%20men%C3%BC%20i%C3%A7in%20TabServe%E2%80%99i%20denemek%20istiyorum." rel="noopener">WhatsApp'tan başlayın</a><button class="btn" data-tsjson>Menümü aktarım için indir</button></div></div>
+  </div></div></div>
 <div id="tost"></div>
 <a class="mobqr" href="#qrSonuc">QR kodumu göster ↓</a>
 <script src="../assets/qr.js?v=1"></script>
 <script src="../assets/qrmenu.js?v=2"></script>
-<script src="arac.js?v=1"></script>
+<script src="arac.js?v=2"></script>
 </body>
 </html>

@@ -20,7 +20,7 @@ $('#renkler').addEventListener('click',e=>{const b=e.target.closest('[data-r]');
 function cizKat(){
   $('#katlar').innerHTML=m.k.map((k,ki)=>`<div class="kat">
     <div class="kat-ust"><input class="g" data-k="${ki}" data-f="kad" value="${esc(k.ad)}" placeholder="Kategori adı" maxlength="30"><button class="sil" data-sil-k="${ki}" title="Kategoriyi sil" aria-label="Kategoriyi sil">×</button></div>
-    ${k.u.map((u,ui)=>`<div class="ur"><input class="g" data-k="${ki}" data-u="${ui}" data-f="ad" value="${esc(u.ad)}" placeholder="Ürün adı" maxlength="40"><input class="g" data-k="${ki}" data-u="${ui}" data-f="f" value="${esc(u.f)}" placeholder="Fiyat" inputmode="decimal" maxlength="12"><button class="sil" data-sil-k="${ki}" data-sil-u="${ui}" title="Ürünü sil" aria-label="Ürünü sil">×</button>
+    ${k.u.map((u,ui)=>`<div class="ur"><input class="g" data-k="${ki}" data-u="${ui}" data-f="ad" value="${esc(u.ad)}" placeholder="Ürün adı" maxlength="40"><input class="g" data-k="${ki}" data-u="${ui}" data-f="f" value="${esc(u.f)}" placeholder="Fiyat" inputmode="decimal" maxlength="12"><button class="foto" type="button" data-tsac="1" title="Fotoğraf ekle" aria-label="Fotoğraf ekle">📷</button><button class="sil" data-sil-k="${ki}" data-sil-u="${ui}" title="Ürünü sil" aria-label="Ürünü sil">×</button>
       <input class="g d" data-k="${ki}" data-u="${ui}" data-f="d" value="${esc(u.d)}" placeholder="Kısa açıklama (isteğe bağlı)" maxlength="80"></div>`).join('')}
     <div class="dugmeler"><button class="btn" data-ekle="${ki}">+ Ürün</button><button class="btn" data-toplu="${ki}">Toplu ekle</button></div>
     <div class="toplu" id="toplu${ki}"><small>Her satıra bir ürün: <b>Ürün adı fiyat</b> ya da <b>Ürün adı; fiyat; açıklama</b></small><textarea class="g" rows="4" placeholder="Latte 130&#10;Filtre Kahve 110&#10;Cheesecake; 190; Frambuaz soslu"></textarea><div class="dugmeler"><button class="btn b" data-topluekle="${ki}">Listeye ekle</button></div></div>
@@ -78,5 +78,9 @@ $('#kartIndir').onclick=async()=>{if(!qr)return;
 $('#linkKopyala').onclick=async()=>{try{await navigator.clipboard.writeText(link);tost('Link kopyalandı')}catch(e){prompt('Linki kopyalayın:',link)}};
 $('#jsonIndir').onclick=()=>{indir(new Blob([JSON.stringify(TSMenu.tabserveJson(m),null,1)],{type:'application/json'}),dosyaAdi()+'-tabserve-menu.json');tost('Dosya indirildi: TabServe panelinde Menü yükle ile içe aktarın')};
 
+function modalAc(){$('#tsModal').classList.add('acik');document.body.style.overflow='hidden';try{window.gtag&&gtag('event','qr_foto_tabserve')}catch(e){}}
+function modalKapat(){$('#tsModal').classList.remove('acik');document.body.style.overflow=''}
+document.addEventListener('click',e=>{if(e.target.closest('[data-tsac]')){e.preventDefault();modalAc()}else if(e.target.closest('[data-tskapat]')||e.target.id==='tsModal')modalKapat();else if(e.target.closest('[data-tsjson]'))$('#jsonIndir').click()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modalKapat()});
 renkler();cizKat();guncelle();
 })();
