@@ -70,6 +70,7 @@ img{max-width:100%}
 .reveal-stagger.in>*:nth-child(7){transition-delay:.38s}
 .reveal-stagger.in>*:nth-child(8){transition-delay:.44s}
 
+.qrpromo{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;background:linear-gradient(135deg,rgba(35,67,134,.06),rgba(237,115,40,.09));border:1px solid var(--line);border-radius:28px;padding:44px 48px;overflow:hidden}.qrpromo h2{font-size:clamp(28px,3.6vw,40px);line-height:1.15;margin-bottom:14px;text-align:left}.qrpromo p{color:var(--muted);font-size:16.5px;margin-bottom:16px}.qrpromo ul{list-style:none;display:grid;gap:8px;margin-bottom:24px;font-weight:600;font-size:15px}.qp-gorsel{display:flex;justify-content:center}.qp-gorsel img{width:100%;max-width:270px;height:auto;border-radius:34px;border:9px solid #17191c;box-shadow:0 40px 80px -30px rgba(20,22,30,.5);transform:rotate(4deg)}@media(max-width:760px){.qrpromo{grid-template-columns:1fr;padding:30px 24px;gap:26px}.qp-gorsel img{max-width:220px}}
 .duyuru{display:block;text-align:center;background:linear-gradient(90deg,#ed7328,#d85f17);color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:10px 16px;line-height:1.4}.duyuru b{font-weight:800}.duyuru span{display:inline-block;margin-left:8px;text-decoration:underline;font-weight:800}@media(max-width:640px){.duyuru{font-size:12.5px;padding:9px 12px}}
 /* Nav */
 nav{position:sticky;top:0;z-index:60;backdrop-filter:blur(10px);background:rgba(251,249,246,.9);border-bottom:1px solid var(--line);transition:box-shadow .25s}
@@ -226,13 +227,13 @@ h1,h2,h3{font-family:'Oswald',sans-serif;font-weight:700;color:var(--brand);text
 </head>
 <body>
 
-<a class="duyuru" href="/menu-kalori-zorunlulugu/"><b>⏰ 31 Aralık:</b> Menüde ürün içeriği zorunlu oluyor. Menünüzü 24 saatte hazırlayalım, 1 ay ücretsiz <span>Detaylar →</span></a>
+<a class="duyuru" href="/ucretsiz-qr-menu/"><b>🆕 Ücretsiz QR menü:</b> Üyelik yok, 2 dakikada hazır. Masa kartını da hemen indirin <span>Hemen oluştur →</span></a>
 <nav id="nav"><div class="nwrap">
   <a class="logo" href="/"><img src="/assets/logo.svg" alt="TabServe">TabServe</a>
   <div class="nav-links">
     <a href="#ozellikler">Özellikler</a>
     <a href="#nasil">Nasıl Çalışır</a>
-    <a href="/menu-kalori-zorunlulugu/">31 Aralık Zorunluluğu</a>
+    <a href="/ucretsiz-qr-menu/" style="color:var(--accent2)">Ücretsiz QR Menü</a>
     <a href="/about.html">Hakkımızda</a>
     <a class="navcta" href="#iletisim">Demo Talep Et</a>
   </div>
@@ -254,6 +255,7 @@ h1,h2,h3{font-family:'Oswald',sans-serif;font-weight:700;color:var(--brand);text
       <a class="s" href="#nasil">Nasıl Çalışır?</a>
     </div>
     <p class="microcopy">Kurulum bizden · Taahhüt yok · 24 saat içinde dönüş</p>
+    <p class="microcopy" style="margin-top:6px">Sadece menü mü lazım? <a href="/ucretsiz-qr-menu/" style="color:var(--accent2);font-weight:700">Ücretsiz QR menünüzü oluşturun →</a></p>
 
     <div class="herovis">
       <div class="mockrow">
@@ -286,6 +288,19 @@ h1,h2,h3{font-family:'Oswald',sans-serif;font-weight:700;color:var(--brand);text
     <div class="s"><strong>₺ <span class="counter" data-to="45" data-suffix="K+">0</span></strong><span>İşlenen Ciro</span></div>
     <div class="s"><strong><span class="counter" data-to="4">0</span></strong><span>Desteklenen Dil</span></div>
     <div class="s"><strong><span class="counter" data-to="0">0</span> sn</strong><span>Sipariş → Mutfak Gecikmesi</span></div>
+  </div>
+</div></section>
+
+<section class="blk" id="ucretsiz-qr"><div class="wrap">
+  <div class="qrpromo reveal">
+    <div class="qp-metin">
+      <span class="eyebrow" style="text-align:left">Ücretsiz araç · Yeni</span>
+      <h2>QR menünüzü <span style="color:var(--accent2)">2 dakikada</span> kendiniz oluşturun</h2>
+      <p>Üyelik yok, kart yok. Menünüzü yazın, telefonda nasıl görüneceğini anında görün; QR kodunu ve masa kartını hemen indirin.</p>
+      <ul><li>✓ Kendi renginiz ve işletme adınız</li><li>✓ Yazdırmaya hazır masa kartı</li><li>✓ İsterseniz sonra tek tıkla TabServe’e aktarın</li></ul>
+      <div class="cta" style="justify-content:flex-start"><a class="p" href="/ucretsiz-qr-menu/">Ücretsiz QR menü oluştur →</a></div>
+    </div>
+    <div class="qp-gorsel"><img src="/assets/ucretsiz-qr-menu-ornek.jpg" alt="Ücretsiz QR menü örneği: telefonda açılan kafe menüsü" loading="lazy" width="450" height="900"></div>
   </div>
 </div></section>
 
