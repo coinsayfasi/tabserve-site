@@ -242,6 +242,22 @@ input.g:focus,textarea.g:focus{border-color:var(--brand2);box-shadow:0 0 0 4px r
 .mini b{display:block;font-size:14px}.mini span{font-size:12px;color:var(--muted)}
 .mini .btn{margin-left:auto;padding:9px 14px;white-space:nowrap}
 @media(max-width:900px){.mini{display:none}}
+
+.fotobant{position:relative;display:grid!important;grid-template-columns:92px 1fr auto;gap:16px!important;align-items:center;overflow:hidden;padding:16px 18px!important;margin-bottom:18px!important;border:0!important;border-radius:20px!important;color:#fff!important;cursor:pointer;background:radial-gradient(80% 120% at 100% 0%,rgba(237,115,40,.55),transparent 60%),linear-gradient(135deg,#1b3570,#0f1f44)!important;box-shadow:0 18px 40px -20px rgba(15,31,68,.8),0 0 0 0 rgba(237,115,40,.5);animation:fbNabiz 2.6s infinite;transition:transform .2s}
+.fotobant:hover{transform:translateY(-2px)}
+@keyframes fbNabiz{0%{box-shadow:0 18px 40px -20px rgba(15,31,68,.8),0 0 0 0 rgba(237,115,40,.55)}70%{box-shadow:0 18px 40px -20px rgba(15,31,68,.8),0 0 0 12px rgba(237,115,40,0)}100%{box-shadow:0 18px 40px -20px rgba(15,31,68,.8),0 0 0 0 rgba(237,115,40,0)}}
+.fb-gorsel{width:92px;height:92px;border-radius:16px;background:url(../assets/kilavuz/menu-duzenle.jpg) 22% 42%/430% auto no-repeat;box-shadow:0 10px 22px -10px rgba(0,0,0,.6),0 0 0 3px rgba(255,255,255,.15)}
+.fb-metin{min-width:0}
+.fb-etk{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.12em;background:#ed7328;color:#fff;padding:4px 9px;border-radius:999px;margin-bottom:6px}
+.fb-metin b{display:block;font-family:'Oswald',sans-serif;font-size:21px;line-height:1.15;color:#fff;letter-spacing:.01em}
+.fb-metin>span:last-child{display:block;font-size:13px;color:rgba(255,255,255,.8);margin-top:4px;line-height:1.45}
+.fb-btn{position:relative;overflow:hidden;white-space:nowrap;background:#ed7328;color:#fff;font-weight:800;font-size:14px;padding:12px 16px;border-radius:999px;box-shadow:0 10px 22px -8px rgba(237,115,40,.8)}
+.fb-btn i{font-style:normal;display:inline-block;transition:transform .2s}.fotobant:hover .fb-btn i{transform:translateX(4px)}
+.fb-btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:parla 3s infinite}
+@keyframes parla{0%,60%{left:-60%}100%{left:130%}}
+@media(max-width:560px){.fotobant{grid-template-columns:70px 1fr!important}.fb-gorsel{width:70px;height:70px}.fb-btn{grid-column:1/-1;text-align:center}.fb-metin b{font-size:19px}}
+.foto{border:1.5px solid rgba(237,115,40,.45)!important;background:#fff4ec!important}
+.foto:hover{background:#ed7328!important;border-color:#ed7328!important}
 #tost{position:fixed;left:50%;bottom:26px;transform:translate(-50%,160%);background:#17191c;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;font-size:14px;z-index:90;transition:transform .4s cubic-bezier(.2,1.2,.3,1)}
 #tost.on{transform:translate(-50%,0)}
 </style>
@@ -275,27 +291,11 @@ input.g:focus,textarea.g:focus{border-color:var(--brand2);box-shadow:0 0 0 4px r
       </div>
     </div>
     <div class="kutu"><h3><span class="n">2</span>Menünüz</h3>
-      <div class="fotobant" data-tsac="1"><span style="font-size:22px">📷</span><div><b>Ürün fotoğrafı eklemek ister misiniz?</b><br>Fotoğraflı, 4 dilli ve sipariş alan menü TabServe’de.</div><span class="fb-ok">Detaylar →</span></div>
-      <div id="katlar"></div>
-      <div class="dugmeler"><button class="btn b" id="katEkle">+ Kategori ekle</button><button class="btn" id="temizle">Örneği temizle</button></div>
-      <p class="ipucu">İpucu: “Toplu ekle” ile ürünleri satır satır yapıştırabilirsiniz (ör. <b>Latte 120</b>).</p>
-    </div>
-    <div class="kutu" id="qrSonuc"><h3><span class="n">3</span>QR kodunuz hazır</h3>
-      <div class="cikti">
-        <div id="qrKutu"></div>
-        <div>
-          <span class="yog iyi" id="yog">Rahat okunur</span>
-          <p id="yogAcik">Masa kartını en az 3 cm QR boyutuyla basmanız yeterli.</p>
-          <div class="dugmeler">
-            <button class="btn p" id="kartIndir">Masa kartını indir</button>
-            <button class="btn" id="qrIndir">QR’ı indir (PNG)</button>
-            <button class="btn" id="linkKopyala">Linki kopyala</button>
-            <a class="btn" id="linkAc" target="_blank" rel="noopener">Menüyü aç ↗</a>
-          </div>
-        </div>
+      <div class="fotobant" data-tsac="1" role="button" tabindex="0">
+        <div class="fb-gorsel"></div>
+        <div class="fb-metin"><span class="fb-etk">TABSERVE · 1 AY ÜCRETSİZ</span><b>Menünüze ürün fotoğrafı ekleyin</b><span>Fotoğraflı menü misafiri iştahlandırır. Fotoğraf, 4 dil ve masadan sipariş TabServe’de.</span></div>
+        <span class="fb-btn">📷 Fotoğraf ekle <i>→</i></span>
       </div>
-      <div class="yukselt"><b>Bu menüden sipariş de alın</b><p>TabServe’de misafir masadan sipariş verir, sipariş mutfak ekranına düşer; fiyatları QR’ı değiştirmeden güncellersiniz. 1 ay ücretsiz.</p>
-        <div class="dugmeler"><a class="btn b" href="#basla">TabServe’i deneyin</a><button class="btn" id="jsonIndir">TabServe’e aktar (dosya)</button></div></div>
     </div>
   </div>
   <div class="a-on">
