@@ -49,7 +49,7 @@ async function guncelle(){
   $('#onizle').src='../m/index.html#'+kod;$('#linkAc').href=link;
   const y=$('#yog'),a=$('#yogAcik');
   if(!qr){$('#qrKutu').innerHTML='<p style="padding:14px;font-size:12.5px;color:#c23f1f;text-align:center">Menü bir QR koda sığmayacak kadar uzun.</p>';y.className='yog kotu';y.textContent='Çok uzun';a.textContent='Açıklamaları kısaltın ya da menüyü TabServe’e taşıyın; orada ürün sayısı sınırı yok.';return}
-  $('#qrKutu').innerHTML=TSQR.svg(qr,{border:2});
+  $('#qrKutu').innerHTML=TSQR.svg(qr,{border:2});$('#qrMini').innerHTML=TSQR.svg(qr,{border:1});
   if(qr.version<=15){y.className='yog iyi';y.textContent='Rahat okunur';a.textContent='QR kodu kartta en az 3 cm basmanız yeterli.'}
   else if(qr.version<=25){y.className='yog orta';y.textContent='Orta yoğunluk';a.textContent='QR kodu en az 4,5 cm basın. Açıklamaları kısaltırsanız kod sadeleşir.'}
   else{y.className='yog kotu';y.textContent='Yoğun';a.textContent='QR kodu en az 6 cm basın ya da açıklamaları kısaltın. Uzun menüler için TabServe’de sınır yok.'}
@@ -75,6 +75,7 @@ $('#kartIndir').onclick=async()=>{if(!qr)return;
   x.fillStyle='#888';x.font='500 25px Inter, sans-serif';x.fillText('QR kodu okutamayan misafirlerimiz menüyü personelimizden isteyebilir.',W/2,H-175);
   x.fillStyle='#aaa';x.font='500 23px Inter, sans-serif';x.fillText('tabserve.com.tr ile ücretsiz oluşturuldu',W/2,H-125);
   c.toBlob(b=>indir(b,dosyaAdi()+'-masa-karti.png'))};
+$('#kartIndir2').onclick=()=>$('#kartIndir').click();
 $('#linkKopyala').onclick=async()=>{try{await navigator.clipboard.writeText(link);tost('Link kopyalandı')}catch(e){prompt('Linki kopyalayın:',link)}};
 $('#jsonIndir').onclick=()=>{indir(new Blob([JSON.stringify(TSMenu.tabserveJson(m),null,1)],{type:'application/json'}),dosyaAdi()+'-tabserve-menu.json');tost('Dosya indirildi: TabServe panelinde Menü yükle ile içe aktarın')};
 

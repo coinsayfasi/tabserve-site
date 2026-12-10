@@ -222,6 +222,26 @@ input.g:focus,textarea.g:focus{border-color:var(--brand2);box-shadow:0 0 0 4px r
 .md-alt .t b{display:block;font-family:'Oswald',sans-serif;font-size:21px;color:#1b3570}
 .md-alt .t span{font-size:13px;color:#5b5b5b}
 .md-alt .dugmeler{margin:0}
+.ornekler{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;margin-bottom:22px}
+@media(max-width:600px){.ornekler{grid-template-columns:1fr}}
+.ornekler figure{margin:0;background:#f7f8fb;border:1px solid rgba(0,0,0,.06);border-radius:16px;overflow:hidden}
+.ornekler a{display:block;overflow:hidden;background:#eef0f5}
+.ornekler img{display:block;width:100%;height:auto;transition:transform .5s}
+.ornekler a:hover img{transform:scale(1.03)}
+.ornekler figcaption{padding:11px 14px;font-size:13px;color:#4a5163;line-height:1.45}
+.ornekler figcaption b{display:block;color:#17191c;font-size:14px;margin-bottom:2px}
+
+.arac{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)!important;align-items:start}
+.a-on{position:sticky;top:80px}
+@media(max-width:900px){.arac{display:flex!important;flex-direction:column;align-items:stretch!important}.a-sol{display:contents}.a-sol>.kutu:nth-child(3){order:3}.a-on{position:static;order:2;width:100%;margin-bottom:18px}}
+.telefon{position:relative;margin:0 auto;width:100%;max-width:340px;height:min(680px,calc(100vh - 230px))!important;min-height:480px;border-radius:46px!important;border:11px solid #121316!important;overflow:hidden;background:#f8f6f2;box-shadow:0 0 0 2px #2a2c31,0 40px 80px -30px rgba(20,22,30,.55)!important}
+.telefon .centik{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:96px;height:26px;border-radius:20px;background:#121316;z-index:3}
+@media(max-width:900px){.telefon{height:620px!important}}
+.mini{display:flex;align-items:center;gap:12px;max-width:340px;margin:14px auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 12px;box-shadow:var(--shadow)}
+#qrMini{width:54px;height:54px;flex-shrink:0}#qrMini svg{width:100%;height:100%;display:block}
+.mini b{display:block;font-size:14px}.mini span{font-size:12px;color:var(--muted)}
+.mini .btn{margin-left:auto;padding:9px 13px}
+@media(max-width:900px){.mini{display:none}}
 #tost{position:fixed;left:50%;bottom:26px;transform:translate(-50%,160%);background:#17191c;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;font-size:14px;z-index:90;transition:transform .4s cubic-bezier(.2,1.2,.3,1)}
 #tost.on{transform:translate(-50%,0)}
 </style>
@@ -244,7 +264,7 @@ input.g:focus,textarea.g:focus{border-color:var(--brand2);box-shadow:0 0 0 4px r
 
 <section id="olustur" style="padding-top:10px">
 <div class="arac">
-  <div class="sol">
+  <div class="a-sol">
     <div class="kutu"><h3><span class="n">1</span>İşletmeniz</h3>
       <div class="alan">
         <label class="tam">İşletme adı<input class="g" id="fa" maxlength="40" placeholder="Örn. Köşe Kahve"></label>
@@ -260,8 +280,6 @@ input.g:focus,textarea.g:focus{border-color:var(--brand2);box-shadow:0 0 0 4px r
       <div class="dugmeler"><button class="btn b" id="katEkle">+ Kategori ekle</button><button class="btn" id="temizle">Örneği temizle</button></div>
       <p class="ipucu">İpucu: “Toplu ekle” ile ürünleri satır satır yapıştırabilirsiniz (ör. <b>Latte 120</b>).</p>
     </div>
-  </div>
-  <div class="sag">
     <div class="kutu" id="qrSonuc"><h3><span class="n">3</span>QR kodunuz hazır</h3>
       <div class="cikti">
         <div id="qrKutu"></div>
@@ -279,8 +297,11 @@ input.g:focus,textarea.g:focus{border-color:var(--brand2);box-shadow:0 0 0 4px r
       <div class="yukselt"><b>Bu menüden sipariş de alın</b><p>TabServe’de misafir masadan sipariş verir, sipariş mutfak ekranına düşer; fiyatları QR’ı değiştirmeden güncellersiniz. 1 ay ücretsiz.</p>
         <div class="dugmeler"><a class="btn b" href="#basla">TabServe’i deneyin</a><button class="btn" id="jsonIndir">TabServe’e aktar (dosya)</button></div></div>
     </div>
-    <p class="onizle-bas">Misafirin telefonunda</p>
-    <div class="telefon"><iframe id="onizle" title="Menü önizleme"></iframe></div>
+  </div>
+  <div class="a-on">
+    <p class="onizle-bas">Misafirin telefonunda · canlı önizleme</p>
+    <div class="telefon"><div class="centik"></div><iframe id="onizle" title="Menü önizleme"></iframe></div>
+    <div class="mini"><div id="qrMini"></div><div><b>QR kodunuz hazır</b><span>Kartı indirip masaya koyun</span></div><button class="btn p" id="kartIndir2">Masa kartı</button></div>
   </div>
 </div>
 </section>
@@ -333,14 +354,17 @@ input.g:focus,textarea.g:focus{border-color:var(--brand2);box-shadow:0 0 0 4px r
   <div class="md-ust"><button class="kp" data-tskapat aria-label="Kapat">×</button><small>TABSERVE · 1 AY ÜCRETSİZ</small>
   <h3 id="mdBaslik">Fotoğraflı menü ve çok daha fazlası</h3>
   <p>Ücretsiz QR menünüzü TabServe’e taşıyın: ürünleriniz tek dosyayla aktarılır, yeniden yazmanız gerekmez. Menünüz sipariş alan, mutfağa ve kasaya bağlı bir sisteme dönüşür.</p></div>
-  <div class="md-ic"><div class="grup"><h4>Menünüz</h4><div class="ozl"><div><i>📷</i><div><b>Ürün fotoğrafları</b>Her ürüne kaliteli fotoğraf; fotoğraflı ürünler daha çok seçilir.</div></div><div><i>🌍</i><div><b>4 dilli menü</b>Türkçe, İngilizce, Arapça ve Rusça; turist misafir kendi dilinde okur.</div></div><div><i>🪄</i><div><b>Tümünü AI Doldur</b>Ürün içeriği, alerjen ve tahmini kalori ile çeviriler tek tıkla hazırlanır; siz onaylarsınız.</div></div><div><i>✏️</i><div><b>QR değişmeden güncelleme</b>Fiyatı ya da ürünü panelden değiştirin; masadaki QR aynı kalır, yeniden baskı yok.</div></div><div><i>⏰</i><div><b>Happy hour</b>Belirlediğiniz saatlerde indirimli ürünler menüde otomatik öne çıkar.</div></div></div></div><div class="grup"><h4>Sipariş</h4><div class="ozl"><div><i>📲</i><div><b>Masadan sipariş</b>Misafir QR’ı okutur ya da NFC etikete dokunur; uygulama indirmeden sipariş verir.</div></div><div><i>👨‍🍳</i><div><b>Mutfak ve bar ekranı</b>Sipariş anında doğru istasyona düşer; yanlış ve unutulan sipariş kalmaz.</div></div><div><i>🙋</i><div><b>Garson sahiplenme</b>Garson siparişi tek dokunuşla üstlenir; kim hangi masaya bakıyor belli olur.</div></div><div><i>🔔</i><div><b>Anlık bildirim</b>Yeni siparişler personelin telefonuna Telegram üzerinden bildirilir.</div></div></div></div><div class="grup"><h4>İşletmeniz</h4><div class="ozl"><div><i>💰</i><div><b>Kasa ve muhasebe</b>Günlük ciro ve hesaplar tek panelde; Excel ve PDF rapor.</div></div><div><i>📦</i><div><b>Stok takibi</b>Ürün ve malzeme stoklarınızı izleyin.</div></div><div><i>📈</i><div><b>Kâr raporu</b>Hangi ürün kazandırıyor, hangisi kaybettiriyor; ürün bazında görün.</div></div><div><i>🏆</i><div><b>Personel performansı</b>Ekibinizin sipariş ve servis performansını takip edin.</div></div><div><i>📅</i><div><b>Rezervasyon</b>Masa rezervasyonlarını aynı panelden yönetin.</div></div><div><i>🏬</i><div><b>Çoklu şube</b>Birden fazla şubeyi tek hesaptan yönetin.</div></div></div></div>
+  <div class="md-ic"><div class="grup"><h4>Örnek TabServe menüsü</h4><div class="ornekler">
+  <figure><a href="../assets/kilavuz/menu-onizle.jpg" target="_blank" rel="noopener"><img src="../assets/kilavuz/menu-onizle.jpg" alt="TabServe müşteri menüsü: fotoğraflı öneriler, kategoriler, dil seçimi ve sepet" loading="lazy" width="729" height="511"></a><figcaption><b>Misafirin gördüğü menü</b>Fotoğraflı öneriler, kategoriler, dil seçimi, garson çağır, hesap iste ve sepet.</figcaption></figure>
+  <figure><a href="../assets/kilavuz/menu-duzenle.jpg" target="_blank" rel="noopener"><img src="../assets/kilavuz/menu-duzenle.jpg" alt="TabServe panelinde ürün fotoğrafları" loading="lazy" width="1456" height="819"></a><figcaption><b>Panelde ürün fotoğrafları</b>Fotoğrafları tek tek ya da toplu yükleyin; otomatik düzeltilip kırpılır.</figcaption></figure>
+  </div></div><div class="grup"><h4>Menünüz</h4><div class="ozl"><div><i>📷</i><div><b>Ürün fotoğrafları</b>Her ürüne kaliteli fotoğraf; fotoğraflı ürünler daha çok seçilir.</div></div><div><i>🌍</i><div><b>4 dilli menü</b>Türkçe, İngilizce, Arapça ve Rusça; turist misafir kendi dilinde okur.</div></div><div><i>🪄</i><div><b>Tümünü AI Doldur</b>Ürün içeriği, alerjen ve tahmini kalori ile çeviriler tek tıkla hazırlanır; siz onaylarsınız.</div></div><div><i>✏️</i><div><b>QR değişmeden güncelleme</b>Fiyatı ya da ürünü panelden değiştirin; masadaki QR aynı kalır, yeniden baskı yok.</div></div><div><i>⏰</i><div><b>Happy hour</b>Belirlediğiniz saatlerde indirimli ürünler menüde otomatik öne çıkar.</div></div></div></div><div class="grup"><h4>Sipariş</h4><div class="ozl"><div><i>📲</i><div><b>Masadan sipariş</b>Misafir QR’ı okutur ya da NFC etikete dokunur; uygulama indirmeden sipariş verir.</div></div><div><i>👨‍🍳</i><div><b>Mutfak ve bar ekranı</b>Sipariş anında doğru istasyona düşer; yanlış ve unutulan sipariş kalmaz.</div></div><div><i>🛎️</i><div><b>Garson çağır, hesap iste</b>Misafir tek dokunuşla garsonu çağırır ya da hesabı ister.</div></div><div><i>🙋</i><div><b>Garson sahiplenme</b>Garson siparişi tek dokunuşla üstlenir; kim hangi masaya bakıyor belli olur.</div></div><div><i>🔔</i><div><b>Anlık bildirim</b>Yeni siparişler personelin telefonuna Telegram üzerinden bildirilir.</div></div></div></div><div class="grup"><h4>İşletmeniz</h4><div class="ozl"><div><i>💰</i><div><b>Kasa ve muhasebe</b>Günlük ciro ve hesaplar tek panelde; Excel ve PDF rapor.</div></div><div><i>📦</i><div><b>Stok takibi</b>Ürün ve malzeme stoklarınızı izleyin.</div></div><div><i>📈</i><div><b>Kâr raporu</b>Hangi ürün kazandırıyor, hangisi kaybettiriyor; ürün bazında görün.</div></div><div><i>🏆</i><div><b>Personel performansı</b>Ekibinizin sipariş ve servis performansını takip edin.</div></div><div><i>📅</i><div><b>Rezervasyon</b>Masa rezervasyonlarını aynı panelden yönetin.</div></div><div><i>🏬</i><div><b>Çoklu şube</b>Birden fazla şubeyi tek hesaptan yönetin.</div></div></div></div>
   <div class="md-alt"><div class="t"><b>1 ay ücretsiz, taahhüt yok</b><span>Kurulumu ve menü aktarımını biz yapıyoruz · Ek donanım gerekmez · 0507 782 09 89</span></div>
   <div class="dugmeler"><a class="btn p" href="https://wa.me/905077820989?text=Merhaba%2C%20%C3%BCcretsiz%20QR%20men%C3%BC%20arac%C4%B1n%C4%B1%20kulland%C4%B1m%2C%20foto%C4%9Fraf%C4%B1%20men%C3%BC%20i%C3%A7in%20TabServe%E2%80%99i%20denemek%20istiyorum." rel="noopener">WhatsApp'tan başlayın</a><button class="btn" data-tsjson>Menümü aktarım için indir</button></div></div>
   </div></div></div>
 <div id="tost"></div>
 <a class="mobqr" href="#qrSonuc">QR kodumu göster ↓</a>
 <script src="../assets/qr.js?v=1"></script>
-<script src="../assets/qrmenu.js?v=2"></script>
-<script src="arac.js?v=2"></script>
+<script src="../assets/qrmenu.js?v=3"></script>
+<script src="arac.js?v=3"></script>
 </body>
 </html>

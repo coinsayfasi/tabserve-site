@@ -1,7 +1,7 @@
 /* TabServe ücretsiz QR menü — veri linkin içinde taşınır, sunucuda saklanmaz. */
 (function(g){
 'use strict';
-const RENK=[['Lacivert','#234386'],['Terracotta','#c4532f'],['Zeytin','#4d6b3c'],['Kahve','#6b4a2b'],['Gece','#1d1f24'],['Bordo','#8a2846']];
+const RENK=[['Lacivert','#234386'],['Terracotta','#c4532f'],['Zeytin','#4d6b3c'],['Kahve','#6b4a2b'],['Petrol','#14606a'],['Bordo','#8a2846']];
 const b64u={enc:u8=>{let s='';u8.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},
   dec:s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s);return Uint8Array.from(b,c=>c.charCodeAt(0))}};
 async function akis(u8,T){const st=new Blob([u8]).stream().pipeThrough(new T('deflate-raw'));return new Uint8Array(await new Response(st).arrayBuffer())}
@@ -14,7 +14,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 function fiyat(f){f=String(f||'').trim();if(!f)return'';return /^\d+([.,]\d{1,2})?$/.test(f)?f+' ₺':f}
 function sayi(f){const n=parseFloat(String(f||'').replace(/\s|₺|tl/gi,'').replace(',','.'));return isFinite(n)?n:0}
 function tabserveJson(m){const o={};(m.k||[]).forEach(k=>{if(!k.ad)return;o[k.ad]=(k.u||[]).filter(u=>u.ad).map(u=>{const r={isim:u.ad,fiyat:sayi(u.f)};if(u.d)r.icerik=u.d;return r})});return o}
-function html(m,opt){opt=opt||{};const r=(RENK[m.c]||RENK[0])[1];const koyu=m.c===4;const ks=(m.k||[]).filter(k=>k.ad&&(k.u||[]).some(u=>u.ad));
+function html(m,opt){opt=opt||{};const r=(RENK[m.c]||RENK[0])[1];const koyu=false;const ks=(m.k||[]).filter(k=>k.ad&&(k.u||[]).some(u=>u.ad));
   const harf=(m.a||'M').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toLocaleUpperCase('tr');
   const ig=String(m.i||'').replace(/^@/,'');
   return `<div class="tsm${koyu?' koyu':''}" style="--r:${r}">
