@@ -161,10 +161,21 @@ em.mark{font-style:normal;color:var(--orange-text)}.band em.mark,.board em.mark{
 }
 @media(max-width:640px){
   .hero{padding-top:36px}
-  .trays{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:18px 4px 4px;margin:0 -10px;scrollbar-width:none}
-  .trays::-webkit-scrollbar{display:none}
-  .tray{flex:0 0 74%;scroll-snap-align:center}
+  .vitrin{padding:24px 12px 0;margin:0 -6px}
+  .trays{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:22px 10px;align-items:start}
+  .trays>.tray:nth-child(3){grid-column:1/-1}
+  .tray{padding:7px}
+  .tag{font-size:19px;padding:6px 10px 5px;top:-14px;left:10px}
+  .ticket-head{padding:10px 10px;font-size:13.5px}
+  .ticket-body{padding:8px 8px 10px}
+  .ticket-row{font-size:12.5px}
+  .ticket-state span{font-size:11px;padding:7px 2px}
+  .trays>.tray:nth-child(3) .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
   .order-slip{display:none}
+  .sec{padding:76px 0}
+  h1{font-size:clamp(38px,11vw,48px)!important}
+}
+body.cb-open .stickycta{display:none!important}
 }
 
 /* ---------- pain → fix (adisyon strip) ---------- */
@@ -357,6 +368,19 @@ footer{background:var(--navy-ink);color:#c9d4ee;padding:60px 0 26px;font-size:15
 .kpi b{display:inline-block;transition:color .4s}
 .kpi b.bump{color:var(--orange-deep)}
 
+
+/* ---------- phone overrides (kept last so they win) ---------- */
+@media(max-width:640px){
+  .shelf-tabs{display:flex;width:100%}
+  .shelf-tabs button{flex:1;padding:12px 8px;font-size:14.5px}
+  .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -20px;padding:8px 20px 18px;scrollbar-width:none;scroll-padding:0 20px}
+  .strip::-webkit-scrollbar{display:none}
+  .strip>figure{flex:0 0 88%;scroll-snap-align:start}
+  .strip-hint{display:block!important}
+  .nums b{font-size:34px}
+  .kpi{padding:6px 7px}.kpi small{font-size:10.5px}.kpi b{font-size:15px}
+  .vitrin-caption{text-align:center;font-size:12.5px;padding:6px 8px 14px}
+}
 @media (prefers-reduced-motion:reduce){.js [data-rv],.js .trays .tray{opacity:1!important;transform:none!important}*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -585,6 +609,7 @@ footer{background:var(--navy-ink);color:#c9d4ee;padding:60px 0 26px;font-size:15
       <h2 class="sign" id="ss-t">Söz değil, <em class="mark">ekran.</em></h2>
       <p class="lead">Aşağıdakilerin hepsi panelin kendisinden. Demo şubemizde açıp kendiniz de bakabilirsiniz.</p>
     </div>
+    <p class="strip-hint" style="display:none;font-size:14px;color:var(--ink-3);margin:-28px 0 14px">Ekranları görmek için yana kaydırın →</p>
     <div class="strip">
       <figure class="f-hh"><div class="tray"><div class="tray-in"><img src="/assets/site/c_hh.webp" width="1200" height="448" loading="lazy" alt="Happy Hour tablosu: Adana Kebap yüzde 10, Baklava yüzde 15, Limonata yüzde 25 indirim ve saatleri"></div></div><figcaption><b>Happy Hour.</b> Boş saatleri doldurun; indirim saatinde açılır, saatinde kapanır.</figcaption></figure>
       <figure class="f-hava"><div class="tray"><div class="tray-in"><img src="/assets/site/c_hava.webp" width="1200" height="384" loading="lazy" alt="Hava durumu önerileri: soğukta sıcak içecek, sıcakta serinleten içecek mesajı"></div></div><figcaption><b>Hava önerileri.</b> Havaya göre doğru ürün menünün başına gelir.</figcaption></figure>
@@ -717,8 +742,8 @@ footer{background:var(--navy-ink);color:#c9d4ee;padding:60px 0 26px;font-size:15
 </div>
 
 <script>
-(function(){try{if(!localStorage.getItem('cookie_consent'))document.getElementById('cookie-banner').style.transform='none';}catch(e){}})();
-function cookieOK(v){try{localStorage.setItem('cookie_consent',v?'accepted':'rejected');}catch(e){}if(window.__grantConsent)__grantConsent(!!v);document.getElementById('cookie-banner').style.transform='translateY(160%)';}
+(function(){try{if(!localStorage.getItem('cookie_consent'))document.getElementById('cookie-banner').style.transform='none';document.body.classList.add('cb-open');}catch(e){}})();
+function cookieOK(v){document.body.classList.remove('cb-open');try{localStorage.setItem('cookie_consent',v?'accepted':'rejected');}catch(e){}if(window.__grantConsent)__grantConsent(!!v);document.getElementById('cookie-banner').style.transform='translateY(160%)';}
 
 var nav=document.getElementById('nav'),sticky=document.getElementById('stickycta'),hero=document.querySelector('.hero'),form=document.getElementById('basvuru');
 addEventListener('scroll',function(){var y=scrollY;nav.classList.toggle('scrolled',y>10);
