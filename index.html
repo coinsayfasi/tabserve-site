@@ -72,18 +72,10 @@ a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* glazed tile wall */
-.tiles{background-color:var(--tile);background-image:
-  linear-gradient(var(--grout) 1.5px,transparent 1.5px),
-  linear-gradient(90deg,var(--grout) 1.5px,transparent 1.5px),
-  linear-gradient(135deg,rgba(255,255,255,.9) 0 18%,transparent 18% 100%);
-  background-size:var(--tile-size) var(--tile-size),var(--tile-size) var(--tile-size),var(--tile-size) var(--tile-size);background-position:-1px -1px}
-/* enamel navy tile band */
-.band{background-color:var(--navy);background-image:
-  linear-gradient(rgba(255,255,255,.09) 1.5px,transparent 1.5px),
-  linear-gradient(90deg,rgba(255,255,255,.09) 1.5px,transparent 1.5px),
-  linear-gradient(135deg,rgba(255,255,255,.07) 0 16%,transparent 16% 100%);
-  background-size:var(--tile-size) var(--tile-size);background-position:-1px -1px;color:#fff}
+/* surfaces: soft daylight on the light sections, deep enamel navy on bands */
+.tiles{background:radial-gradient(1100px 520px at 85% -8%,rgba(35,67,134,.07),rgba(35,67,134,0) 70%),linear-gradient(180deg,#f7f8fb 0%,#f1f4f8 100%)}
+.tiles+.tiles{background:#fff}
+.band{background:radial-gradient(900px 520px at 12% 0%,#2f5bb3 0%,rgba(47,91,179,0) 65%),radial-gradient(700px 420px at 95% 100%,#1b3570 0%,rgba(27,53,112,0) 70%),var(--navy);color:#fff}
 
 /* signage type */
 .sign{font-family:var(--sign);font-weight:700;letter-spacing:-.01em;line-height:.98;text-transform:none}
@@ -140,7 +132,7 @@ em.mark{font-style:normal;color:var(--orange-text)}.band em.mark,.board em.mark{
 .ticket{font-family:var(--body);color:var(--ink)}
 .ticket-head{background:var(--navy-ink);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px}
 .ticket-head small{font-weight:500;color:#c9d4ee;font-size:12.5px}
-.ticket-body{padding:10px 12px 12px;display:grid;gap:7px}
+.ticket-body{padding:10px 12px 12px;display:grid;gap:7px}#titems{display:grid;gap:7px}
 .ticket-row{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;line-height:1.35;padding:8px 10px;border-radius:8px;background:var(--steel-1)}
 .ticket-row>span{white-space:nowrap}.ticket-row b{font-weight:600}.ticket-row i{font-style:normal;color:var(--ink-3);display:block;font-size:12.5px}
 .ticket-state{display:flex;gap:6px;margin-top:4px}
@@ -344,8 +336,30 @@ footer{background:var(--navy-ink);color:#c9d4ee;padding:60px 0 26px;font-size:15
 #cookie-banner .no{background:transparent;border:1.5px solid var(--steel-2);color:var(--ink-2);margin-right:6px}
 #cookie-banner .yes{background:var(--navy);border:0;color:#fff}
 
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* ---------- motion ---------- */
+.tray{transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.strip .tray:hover,.stage .tray:hover{transform:translateY(-5px);box-shadow:0 1px 0 #fff inset,0 -1px 0 var(--steel-3) inset,0 28px 40px -22px rgba(15,29,64,.6)}
+.js [data-rv]{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--i,0) * 80ms)}
+.js [data-rv].in{opacity:1;transform:none}
+.js .hero [data-rv]{transform:translateY(34px)}
+.js .trays .tray{opacity:0;transform:translateY(-36px) rotate(-1.5deg);transition:opacity .6s var(--ease),transform .9s cubic-bezier(.34,1.45,.64,1);transition-delay:calc(260ms + var(--i,0) * 120ms)}
+.js .trays.in .tray{opacity:1;transform:none}
+.js .trays.in .tag{animation:swing 1.6s cubic-bezier(.34,1.3,.64,1) both;animation-delay:calc(700ms + var(--i,0) * 120ms)}
+@keyframes swing{0%{transform:rotate(-16deg)}35%{transform:rotate(7deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(2deg)}100%{transform:rotate(-3deg)}}
+.js .slip[data-rv]{transform:translateY(-30px) rotate(-4deg);transform-origin:33px -20px}
+.js .slip[data-rv].in{transform:none}
+.ticket-body{transition:opacity .35s var(--ease),transform .45s var(--ease)}
+.ticket-body.out{opacity:0;transform:translateY(-10px)}
+.ticket-state span{transition:background-color .35s var(--ease),color .35s}
+.ticket-state span.done{background:#d9efe2;color:#1f7a44}
+.bars i{transition:height .9s cubic-bezier(.34,1.3,.64,1)}
+.kpi b{display:inline-block;transition:color .4s}
+.kpi b.bump{color:var(--orange-deep)}
+
+@media (prefers-reduced-motion:reduce){.js [data-rv],.js .trays .tray{opacity:1!important;transform:none!important}*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 <script src="/assets/analytics.js?v=3" defer></script>
 </head>
 <body>
@@ -391,12 +405,12 @@ footer{background:var(--navy-ink);color:#c9d4ee;padding:60px 0 26px;font-size:15
         </div>
         <div class="tray"><span class="tag">Mutfak</span>
           <div class="tray-in ticket" id="ticket">
-            <div class="ticket-head"><span>Masa 3 <span class="ticket-new" id="tnew">Yeni</span></span><small>20:15</small></div>
-            <div class="ticket-body">
-              <div class="ticket-row"><b>1× Adana Kebap</b><span>320 ₺</span></div>
+            <div class="ticket-head"><span><span id="tmasa">Masa 3</span> <span class="ticket-new" id="tnew">Yeni</span></span><small id="ttime">20:15</small></div>
+            <div class="ticket-body" id="tbody">
+              <div id="titems"><div class="ticket-row"><b>1× Adana Kebap</b><span>320 ₺</span></div>
               <div class="ticket-row"><div><b>1× Levrek Izgara</b><i>Not: az pişmiş olsun</i></div><span>420 ₺</span></div>
-              <div class="ticket-row"><b>2× Mercimek Çorbası</b><span>240 ₺</span></div>
-              <div class="ticket-state"><span id="st1">Mutfakta</span><span>Hazır</span><span>Teslim</span></div>
+              <div class="ticket-row"><b>2× Mercimek Çorbası</b><span>240 ₺</span></div></div>
+              <div class="ticket-state"><span id="st1">Mutfakta</span><span id="st2">Hazır</span><span id="st3">Teslim</span></div>
             </div>
           </div>
         </div>
@@ -409,7 +423,7 @@ footer{background:var(--navy-ink);color:#c9d4ee;padding:60px 0 26px;font-size:15
               <div class="kpi"><small>Sipariş</small><b id="sip">48</b></div>
               <div class="kpi"><small>Ort. teslim</small><b>9 dk</b></div>
             </div>
-            <div class="bars" aria-hidden="true"><i style="height:22%"></i><i style="height:30%"></i><i style="height:52%"></i><i style="height:74%"></i><i style="height:46%"></i><i style="height:38%"></i><i style="height:64%"></i><i class="hot" style="height:92%"></i></div>
+            <div class="bars" id="bars" aria-hidden="true"><i style="height:22%"></i><i style="height:30%"></i><i style="height:52%"></i><i style="height:74%"></i><i style="height:46%"></i><i style="height:38%"></i><i style="height:64%"></i><i class="hot" style="height:92%"></i></div>
           </div>
         </div>
       </div>
@@ -710,18 +724,56 @@ var nav=document.getElementById('nav'),sticky=document.getElementById('stickycta
 addEventListener('scroll',function(){var y=scrollY;nav.classList.toggle('scrolled',y>10);
   var f=form.getBoundingClientRect();sticky.classList.toggle('show',y>hero.offsetHeight*.8&&f.top>innerHeight);},{passive:true});
 
-/* the one orchestrated motion: the order slip travels the rail from the guest to the kitchen */
+/* hero: a living service — orders keep arriving, the kitchen ticket moves through its states, the boss panel counts */
 (function(){
-  var slip=document.getElementById('slip'),st=document.getElementById('st1'),tk=document.getElementById('ticket');
-  if(!slip||!slip.animate||matchMedia('(prefers-reduced-motion: reduce)').matches||innerWidth<641){if(st)st.classList.add('on');return;}
-  var dist=function(){return tk.getBoundingClientRect().left-slip.parentNode.getBoundingClientRect().left-slip.offsetLeft+20};
-  setTimeout(function(){
-    var a=slip.animate([{transform:'translateX(0)',opacity:1},{transform:'translateX('+dist()+'px)',opacity:1,offset:.82},{transform:'translateX('+dist()+'px) translateY(-26px)',opacity:0}],{duration:1500,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'});
-    a.onfinish=function(){
-      tk.animate([{boxShadow:'0 0 0 0 rgba(237,115,40,.0)'},{boxShadow:'0 0 0 6px rgba(237,115,40,.45)'},{boxShadow:'0 0 0 0 rgba(237,115,40,0)'}],{duration:900,easing:'ease-out'});
-      setTimeout(function(){st.classList.add('on')},500);
-    };
-  },700);
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(i){return document.getElementById(i)};
+  var slip=$('slip'),tk=$('ticket'),body=$('tbody'),items=$('titems'),masa=$('tmasa'),time=$('ttime'),
+      st=[$('st1'),$('st2'),$('st3')],ciro=$('ciro'),sip=$('sip'),bars=[].slice.call($('bars').children);
+  if(rm||!tk.animate){st[0].classList.add('on');return;}
+  var orders=[
+    {m:7,t:'20:17',total:660,it:[['2× Lahmacun','380 ₺'],['2× Ayran','100 ₺'],['1× Künefe','180 ₺','Not: fıstıklı']]},
+    {m:12,t:'20:19',total:630,it:[['1× Izgara Köfte','300 ₺'],['1× Çoban Salata','150 ₺'],['2× Türk Kahvesi','180 ₺']]},
+    {m:3,t:'20:22',total:980,it:[['1× Adana Kebap','320 ₺'],['1× Levrek Izgara','420 ₺','Not: az pişmiş olsun'],['2× Mercimek Çorbası','240 ₺']]}],
+    oi=0,total=12480,count=48,running=false,visible=true,timers=[];
+  var fmt=function(n){return '₺'+n.toLocaleString('tr-TR')};
+  function later(fn,ms){timers.push(setTimeout(fn,ms))}
+  function setState(n){st.forEach(function(e,i){e.classList.toggle('on',i===n);e.classList.toggle('done',i<n)})}
+  function countTo(el,from,to,pre){var t0=null;function f(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/900,1),e=1-Math.pow(1-p,3);el.textContent=pre(Math.round(from+(to-from)*e));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f);el.classList.add('bump');later(function(){el.classList.remove('bump')},1200)}
+  function render(o){masa.textContent='Masa '+o.m;time.textContent=o.t;slip.lastChild.textContent='Masa '+o.m+' · '+o.total+' ₺';
+    items.innerHTML=o.it.map(function(r){return '<div class="ticket-row">'+(r[2]?'<div><b>'+r[0]+'</b><i>'+r[2]+'</i></div>':'<b>'+r[0]+'</b>')+'<span>'+r[1]+'</span></div>'}).join('')}
+  function travel(done){
+    if(getComputedStyle(slip).display==='none'){done();return}
+    var d=tk.getBoundingClientRect().left-slip.parentNode.getBoundingClientRect().left-slip.offsetLeft+18;
+    slip.animate([{transform:'translateX(0) scale(.92)',opacity:0},{transform:'translateX(0) scale(1)',opacity:1,offset:.12},{transform:'translateX('+d+'px)',opacity:1,offset:.8},{transform:'translateX('+d+'px) translateY(-30px) scale(.9)',opacity:0}],{duration:1700,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'}).onfinish=done}
+  function arrive(o){
+    body.classList.add('out');
+    later(function(){render(o);setState(0);body.classList.remove('out');
+      tk.animate([{boxShadow:'0 0 0 0 rgba(237,115,40,0)'},{boxShadow:'0 0 0 7px rgba(237,115,40,.4)'},{boxShadow:'0 0 0 0 rgba(237,115,40,0)'}],{duration:1000,easing:'ease-out'});
+      $('tnew').animate([{transform:'scale(.6)',opacity:0},{transform:'scale(1.15)',opacity:1},{transform:'scale(1)'}],{duration:500,easing:'cubic-bezier(.34,1.56,.64,1)'})},350);
+    later(function(){setState(1)},1900);
+    later(function(){setState(2);
+      countTo(ciro,total,total+o.total,fmt);total+=o.total;countTo(sip,count,count+1,String);count++;
+      var last=bars[bars.length-1];last.style.height=Math.min(100,parseFloat(last.style.height)+6)+'%'},3300);
+    later(cycle,6200)}
+  function cycle(){if(!visible){running=false;return}running=true;var o=orders[oi++%orders.length];travel(function(){arrive(o)})}
+  setState(0);
+  new IntersectionObserver(function(en){visible=en[0].isIntersecting&&!document.hidden;if(visible&&!running)later(cycle,running===false&&oi===0?1500:400)},{threshold:.35}).observe(tk);
+  document.addEventListener('visibilitychange',function(){visible=!document.hidden;if(visible&&!running)cycle()});
+})();
+
+/* entrance + scroll reveal */
+(function(){
+  var hero=document.querySelector('.hero-grid>div:first-child');
+  [].forEach.call(hero.children,function(el,i){el.setAttribute('data-rv','');el.style.setProperty('--i',i)});
+  var trays=document.querySelector('.trays');[].forEach.call(trays.children,function(el,i){el.style.setProperty('--i',i);el.querySelector('.tag').style.setProperty('--i',i)});
+  var groups=['.sec-head','.pain article','.shelf-tabs','.board-group','.board>h2','.board>.lead','.strip figure','.law','.slip','.proof>*','.tool','.faq h2','.faq details','.signup>div','.form'];
+  groups.forEach(function(sel){[].forEach.call(document.querySelectorAll(sel),function(el){el.setAttribute('data-rv','');
+    var sib=[].filter.call(el.parentNode.children,function(x){return x.matches(sel)});el.style.setProperty('--i',Math.min(sib.indexOf(el),6))})});
+  if(!('IntersectionObserver' in window)||/[?&]statik\b/.test(location.search)){document.querySelectorAll('[data-rv],.trays').forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('[data-rv]').forEach(function(e){io.observe(e)});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){trays.classList.add('in');hero.querySelectorAll('[data-rv]').forEach(function(e){e.classList.add('in')})})});
 })();
 
 /* role shelves */
