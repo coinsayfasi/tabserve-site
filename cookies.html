@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Çerez Politikası — TabServe</title>
-<meta name="description" content="www.tabserve.com.tr sitesi çerez politikası.">
+<title>Çerezler ve Tercihler — TabServe</title>
+<meta name="description" content="TabServe Çerezler ve Tercihler. Başvuru yolları ve veri işleme bilgileri.">
 <link rel="canonical" href="https://www.tabserve.com.tr/cookies.html">
 <meta name="robots" content="index,follow">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -52,32 +52,31 @@ table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
 td,th{border:1px solid var(--line);padding:8px 10px;text-align:left;color:#333}
 th{background:#f3f1ec}
 .tablo{overflow-x:auto}
+body{overflow-wrap:anywhere}.page h1{line-height:1.16}.page p+p{margin-top:12px}.page p a,.page li a{text-decoration:underline;text-underline-offset:3px}
+.legal-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:8px;margin:32px 0}
+.legal-list a,.paper{background:white;border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-weight:600;font-size:15px}
+.page .paper{margin:18px 0;font-weight:400}.paper p{padding:12px 0;border-bottom:1px dashed #9ea9be}.paper p:nth-child(5){padding-bottom:100px}
+.print{display:inline-block;background:#234386;color:white;padding:12px 20px;font:600 16px Inter,sans-serif;border-radius:22px;border:none;cursor:pointer;margin-top:12px}
+@media(max-width:680px){.nav-links{display:none}.foot-grid{grid-template-columns:1fr}.page h1{font-size:29px}}
+@media print{nav,footer,.print,.legal-list,.crumb{display:none}body{background:white}.page{padding:0}.page h1{font-size:23px}.page p,.page li{font-size:13px}.page h2{margin-top:12px}.paper p{margin:0!important}}
 </style>
+<script defer src="/assets/privacy-cleanup.js"></script>
 </head>
 <body>
 <nav><div class="nwrap">
   <a class="logo" href="/"><img src="/assets/logo.svg" alt="TabServe">TabServe</a>
-  <div class="nav-links"><a href="/#ozellikler">Özellikler</a><a href="/#nasil">Nasıl Çalışır</a><a href="mailto:teknopattv@gmail.com">İletişim</a></div>
+  <div class="nav-links"><a href="/#ozellikler">Özellikler</a><a href="/#roller">Nasıl Çalışır</a><a href="mailto:amerve.eroglu@gmail.com">İletişim</a></div>
 </div></nav>
 <main class="wrap page">
-  <div class="crumb"><a href="/">Ana Sayfa</a> › Çerez Politikası</div>
-  <h1>Çerez Politikası</h1>
-  <p class="meta">Son güncelleme: 29 Kasım 2026</p>
-
-  <p>Bu Site, ziyaretçi trafiğini anlamak için sınırlı sayıda çerez kullanır. Aşağıda hangi çerezleri kullandığımızı ve nasıl yönetebileceğinizi bulabilirsiniz.</p>
-
-  <h2>Kullandığımız çerezler</h2>
-  <div class="tablo"><table>
-    <tr><th>Tür</th><th>Amaç</th><th>Süre</th></tr>
-    <tr><td>Analitik (Google Analytics)</td><td>Toplam ziyaretçi sayısı ve trafik kaynaklarını anlamak</td><td>13 aya kadar</td></tr>
-    <tr><td>Tercih</td><td>Çerez onayı tercihinizi hatırlamak (localStorage)</td><td>Tarayıcıda kalıcı</td></tr>
-  </table></div>
-
-  <h2>Çerezleri yönetme</h2>
-  <p>Site'ye ilk girişinizde çıkan banner üzerinden analitik çerezlerini kabul edebilir veya reddedebilirsiniz. Ayrıca tarayıcı ayarlarınızdan çerezleri her zaman silebilir veya engelleyebilirsiniz.</p>
-
-  <h2>İletişim</h2>
-  <p>Sorularınız için: <a href="mailto:teknopattv@gmail.com">teknopattv@gmail.com</a>.</p>
+  <div class="crumb"><a href="/">TabServe</a> / Güvenlik ve yasal bilgiler</div>
+  <h1>Çerezler ve Tercihler</h1>
+  <p class="meta">Güncelleme · 18 Aralık 2026</p>
+<p>Bu metin www.tabserve.com.tr içindir. Google Analytics ve reklam etiketleri kapalıdır. Tanıtım sitesini okumak için bir takip izni vermeniz gerekmez.</p>
+<h2>Tarayıcıdaki kayıtlar</h2><p>Ücretsiz QR menü aracındaki <code>tsqrmenu</code> kaydı taslağınızı aynı cihazda açmanızı sağlar. Tarayıcınızın yerel depolamasında siz silene veya tarayıcı temizleyene kadar kalır. Paylaşılan QR bağlantıları bundan bağımsızdır.</p>
+<p>Eski <code>cookie_consent</code> tercihi artık analitik başlatmaz. Bu siteden erişilebilen eski Google Analytics çerezleri ve bu tercih ziyaret sırasında temizlenir. Diğer alan adlarına ait kayıtları tarayıcınızın site verileri bölümünden yönetebilirsiniz.</p>
+<button class="print" id="erase-draft" type="button">Bu cihazdaki QR taslağını sil</button><p role="status" id="draft-status"></p>
+<script>document.getElementById('erase-draft').onclick=function(){if(!confirm('Bu tarayıcıdaki menü taslağı kalıcı olarak silinsin mi?'))return;const out=document.getElementById('draft-status');try{localStorage.removeItem('tsqrmenu');out.textContent='Bu tarayıcıda kayıtlı taslak yok.'}catch(e){out.textContent='Tarayıcı ayarlarından site verilerini temizleyin.'}}</script>
+<h2>Sipariş uygulaması</h2><p>Oturum, dil ve bildirim tercihleri için <a href="https://siparis.tabserve.com.tr/cerez">sipariş uygulamasının çerez sayfasını</a> inceleyin. E-posta, WhatsApp ve ödeme sağlayıcısı kendi hizmetlerinde kendi teknolojilerini kullanabilir.</p><div class="legal-list" aria-label="Güvenlik ve yasal bilgiler"><a href="/kvkk.html">KVKK Aydınlatma Metni</a><a href="/privacy.html">Gizlilik Politikası</a><a href="/cookies.html">Çerezler ve Tercihler</a><a href="/guvenlik.html">Bilgi Güvenliği</a><a href="/odeme-iade.html">Ödeme, İptal ve İade</a><a href="/basvuru.html">KVKK Başvuru Formu</a><a href="/saklama.html">Saklama ve İmha</a><a href="/terms.html">Kullanım Şartları</a></div>
 </main>
 <footer class="site-footer">
   <div class="wrap foot-grid">
@@ -87,12 +86,12 @@ th{background:#f3f1ec}
     </div>
     <div class="foot-col"><p class="fh">Sistem</p>
       <a href="/#ozellikler">Özellikler</a>
-      <a href="/#nasil">Nasıl Çalışır</a>
+      <a href="/#roller">Nasıl Çalışır</a>
       <a href="/kilavuz/">Panel Kılavuzu</a>
-      <a href="/#iletisim">Demo Talep Et</a></div>
+      <a href="/#basvuru">Demo Talep Et</a></div>
     <div class="foot-col"><p class="fh">Kurumsal</p>
       <a href="/about.html">Hakkımızda</a>
-      <a href="mailto:teknopattv@gmail.com">İletişim</a>
+      <a href="mailto:amerve.eroglu@gmail.com">İletişim</a>
       <a href="/privacy.html">Gizlilik Politikası</a>
       <a href="/cookies.html">Çerez Politikası</a>
       <a href="/terms.html">Kullanım Şartları</a></div>

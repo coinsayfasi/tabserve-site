@@ -79,7 +79,7 @@ $('#kartIndir2').onclick=()=>$('#kartIndir').click();
 $('#linkKopyala').onclick=async()=>{try{await navigator.clipboard.writeText(link);tost('Link kopyalandı')}catch(e){prompt('Linki kopyalayın:',link)}};
 $('#jsonIndir').onclick=()=>{indir(new Blob([JSON.stringify(TSMenu.tabserveJson(m),null,1)],{type:'application/json'}),dosyaAdi()+'-tabserve-menu.json');tost('Dosya indirildi: TabServe panelinde Menü yükle ile içe aktarın')};
 
-function modalAc(){$('#tsModal').classList.add('acik');document.body.style.overflow='hidden';try{window.gtag&&gtag('event','qr_foto_tabserve')}catch(e){}}
+function modalAc(){$('#tsModal').classList.add('acik');document.body.style.overflow='hidden';}
 function modalKapat(){$('#tsModal').classList.remove('acik');document.body.style.overflow=''}
 document.addEventListener('click',e=>{if(e.target.closest('[data-tsac]')){e.preventDefault();modalAc()}else if(e.target.closest('[data-tskapat]')||e.target.id==='tsModal')modalKapat();else if(e.target.closest('[data-tsjson]'))$('#jsonIndir').click()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')modalKapat()});

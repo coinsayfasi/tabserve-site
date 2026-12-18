@@ -175,7 +175,6 @@ em.mark{font-style:normal;color:var(--orange-text)}.band em.mark,.board em.mark{
   .sec{padding:76px 0}
   h1{font-size:clamp(38px,11vw,48px)!important}
 }
-body.cb-open .stickycta{display:none!important}
 }
 
 /* ---------- pain → fix (adisyon strip) ---------- */
@@ -340,24 +339,14 @@ section{position:relative}
 .promise li{display:flex;gap:12px;color:#e9eefa}
 .promise svg{width:22px;height:22px;color:var(--orange);flex:none;margin-top:1px}
 .form{background:#fff;color:var(--ink);border-radius:18px;padding:32px;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
-.form .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.field{display:grid;gap:7px}
-.field.full{grid-column:1/-1}
-.field label{font-weight:600;font-size:15px;color:var(--navy-ink)}
-.field input,.field select,.field textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--tile);border:1.5px solid var(--steel-2);border-radius:10px;padding:13px 14px;transition:border-color .2s,background-color .2s}
-.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--navy);background:#fff;box-shadow:0 0 0 4px rgba(35,67,134,.14)}
-.field [aria-invalid="true"]{border-color:#c0392b}
-.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-2);margin:18px 0 20px}
-.consent input{width:20px;height:20px;accent-color:var(--navy);margin-top:2px;flex:none}
-.consent a{color:var(--navy)}
-.form .btn{width:100%;justify-content:center}
-.form .btn[disabled]{opacity:.7;cursor:progress}
-.form-msg{margin-top:14px;font-size:15px;min-height:1.4em}
-.form-msg.ok{color:#1f7a44;font-weight:600}
-.form-msg.err{color:#b03a2e}
-.hp{position:absolute;left:-9999px}
-@media(max-width:900px){.signup{grid-template-columns:minmax(0,1fr)}.form .grid{grid-template-columns:1fr}}
-
+.form p{margin:12px 0;overflow-wrap:anywhere}
+.form small{display:block;color:var(--ink-2);line-height:1.5}
+.form .btn{justify-content:center;text-align:center;line-height:1.25}
+.trust{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;padding:50px 24px}
+.trust p{max-width:65ch;color:var(--ink-2);margin-top:10px}
+.legal-links{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:30px}
+.legal-links a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){.signup{grid-template-columns:minmax(0,1fr);gap:24px}.form{padding:22px}.form .btn{padding:14px 15px}}
 /* ---------- footer ---------- */
 footer{background:var(--navy-ink);color:#c9d4ee;padding:60px 0 26px;font-size:15px}
 .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
@@ -374,11 +363,6 @@ footer{background:var(--navy-ink);color:#c9d4ee;padding:60px 0 26px;font-size:15
 .stickycta b{font-size:15px;font-weight:600}
 .stickycta .btn{padding:12px 18px;font-size:15px}
 @media(max-width:720px){.stickycta{display:flex}}
-#cookie-banner{position:fixed;left:12px;right:12px;bottom:12px;z-index:80;max-width:720px;margin:0 auto;background:#fff;color:var(--ink);border:1px solid var(--grout);border-radius:14px;padding:14px 16px;font-size:14.5px;box-shadow:0 20px 40px -20px rgba(15,29,64,.5);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;transform:translateY(160%);transition:transform .35s var(--ease)}
-#cookie-banner a{color:var(--navy)}
-#cookie-banner button{font:600 14px/1 var(--body);border-radius:999px;padding:10px 16px;cursor:pointer}
-#cookie-banner .no{background:transparent;border:1.5px solid var(--steel-2);color:var(--ink-2);margin-right:6px}
-#cookie-banner .yes{background:var(--navy);border:0;color:#fff}
 
 
 /* ---------- motion ---------- */
@@ -417,7 +401,7 @@ footer{background:var(--navy-ink);color:#c9d4ee;padding:60px 0 26px;font-size:15
 @media (prefers-reduced-motion:reduce){.js [data-rv],.js .trays .tray{opacity:1!important;transform:none!important}*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
-<script src="/assets/analytics.js?v=3" defer></script>
+<script defer src="/assets/privacy-cleanup.js"></script>
 </head>
 <body>
 
@@ -729,7 +713,7 @@ footer{background:var(--navy-ink);color:#c9d4ee;padding:60px 0 26px;font-size:15
   <div class="wrap">
     <div class="sec-head">
       <h2 class="sign" id="steps-t">Kurulum bizden, servis sizden.</h2>
-      <p class="lead">Başvurudan sonra 24 saat içinde arıyoruz. Gerisi üç adım.</p>
+      <p class="lead">Demo talebinize 24 saat içinde dönüş yapıyoruz. Kurulum üç adımda tamamlanıyor.</p>
     </div>
     <div class="steps">
       <div class="slip"><span class="no">Adım 1</span><h3>Menünüzü biz gireriz</h3><p>Ürünler, fiyatlar, fotoğraflar, masalar. QR/NFC kartlarınızı ve yazıcınızı da kurarız.</p></div>
@@ -774,32 +758,29 @@ footer{background:var(--navy-ink);color:#c9d4ee;padding:60px 0 26px;font-size:15
 </section>
 
 <!-- SIGNUP -->
+<section class="tiles" aria-labelledby="guvenlik-t"><div class="wrap trust">
+  <div><h2 class="sign" id="guvenlik-t">Hesabınız <em class="mark">masanızda kalır.</em></h2>
+  <p>Son sipariş kapandığında önceki masa oturumu yeni hesabı göremez. Ekip üyeleri yetkilerine göre çalışır. Kart bilgilerinizi iyzico ödeme ekranına girersiniz.</p></div>
+  <a class="btn btn-quiet" href="/guvenlik.html">Güvenlik önlemlerini inceleyin →</a>
+</div></section>
 <section class="sec band" id="basvuru" aria-labelledby="su-t">
   <div class="wrap signup">
     <div>
       <h2 class="sign" id="su-t">1 ay ücretsiz deneyin.</h2>
-      <p class="lead">Formu doldurun, 24 saat içinde sizi arayalım. Kurulumu birlikte planlayalım.</p>
+      <p class="lead">Ücretsiz deneme için e-posta gönderin. Kurulumu birlikte planlayalım.</p>
       <ul class="promise">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Kurulum ve menü girişi bizden</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Kredi kartı istemiyoruz, taahhüt yok</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>24 saat içinde dönüş</li>
       </ul>
     </div>
-    <form class="form" id="trial" novalidate>
-      <div class="grid">
-        <div class="field"><label for="f-ad">Adınız</label><input id="f-ad" name="ad" autocomplete="name" required maxlength="80"></div>
-        <div class="field"><label for="f-tel">Telefon</label><input id="f-tel" name="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" required maxlength="20"></div>
-        <div class="field"><label for="f-isl">İşletme adı</label><input id="f-isl" name="isletme" autocomplete="organization" required maxlength="100"></div>
-        <div class="field"><label for="f-sehir">Şehir</label><input id="f-sehir" name="sehir" autocomplete="address-level2" maxlength="60"></div>
-        <div class="field"><label for="f-tur">İşletme türü</label><select id="f-tur" name="tur"><option>Restoran</option><option>Kafe</option><option>Butik kafe</option><option>Pastane</option><option>Beach club</option><option>Otel</option><option>Bar / pub</option><option>Otel restoranı</option><option>Diğer</option></select></div>
-        <div class="field"><label for="f-sube">Şube sayısı</label><select id="f-sube" name="sube"><option>1</option><option>2–3</option><option>4–10</option><option>10+</option></select></div>
-        <div class="field full"><label for="f-not">Notunuz (isteğe bağlı)</label><textarea id="f-not" name="not" rows="3" maxlength="600" placeholder="Masa sayısı, en çok neye ihtiyacınız var…"></textarea></div>
-      </div>
-      <input class="hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="consent"><input type="checkbox" id="f-kvkk" name="kvkk" required><span>Bilgilerimin bana dönüş yapılması amacıyla işlenmesini kabul ediyorum. <a href="/privacy.html">Gizlilik Politikası</a></span></label>
-      <button class="btn btn-primary" type="submit" id="f-btn">Ücretsiz denemeyi başlat</button>
-      <p class="form-msg" id="f-msg" role="status" aria-live="polite"></p>
-    </form>
+    <div class="form">
+      <h3>Demo için bize yazın</h3>
+      <p>İşletme türünüzü ve görmek istediğiniz özelliği yazmanız yeterli. Telefon numarası veya müşteri bilgisi göndermeyin.</p>
+      <a class="btn btn-primary" href="mailto:amerve.eroglu@gmail.com?subject=TabServe%20demo%20talebi">E-posta ile demo isteyin</a>
+      <p>amerve.eroglu@gmail.com</p>
+      <small>Bağlantı e-posta uygulamanızı açar. İletinizi siz gönderirsiniz. Gmail yurt dışında veri işleyebilir. <a href="/kvkk.html">KVKK aydınlatma metni</a></small>
+    </div>
   </div>
 </section>
 </main>
@@ -819,24 +800,17 @@ footer{background:var(--navy-ink);color:#c9d4ee;padding:60px 0 26px;font-size:15
         <a href="/menu-kalori-zorunlulugu/">Menüde kalori zorunluluğu</a><a href="/temassiz-siparis-sistemi/">Temassız sipariş sistemi nedir?</a><a href="/qr-menu/">QR menü</a><a href="/ucretsiz-qr-menu/">Ücretsiz QR menü oluştur</a><a href="/restoran-adisyon-programi/">Restoran adisyon programı</a><a href="/kafe-yazilimi/">Kafe yazılımı</a>
       </div>
       <div><h4>Kurumsal</h4>
-        <a href="/about.html">Hakkımızda</a><a href="mailto:teknopattv@gmail.com">İletişim</a><a href="/privacy.html">Gizlilik Politikası</a><a href="/cookies.html">Çerez Politikası</a><a href="/terms.html">Kullanım Şartları</a>
+        <a href="/about.html">Hakkımızda</a><a href="mailto:amerve.eroglu@gmail.com">İletişim</a><a href="/privacy.html">Gizlilik Politikası</a><a href="/cookies.html">Çerez Politikası</a><a href="/terms.html">Kullanım Şartları</a>
       </div>
     </div>
+    <div class="legal-links"><b>Güvenlik ve yasal bilgiler</b><a href="/guvenlik.html">Bilgi güvenliği</a><a href="/kvkk.html">KVKK aydınlatma metni</a><a href="/basvuru.html">KVKK başvurusu</a><a href="/saklama.html">Saklama ve imha</a><a href="/odeme-iade.html">Ödeme, iptal ve iade</a></div>
     <div class="foot-bottom"><span>© 2026 TabServe · Aycan Merve Güneş</span><span>Türkiye'de yapıldı</span></div>
   </div>
 </footer>
 
 <div class="stickycta" id="stickycta"><b>1 ay ücretsiz</b><a class="btn btn-primary" href="#basvuru">Hemen deneyin</a></div>
 
-<div id="cookie-banner" role="region" aria-label="Çerez tercihi">
-  <span>Analitik için çerez kullanıyoruz. <a href="/cookies.html">Çerez Politikası</a></span>
-  <span><button class="no" onclick="cookieOK(0)">Reddet</button><button class="yes" onclick="cookieOK(1)">Kabul et</button></span>
-</div>
-
 <script>
-(function(){try{if(!localStorage.getItem('cookie_consent'))document.getElementById('cookie-banner').style.transform='none';document.body.classList.add('cb-open');}catch(e){}})();
-function cookieOK(v){document.body.classList.remove('cb-open');try{localStorage.setItem('cookie_consent',v?'accepted':'rejected');}catch(e){}if(window.__grantConsent)__grantConsent(!!v);document.getElementById('cookie-banner').style.transform='translateY(160%)';}
-
 var nav=document.getElementById('nav'),sticky=document.getElementById('stickycta'),hero=document.querySelector('.hero'),form=document.getElementById('basvuru');
 addEventListener('scroll',function(){var y=scrollY;nav.classList.toggle('scrolled',y>10);
   var f=form.getBoundingClientRect();sticky.classList.toggle('show',y>hero.offsetHeight*.8&&f.top>innerHeight);},{passive:true});
@@ -940,26 +914,6 @@ addEventListener('scroll',function(){var y=scrollY;nav.classList.toggle('scrolle
     t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();pick(tabs[(i+d+tabs.length)%tabs.length],true);}});});
 })();
 
-/* trial form */
-(function(){
-  var f=document.getElementById('trial'),msg=document.getElementById('f-msg'),btn=document.getElementById('f-btn');
-  f.addEventListener('submit',function(e){
-    e.preventDefault();msg.className='form-msg';msg.textContent='';
-    var bad=null;['f-ad','f-tel','f-isl'].forEach(function(id){var el=document.getElementById(id);var ok=el.value.trim().length>1&&(id!=='f-tel'||el.value.replace(/\D/g,'').length>=10);el.setAttribute('aria-invalid',!ok);if(!ok&&!bad)bad=el;});
-    var k=document.getElementById('f-kvkk');
-    if(bad){msg.className='form-msg err';msg.textContent=bad.id==='f-tel'?'Telefon numaranızı 10 haneli yazın, size buradan döneceğiz.':'Adınızı, telefonunuzu ve işletme adını yazın.';bad.focus();return;}
-    if(!k.checked){msg.className='form-msg err';msg.textContent='Size dönebilmemiz için onay kutusunu işaretleyin.';k.focus();return;}
-    var data={};new FormData(f).forEach(function(v,key){data[key]=v;});
-    btn.disabled=true;btn.textContent='Gönderiliyor…';
-    fetch('/api/basvuru',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
-      .then(function(r){if(!r.ok)throw 0;return r.json();})
-      .then(function(){f.reset();msg.className='form-msg ok';msg.textContent='Başvurunuz bize ulaştı. 24 saat içinde sizi arayacağız.';btn.textContent='Gönderildi';
-        try{window.gtag&&gtag('event','generate_lead',{method:'trial_form'})}catch(_){}})
-      .catch(function(){btn.disabled=false;btn.textContent='Ücretsiz denemeyi başlat';msg.className='form-msg err';
-        var body=encodeURIComponent('Ad: '+data.ad+'\nTelefon: '+data.telefon+'\nİşletme: '+data.isletme+'\nŞehir: '+(data.sehir||'')+'\nTür: '+data.tur+'\nŞube: '+data.sube+'\nNot: '+(data.not||''));
-        msg.innerHTML='Şu an gönderemedik. <a href="mailto:teknopattv@gmail.com?subject=TabServe%201%20ay%20%C3%BCcretsiz%20deneme&body='+body+'">E-postayla gönderin</a>, aynı hızla döneriz.';});
-  });
-})();
 </script>
 </body>
 </html>
