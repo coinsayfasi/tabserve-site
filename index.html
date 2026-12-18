@@ -234,8 +234,6 @@ section{position:relative}
 /* ---------- wall menu board ---------- */
 .board{background:var(--navy-ink);color:#fff;border-radius:20px;padding:56px 56px 48px;box-shadow:0 40px 80px -50px rgba(15,29,64,.8),inset 0 0 0 10px #22345f,inset 0 0 0 11px rgba(255,255,255,.08)}
 .board h2{color:#fff}
-.alert-demo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:20px 36px;align-items:center;padding:22px;margin:22px 0;border-radius:16px;background:#ffffff0d;border:1px solid #ffffff35}
-.alert-demo a,.alert-demo b{color:#ffb27d;font-weight:750}.alert-demo a{font-size:21px}.alert-demo p{margin:8px 0 0;font-size:16px;color:#e5ecff;line-height:1.55}.alert-demo label{display:flex;justify-content:space-between}.alert-demo input{display:block;width:100%;height:32px;accent-color:#ff9a57;margin:4px 0;cursor:pointer}.alert-demo output{font-size:15px;font-weight:650;color:#fff}
 #hesap-bolme,#ozellikler,#roller,#basvuru{scroll-margin-top:74px}
 .bill-demo{display:grid;grid-template-columns:1.15fr 1fr;gap:8%;align-items:center}
 .bill-demo h2{color:var(--navy-ink)}
@@ -608,13 +606,6 @@ footer{background:var(--navy-ink);color:#c9d4ee;padding:60px 0 26px;font-size:15
     <div class="board">
       <h2 class="sign" id="board-t">Panelde <em class="mark">neler var?</em></h2>
       <p class="lead">Bir bölüm seçin. Her düğme sizi kılavuzdaki ilgili örneğe götürür. Panelde gördüğünüz seçenekler yetkinize göre değişir.</p>
-      <aside class="alert-demo" aria-labelledby="alert-title">
-        <div><a id="alert-title" href="/kilavuz/#akilli-uyarilar">Akıllı Uyarılar ↗</a>
-        <p>Net tahsilat geçen haftanın aynı saatinde 5.000 ₺, bugün 3.000 ₺. Şubeniz hangi düşüşte uyarı alsın?</p></div>
-        <div><label for="alert-limit">Örnek uyarı eşiği <b id="alert-number">%30</b></label>
-        <input type="range" min="5" max="70" step="5" value="30" id="alert-limit">
-        <output for="alert-limit" id="alert-out">%40 düşüş · Uyarı oluşur</output></div>
-      </aside>
       <div class="find-tool">
         <input type="search" id="panel-search" placeholder="Özellik ara" aria-label="Panelde özellik ara">
         <a class="btn btn-primary" href="/kilavuz/">Panel Kılavuzu →</a>
@@ -650,14 +641,13 @@ footer{background:var(--navy-ink);color:#c9d4ee;padding:60px 0 26px;font-size:15
           <a href="/kilavuz/#sube-tenant-yonetimi">Şube/Tenant Yönetimi</a>
         </details>
         </div><div>
-        <details class="toolset" open><summary>Kasa ve finans <small>9</small></summary>
+        <details class="toolset" open><summary>Kasa ve finans <small>8</small></summary>
           <a href="/kilavuz/#nakit-kontrol">Nakit Kontrol</a>
           <a href="/kilavuz/#kasa-acilis">Kasa Açılış</a>
           <a href="/kilavuz/#kasa-kapanis">Kasa Kapanış</a>
           <a href="/kilavuz/#anomaliler">Anomaliler</a>
           <a href="/kilavuz/#kasiyer-raporu">Kasiyer Raporu</a>
           <a href="/kilavuz/#gunluk-k-r">Günlük Kâr</a>
-          <a href="/kilavuz/#akilli-uyarilar" data-terms="ciro marj maliyet stok tahsilat kural otomasyon">Akıllı Uyarılar</a>
           <a href="/kilavuz/#muhasebe">Muhasebe</a>
           <a href="/kilavuz/#online-odeme">Online Ödeme</a>
         </details>
@@ -842,14 +832,6 @@ addEventListener('scroll',function(){var y=scrollY;nav.classList.toggle('scrolle
   modes.forEach((b,i)=>b.addEventListener('click',()=>update(i===1)));
   bill.addEventListener('change',()=>update(true));
   const fold=t=>t.toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ı/g,'i');
-  const limit=document.getElementById('alert-limit');
-  function showLimit(){
-    document.getElementById('alert-number').textContent='%'+limit.value;
-    limit.setAttribute('aria-valuetext','Yüzde '+limit.value);
-    document.getElementById('alert-out').textContent='%40 düşüş · '+(Number(limit.value)<=40?'Uyarı oluşur':'Eşik aşılmadı');
-  }
-  limit.addEventListener('input',showLimit);
-  showLimit();
   const groups=Array.from(document.querySelectorAll('.toolset'));
   const initial=groups.map(g=>g.open);
   document.getElementById('panel-search').addEventListener('input',function(){
@@ -858,7 +840,7 @@ addEventListener('scroll',function(){var y=scrollY;nav.classList.toggle('scrolle
     groups.forEach((g,i)=>{
       let found=0;
       g.querySelectorAll('a').forEach(link=>{
-        link.hidden=!fold(link.textContent+' '+(link.dataset.terms||'')+' '+g.querySelector('summary').textContent).includes(q);
+        link.hidden=!fold(link.textContent+' '+g.querySelector('summary').textContent).includes(q);
         if(!link.hidden)found++;
       });
       g.hidden=!found;
