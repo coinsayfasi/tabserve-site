@@ -39,6 +39,7 @@
 {"@type":"Question","name":"Kurulum nasıl yapılıyor?","acceptedAnswer":{"@type":"Answer","text":"Menünüzü, masalarınızı, QR/NFC kartlarınızı ve yazıcı kurulumunu TabServe ekibi yapar. Taahhüt yoktur ve başvurunuza 24 saat içinde dönüş yapılır."}},
 {"@type":"Question","name":"Menüde kalori ve içerik zorunluluğuna uyumlu mu?","acceptedAnswer":{"@type":"Answer","text":"Evet. Her üründe kalori, alerjen ve içerik bilgisi gösterilebilir; ayrıca ürün başına karbon ayak izi raporlanır."}},
 {"@type":"Question","name":"Birden fazla şube destekleniyor mu?","acceptedAnswer":{"@type":"Answer","text":"Evet. Her şubenin menüsü, fiyatı ve raporları ayrı yönetilir."}},
+{"@type":"Question","name":"Tedarikçilerim de sisteme girebilir mi?","acceptedAnswer":{"@type":"Answer","text":"Evet. Panelden tedarikçinize kullanıcı adı ve şifre açarsınız; kendi paneline girip fiyatlarını yazar, taleplerinizi yanıtlar ve fatura ekler. Menünüzü, kasanızı ve başka tedarikçilerin fiyatlarını göremez. İsterse Telegram'dan anında bildirim alır."}},
 {"@type":"Question","name":"Fiyatlandırma nasıl?","acceptedAnswer":{"@type":"Answer","text":"İlk ay ücretsizdir. Sonrası şube sayısı ve kullanılacak modüllere göre işletmenize özel teklif olarak hazırlanır."}}
 ]}
 </script>
@@ -601,6 +602,34 @@ footer{background:var(--navy-ink);color:#c9d4ee;padding:60px 0 26px;font-size:15
   </div>
 </section>
 
+<!-- SUPPLIERS -->
+<section class="sec band" id="tedarikci" aria-labelledby="ted-t">
+  <div class="wrap">
+    <div class="shelf">
+      <div>
+        <h2 class="sign" id="ted-t">Tedarikçiye <em class="mark">telefon trafiği bitti.</em></h2>
+        <p class="lead">Fiyat sormak, sipariş vermek, faturayı toplamak tek ekranda. Tedarikçiniz kendi paneline girer, fiyatını kendisi yazar; siz en uygununu yan yana görürsünüz.</p>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Tedarikçiden fiyat al:</b> ürünü yazın, tedarikçileriniz kendi panelinden fiyatını girsin.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Fiyat karşılaştırma:</b> aynı ürün için en uygun fiyat yeşil, değişim yüzdeyle.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Tek dokunuşla talep:</b> fiyatın altındaki "Talep et" ile sipariş açılır, yazışma kayıtta kalır.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Fatura ve kilit:</b> fatura eklenince gider gerçek tutarla görünür, tamamlanan kayıt kilitlenir.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Telegram bildirimi:</b> tedarikçi talebinizi anında alır; siparişlerinizi ve garson mesajlarınızı görmez.</span></li>
+        </ul>
+        <a href="/kilavuz/#tedarikci" class="btn btn-quiet">Tedarikçi kılavuzunu açın →</a>
+      </div>
+      <div class="stage stage-boss">
+        <div class="tray s1"><span class="tag">Fiyat karşılaştırma</span><div class="tray-in"><img src="/assets/site/ted_fiyat.webp" width="1180" height="520" loading="lazy" alt="Fiyat karşılaştırma: Dana kıyma, Kuzu pirzola ve Tavuk but için üç tedarikçinin fiyatları yan yana, en uygun fiyatlar yeşil"></div></div>
+        <div class="tray s2"><span class="tag">Tedarikçinin telefonu</span><div class="tray-in tg">
+          <div class="tg-top"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6 12.6 1.2 11c-1-.3-1-1 .2-1.5l18.9-7.3c.9-.3 1.7.2 1.6 2.1z"/></svg></i><div><b>SmartGarson</b><small>Telegram · şimdi</small></div></div>
+          <b>Yeni ürün talebi</b> · Merkez Şube<br>Dana kıyma · 25 kg<br><span style="color:#5b6680">Not: Sabah 9'dan önce lazım</span>
+          <div class="tg-btns" style="grid-template-columns:1fr"><span class="on">Panelde aç</span></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sec tiles" id="ozellikler" aria-labelledby="board-t">
   <div class="wrap">
     <div class="board">
@@ -632,13 +661,14 @@ footer{background:var(--navy-ink);color:#c9d4ee;padding:60px 0 26px;font-size:15
           <a href="/kilavuz/#personel-performans">Personel Performans</a>
           <a href="/kilavuz/#kullanici-yonetimi">Kullanıcı Yönetimi</a>
         </details>
-        <details class="toolset"><summary>Tedarikçiler <small>6</small></summary>
-          <a href="/kilavuz/#tedarikciler-liste">Tedarikçiler</a>
-          <a href="/kilavuz/#tedarikci-dashboard">Tedarikçi Dashboard</a>
-          <a href="/kilavuz/#tedarikci-listesi">Tedarikçi Listesi</a>
-          <a href="/kilavuz/#urun-talepleri">Ürün Talepleri</a>
+        <details class="toolset"><summary>Tedarikçiler <small>7</small></summary>
+          <a href="/kilavuz/#tedarikciler-liste">Tedarikçilerim</a>
+          <a href="/kilavuz/#fiyat-al">Tedarikçiden fiyat al</a>
           <a href="/kilavuz/#fiyat-karsilastirma">Fiyat Karşılaştırma</a>
-          <a href="/kilavuz/#sube-tenant-yonetimi">Şube/Tenant Yönetimi</a>
+          <a href="/kilavuz/#urun-talepleri">Ürün Talepleri</a>
+          <a href="/kilavuz/#talep-fatura">Fatura ve kilit</a>
+          <a href="/kilavuz/#tedarikci-telegram">Telegram bildirimleri</a>
+          <a href="/kilavuz/#tedarikci-paneli">Tedarikçi paneli</a>
         </details>
         </div><div>
         <details class="toolset" open><summary>Kasa ve finans <small>8</small></summary>
@@ -690,7 +720,7 @@ footer{background:var(--navy-ink);color:#c9d4ee;padding:60px 0 26px;font-size:15
       <figure class="f-hh"><div class="tray"><div class="tray-in"><img src="/assets/site/c_hh.webp" width="1200" height="448" loading="lazy" alt="Happy Hour tablosu: Adana Kebap yüzde 10, Baklava yüzde 15, Limonata yüzde 25 indirim ve saatleri"></div></div><figcaption><b>Happy Hour.</b> Boş saatleri doldurun; indirim saatinde açılır, saatinde kapanır.</figcaption></figure>
       <figure class="f-hava"><div class="tray"><div class="tray-in"><img src="/assets/site/c_hava.webp" width="1200" height="384" loading="lazy" alt="Hava durumu önerileri: soğukta sıcak içecek, sıcakta serinleten içecek mesajı"></div></div><figcaption><b>Hava önerileri.</b> Havaya göre doğru ürün menünün başına gelir.</figcaption></figure>
       <figure class="f-stok"><div class="tray"><div class="tray-in"><img src="/assets/site/c_kpi.webp" width="1100" height="330" loading="lazy" alt="Panel özeti: ciro ve kâr kartları"></div></div><figcaption><b>Genel durum.</b> Ciro ve kâr, gün bitmeden.</figcaption></figure>
-      <figure class="f-muh"><div class="tray"><div class="tray-in"><img src="/assets/site/ted_list.webp" width="1568" height="563" loading="lazy" alt="Tedarikçi listesi: Anadolu Et ve Tavuk, Başkent Sebze Meyve, Ege Balık Hali, Kızılay İçecek Dağıtım, Temiz Ambalaj"></div></div><figcaption><b>Tedarikçiler.</b> Kimden ne aldığınız ve ne zaman teslim ettiği tek listede.</figcaption></figure>
+      <figure class="f-muh"><div class="tray"><div class="tray-in"><img src="/assets/site/ted_list.webp" width="1568" height="563" loading="lazy" alt="Tedarikçi listesi: Anadolu Et ve Tavuk, Başkent Sebze Meyve, Ege Balık Hali, Kızılay İçecek Dağıtım, Temiz Ambalaj"></div></div><figcaption><b>Tedarikçiler.</b> Kimden ne aldığınız, fiyatları ve faturaları tek yerde.</figcaption></figure>
       <figure class="f-rez"><div class="tray"><div class="tray-in"><img src="/assets/site/rez_list.webp" width="1568" height="597" loading="lazy" alt="Rezervasyon akışı: tarih, müşteri, masa, kişi sayısı, durum ve not"></div></div><figcaption><b>Rezervasyon.</b> Onaylandı, masada, tamamlandı; not ve kişi sayısıyla.</figcaption></figure>
       <figure class="f-qr"><div class="tray"><div class="tray-in"><img src="/assets/site/c_qr.webp" width="1400" height="709" loading="lazy" alt="Baskıya hazır logolu QR masa kartları"></div></div><figcaption><b>Masa kartları.</b> Logonuzla, baskıya hazır.</figcaption></figure>
     </div>
@@ -752,6 +782,7 @@ footer{background:var(--navy-ink);color:#c9d4ee;padding:60px 0 26px;font-size:15
       <details><summary>Ücretsiz ayın sonunda ne oluyor?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Devam etmek isterseniz şube sayınıza ve kullandığınız modüllere göre size özel teklif hazırlıyoruz. Taahhüt yok; istemezseniz bırakırsınız.</p></details>
       <details><summary>Menüde kalori zorunluluğuna uyumlu mu?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Evet. Her üründe kalori, alerjen ve içerik bilgisi gösterilir; ürün başına karbon ayak izi de raporlanır. Ayrıntılar <a href="/menu-kalori-zorunlulugu/">zorunluluk rehberimizde</a>.</p></details>
       <details><summary>Birden fazla şubem var, olur mu?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Olur. Her şubenin menüsü, fiyatı ve raporları ayrı yönetilir.</p></details>
+      <details><summary>Tedarikçilerim de sisteme girebilir mi?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Evet. Panelden tedarikçinize kullanıcı adı ve şifre açarsınız; kendi paneline girip fiyatlarını yazar, taleplerinizi yanıtlar ve fatura ekler. Menünüzü, kasanızı ve başka tedarikçilerin fiyatlarını göremez. İsterse Telegram'dan anında bildirim alır. <a href="/kilavuz/#tedarikci-paneli">Nasıl açılır?</a></p></details>
       <details><summary>Panelin nasıl kullanıldığını önceden görebilir miyim?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Evet, ekran ekran anlatan <a href="/kilavuz/">panel kılavuzumuz</a> açık.</p></details>
     </div>
   </div>

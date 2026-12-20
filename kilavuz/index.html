@@ -429,54 +429,67 @@ section > h2 .sayi{font-family:'Inter',sans-serif;font-size:12px;font-weight:700
 
   <section id="tedarikci">
     <h2>Tedarikçi <span class="sayi">6 bölüm</span></h2>
-    <p class="alt">Alım tarafı: tedarikçileriniz, talepleriniz ve fiyatlar.</p>
+    <p class="alt">Alım tarafı tek yerde: tedarikçileriniz, fiyatları, talepleriniz ve faturalar. Panelde <b>Tedarikçiler</b> menüsünden açılır; üstteki sekmelerle ekranlar arasında geçersiniz.</p>
     <div class="izgara">
-      <article class="kart" id="tedarikciler-liste"><a class="gorsel" href="/assets/kilavuz/tedarikciler.jpg"><img src="/assets/kilavuz/tedarikciler.jpg" alt="Tedarikçiler ekranı" loading="lazy"></a><div class="ic">
-        <h3>Tedarikçiler</h3>
-        <p class="ne">Tedarikçilerinizin rehberi: iletişim bilgileri ve ne sağladıkları (gıda, içecek, temizlik…).</p>
-        <p class="ipucu">Muhasebede gider girerken tedarikçiyi seçebilirsiniz.</p>
-        <p class="ornek"><b>Örnek:</b> "Manav Ali"yi Gıda kategorisinde, telefonu ve teslim günüyle (Salı-Cuma) kaydedersiniz; kimi ne zaman arayacağınız tek yerde durur.</p></div></article>
-      <article class="kart" id="tedarikci-dashboard"><a class="gorsel" href="/assets/kilavuz/tedarikci-dashboard.jpg"><img src="/assets/kilavuz/tedarikci-dashboard.jpg" alt="Tedarikçi Dashboard ekranı" loading="lazy"></a><div class="ic">
-        <h3>Tedarikçi Dashboard</h3>
-        <p class="ne">Aynı ürünü hangi tedarikçinin daha ucuza verdiğini karşılaştırırsınız.</p>
-        <ol><li>Ürün kodunu (SKU) yazıp "Karşılaştır"a basın.</li></ol>
-        <p class="ornek"><b>Örnek:</b> İki tedarikçiniz domatesi farklı fiyatlarla yüklediyse, domatesin kodunu yazıp hangisinin daha ucuz olduğunu ve teslim süresini yan yana görürsünüz.</p></div></article>
-      <article class="kart" id="tedarikci-listesi"><a class="gorsel" href="/assets/kilavuz/tedarikci-listesi.jpg"><img src="/assets/kilavuz/tedarikci-listesi.jpg" alt="Tedarikçi Listesi ekranı" loading="lazy"></a><div class="ic">
-        <h3>Tedarikçi Listesi</h3>
-        <p class="ne">Tedarikçileri şubenize bağlar, para birimini ve ödeme vadesini (ör. 30 gün) belirlersiniz.</p>
-        <p class="ornek"><b>Örnek:</b> Et tedarikçinizi şubenize "TRY, 30 gün vade" ile bağlarsınız; bu tedarikçi artık size fiyat yükleyebilir.</p></div></article>
-      <article class="kart" id="urun-talepleri"><a class="gorsel" href="/assets/kilavuz/urun-talepleri.jpg"><img src="/assets/kilavuz/urun-talepleri.jpg" alt="Ürün Talepleri ekranı" loading="lazy"></a><div class="ic">
-        <h3>Ürün Talepleri</h3>
-        <p class="ne">Tedarikçinize ürün talebi gönderir, notlarıyla birlikte takip edersiniz.</p>
-        <p class="ornek"><b>Örnek:</b> "Haftaya 20 kg dana kıyma lazım" diye talep açarsınız; tedarikçi kendi panelinden not düşer ve durumu günceller.</p></div></article>
-      <article class="kart" id="fiyat-karsilastirma"><div class="ic">
+      <article class="kart" id="tedarikciler-liste"><a class="gorsel" href="/assets/kilavuz/tedarikciler.jpg"><img src="/assets/kilavuz/tedarikciler.jpg" alt="Tedarikçilerim ekranı: tedarikçi kartları, Telegram bağlı ve panel etiketleri, WhatsApp düğmesi" loading="lazy"></a><div class="ic">
+        <span id="tedarikci-listesi"></span>
+        <h3>Tedarikçilerim</h3>
+        <p class="ne">Tedarikçilerinizin kartları: telefon, e-posta, adres, kategori ve notlar. Cep telefonu kayıtlıysa kartta <b>WhatsApp</b> düğmesi çıkar.</p>
+        <ol><li>"Yeni tedarikçi" ile firmayı ekleyin.</li><li>Kartın "…" menüsünden <b>Panel erişimi ver</b> ve <b>Telegram daveti</b> seçeneklerine ulaşırsınız.</li></ol>
+        <p class="ipucu">Kartta "Telegram bağlı" ve "Panel: kullanıcı adı" etiketleri, tedarikçinin bildirim aldığını ve kendi paneline girebildiğini gösterir. Muhasebede gider girerken de bu tedarikçileri seçebilirsiniz.</p>
+        <p class="ornek"><b>Örnek:</b> "Anadolu Et ve Tavuk"u Gıda kategorisinde, "Salı ve Cuma teslim" notuyla kaydedersiniz; kimi ne zaman arayacağınız tek yerde durur.</p></div></article>
+      <article class="kart" id="fiyat-al"><a class="gorsel" href="/assets/kilavuz/fiyat-al.jpg"><img src="/assets/kilavuz/fiyat-al.jpg" alt="Tedarikçiden fiyat al penceresi: ürün adı, birim, kategori ve haber verilecek tedarikçiler" loading="lazy"></a><div class="ic">
+        <h3>Tedarikçiden fiyat al</h3>
+        <p class="ne">Sipariş vermeden önce "bu ürün kaç para?" diye tedarikçilerinize sorarsınız. Bu bir sipariş değildir.</p>
+        <ol><li>Fiyat Karşılaştırma ekranında <b>Tedarikçiden fiyat al</b>'a basın.</li><li>Ürünü ve birimini yazın, haber verilecek tedarikçileri seçin.</li><li>Tedarikçiler ürünü kendi panellerindeki <b>Fiyatlarım</b> ekranında hazır görür, sadece fiyatı yazar.</li></ol>
+        <p class="ipucu">Telegram'ı bağlı tedarikçiye "Fiyat isteği" mesajı gider; mesajdaki <b>Fiyatı gir</b> düğmesi doğrudan Fiyatlarım ekranını açar. Aynı ürünü yeniden isterseniz kayıt çoğalmaz, hatırlatma gider.</p>
+        <p class="ornek"><b>Örnek:</b> "Dana kıyma, kg" için iki kasaptan fiyat istersiniz; ikisi de fiyat girince Fiyat Karşılaştırma'da yan yana görürsünüz.</p></div></article>
+      <article class="kart" id="fiyat-karsilastirma"><a class="gorsel" href="/assets/kilavuz/fiyat-karsilastirma.jpg"><img src="/assets/kilavuz/fiyat-karsilastirma.jpg" alt="Fiyat Karşılaştırma ekranı: ürünler ve tedarikçi fiyatları yan yana, en uygun fiyat yeşil" loading="lazy"></a><div class="ic">
+        <span id="tedarikci-dashboard"></span><span id="sube-tenant-yonetimi"></span>
         <h3>Fiyat Karşılaştırma</h3>
-        <p class="ne">Aynı ürünü sunan tedarikçilerin fiyatlarını karşılaştırın. Birim, ambalaj miktarı ve para birimi farklıysa önce aynı ölçüye çevirin.</p>
-        <p class="ornek"><b>Örnek</b> 5 kg için 750 TL ile 10 kg için 1.400 TL tekliflerini karşılaştırırken kilogram başına 150 TL ve 140 TL üzerinden değerlendirin.</p></div></article>
-      <article class="kart" id="sube-tenant-yonetimi"><div class="ic">
-        <h3>Şube/Tenant Yönetimi</h3>
-        <p class="ne">Yetkili kullanıcılar tedarikçi panelinde çalışacakları işletme ve şube kaydını buradan kontrol eder.</p>
-        <p class="ornek"><b>Örnek</b> İki şubeli bir işletmede tedarikçi bağlantısı kurmadan önce doğru şubeyi seçtiğinizi doğrulayın.</p></div></article>
+        <p class="ne">Tedarikçilerinizin güncel fiyatları ürün ürün yan yana durur; en uygun olan yeşil işaretlenir. Önceki fiyata göre artış ve düşüş yüzdeyle görünür.</p>
+        <ol><li>Ürün arayın, kategori seçin ya da "Sadece birden çok teklifi olanlar"ı açın.</li><li>Beğendiğiniz fiyatın altındaki <b>Talep et</b>'e basın; talep formu ürün, birim ve tedarikçiyle dolu açılır.</li></ol>
+        <p class="ipucu">Üstteki kartlar ürün sayısını, ortalama fiyat farkını ve fiyatı bekleyen ürünleri özetler. Ürünü listeden kaldırmak için satırdaki ✕ işaretine basın.</p>
+        <p class="ornek"><b>Örnek:</b> Dana kıyma bir kasapta 489,90 ₺, diğerinde 455,00 ₺ ise ikincisi "En uygun" olarak işaretlenir ve aradaki fark yüzde olarak yazar.</p></div></article>
+      <article class="kart" id="urun-talepleri"><a class="gorsel" href="/assets/kilavuz/urun-talepleri.jpg"><img src="/assets/kilavuz/urun-talepleri.jpg" alt="Ürün Talepleri ekranı: tahmini ve faturalı tutarlar, durum filtreleri, fatura kutusu" loading="lazy"></a><div class="ic">
+        <h3>Ürün Talepleri</h3>
+        <p class="ne">Tedarikçinize sipariş (talep) açar, durumunu ve yazışmasını takip edersiniz: Bekliyor, Onaylandı, Tamamlandı ya da İptal.</p>
+        <ol><li>"Yeni Talep Oluştur"da önce tedarikçiyi seçin; onun ürünleri fiyatlarıyla listelenir, birine dokunmanız yeterli.</li><li>Miktarı yazın (12,5 gibi küsuratlı da olur) ve gönderin.</li><li>Notlar bölümünden tedarikçiyle yazışın.</li></ol>
+        <p class="ipucu">Üstte durum filtreleri ve arama var. Tamamlanan ve iptal edilen talepler küçük görünür. İşi biten talebi <b>Arşivle</b> ile listeden kaldırırsınız; silinmez, "Arşiv"den geri alabilirsiniz. Tutarlar tedarikçinin güncel fiyatından <b>tahmini</b> hesaplanır.</p>
+        <p class="ornek"><b>Örnek:</b> "5 kg dana kıyma, sabah 9'dan önce lazım" diye talep açarsınız; tedarikçi "Yarın 08:30 teslim" diye yanıtlar ve talebi onaylar.</p></div></article>
+      <article class="kart" id="talep-fatura"><div class="ic">
+        <h3>Fatura ve kilit</h3>
+        <p class="ne">Onaylanan ya da tamamlanan talebe faturayı (PDF veya fotoğraf) ve tutarını eklersiniz; tedarikçi de kendi panelinden ekleyebilir. Fatura eklenince gider tahmini değil, <b>gerçek tutarla</b> hesaplanır.</p>
+        <ol><li>Talep kartında <b>Fatura ekle</b>'ye basın.</li><li>Dosyayı seçin; tutarı, fatura numarasını ve tarihini yazıp kaydedin.</li></ol>
+        <p class="ipucu">Talep <b>Tamamlandı</b> ve faturası yüklüyse kayıt kilitlenir: ne siz ne tedarikçi durumu ya da faturayı değiştirebilir, notlar açık kalır. Düzeltme gerekirse genel müdür "Düzeltme gerekiyor"dan gerekçe yazarak kilidi açar; gerekçe yazışmaya kaydedilir ve düzeltme kaydedilince talep yeniden kilitlenir.</p>
+        <p class="not">Yalnız PDF, JPG, PNG ve WEBP kabul edilir, en fazla 8 MB. Fotoğraflar güvenlik için yeniden işlenir; içinde komut ya da gömülü dosya bulunan PDF'ler reddedilir. Faturaları yalnız ilgili şube ve tedarikçi görebilir.</p></div></article>
+      <article class="kart" id="tedarikci-telegram"><div class="ic">
+        <h3>Telegram bildirimleri</h3>
+        <p class="ne">Tedarikçiniz, ona açtığınız talepleri, notlarınızı, durum değişikliklerini ve fiyat isteklerinizi Telegram'dan anında alır.</p>
+        <ol><li>Kartın "…" menüsünden <b>Telegram daveti</b>'ni seçin.</li><li>Hazır mesajı kopyalayıp tedarikçinize gönderin ya da QR kodu okutun.</li><li>Tedarikçi linke dokunup Telegram'da <b>Başlat</b>'a basınca bağlanır.</li></ol>
+        <p class="ipucu">Tedarikçi isterse kendi panelinin ana sayfasındaki <b>Telegram'ı bağla</b> düğmesini de kullanabilir. Davet linki 7 gün geçerlidir.</p>
+        <p class="not">Tedarikçi garson listesine eklenmez: sipariş, masa ya da garson mesajlarınızı görmez; yalnız kendisine açılan talepleri alır. Bir tedarikçi başka şubenin tedarikçisine gelen mesajları da göremez.</p></div></article>
     </div>
   </section>
 
   <section id="tedarikci-paneli">
     <h2>Tedarikçinize panel açma</h2>
-    <p class="alt">Tedarikçileriniz kendi hesaplarıyla girip fiyatlarını size kendileri iletir; telefonla fiyat sormanıza gerek kalmaz.</p>
+    <p class="alt">Tedarikçileriniz kendi hesaplarıyla girip fiyatlarını ve faturalarını size kendileri iletir; telefonla fiyat sormanıza gerek kalmaz.</p>
     <ol class="adimlar">
-      <li><b>Tedarikçiyi kaydedin</b><span>"Tedarikçi Listesi"nde "Yeni Tedarikçi Ekle" ile firmayı ekleyin ve şubenize bağlayın.</span></li>
-      <li><b>Hesap açın</b><span>"Kullanıcı Yönetimi"nde kullanıcı adı ve şifre belirleyin. Rol: <b>Tedarikçi</b>, TabServe Rolü: <b>SUPPLIER_USER</b>, TabServe Tedarikçi: firmanızı seçin.</span></li>
-      <li><b>Bilgileri iletin</b><span>Kullanıcı adını ve şifreyi tedarikçinize verin. Giriş adresi aynıdır: siparis.tabserve.com.tr/giris</span></li>
+      <li><b>Tedarikçiyi ekleyin</b><span>Tedarikçiler → Tedarikçilerim'de "Yeni tedarikçi" ile firmayı kaydedin.</span></li>
+      <li><b>Panel erişimi verin</b><span>Kartın "…" menüsünden <b>Panel erişimi ver</b>'i seçin, kullanıcı adı ve şifre belirleyin ("Güçlü şifre" düğmesi okunaklı bir şifre önerir). Rol, şube ve firma bağlantısı otomatik yapılır.</span></li>
+      <li><b>Bilgileri iletin</b><span>Pencerede çıkan hazır mesajı kopyalayıp tedarikçinize gönderin. Giriş adresi aynıdır: siparis.tabserve.com.tr/giris</span></li>
     </ol>
-    <div class="kutu" style="margin-top:14px">
-      <h3>Tedarikçi giriş yapınca neler görür?</h3>
-      <ul style="padding-left:18px;font-size:14.5px">
-        <li><b>Kendi paneli:</b> Bağlı olduğu işletmeler, ürün sayısı, bekleyen talepler. Sizin menünüzü, kasanızı ya da raporlarınızı <b>göremez</b>.</li>
-        <li><b>Ürünler:</b> Ürünlerini ekler, fiyatlarını günceller.</li>
-        <li><b>Fiyat yükleme:</b> Fiyat listesini tek seferde CSV dosyasıyla yükler.</li>
-        <li><b>Ürün talepleri:</b> Sizin açtığınız taleplere not düşer, durumunu günceller.</li>
-      </ul>
-      <p class="ornek" style="margin-top:10px"><b>Örnek CSV satırı:</b> SKU Kodu: DOM-001 · Ürün: Domates 10 kg · Birim: kg · Kategori: Sebze · Fiyat: 45,50 · Para birimi: TRY · Geçerlilik: 01.12.2026 - 31.12.2026. Tedarikçi bu satırı yükler; siz "Tedarikçi Dashboard"da DOM-001'i aratıp diğer tedarikçilerle karşılaştırırsınız.</p>
+    <p class="ipucu" style="margin-top:10px">Tedarikçi şifresini unutursa aynı menüden <b>Şifre / kullanıcı adı değiştir</b>'i, erişimi kapatmak için <b>Erişimi kaldır</b>'ı kullanırsınız.</p>
+    <div class="izgara" style="margin-top:14px">
+      <article class="kart" id="tedarikci-fiyatlarim"><a class="gorsel" href="/assets/kilavuz/tedarikci-fiyatlarim.jpg"><img src="/assets/kilavuz/tedarikci-fiyatlarim.jpg" alt="Tedarikçi panelinde Fiyatlarım ekranı: şubenin ürünleri hazır, yeni fiyat kutuları" loading="lazy"></a><div class="ic">
+        <h3>Tedarikçi ne görür?</h3>
+        <ul style="padding-left:18px;font-size:14.5px">
+          <li><b>Ana Sayfa:</b> bekleyen talepler, bağlı olduğu şubeler, son fiyatları ve Telegram bağlantısı.</li>
+          <li><b>Fiyatlarım:</b> şubenin aldığı ürünler hazır listelenir; tedarikçi sadece yeni fiyatı yazıp kaydeder. Excel'den kopyala-yapıştır ve dosyadan yükleme de vardır.</li>
+          <li><b>Ürün Talepleri:</b> kendisine açılan talepleri yanıtlar, durumunu günceller, fatura ekler.</li>
+        </ul>
+        <p class="not">Tedarikçi menünüzü, kasanızı, raporlarınızı ve başka tedarikçilerin fiyatlarını <b>göremez</b>.</p></div></article>
     </div>
   </section>
 
