@@ -142,17 +142,13 @@ table.takvim{width:100%;border-collapse:separate;border-spacing:0;background:#ff
 .tanim{max-width:780px;margin:0 auto;background:#fff;border-left:4px solid var(--accent2);border-radius:12px;padding:20px 24px;box-shadow:var(--shadow);font-size:16px}
 </style>
 <style>
-.depo{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
-.depo table{width:100%;border-collapse:collapse;font-size:14.5px}
-.depo th{background:#f3f5fa;color:var(--brand);font-family:'Oswald',sans-serif;font-weight:700;letter-spacing:.03em;font-size:13px;text-transform:uppercase;padding:12px 14px;text-align:left}
-.depo td{padding:12px 14px;border-top:1px solid var(--line)}
-.depo td.s{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.rz{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
-.rz.k{background:#ffedd5;color:#c2410c}.rz.a{background:#fef9c3;color:#854d0e}.rz.i{background:#dcfce7;color:#166534}
-.recete{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:stretch}@media(max-width:760px){.recete{grid-template-columns:1fr}}
-.recete .mcard h3{font-size:19px;color:var(--ink);margin-bottom:6px}
-.toplam{display:flex;justify-content:space-between;padding-top:12px;margin-top:6px;border-top:2px solid var(--ink);font-weight:700}
-.kar{font-family:'Oswald',sans-serif;font-size:44px;color:#19804f;line-height:1}
+.tanim{border:1px solid var(--line)!important;border-radius:16px}
+.ekran{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-lg);overflow:hidden}
+.ekran img{display:block;width:100%;height:auto}
+.ekran-ipucu{display:none;font-size:12.5px;color:var(--muted);text-align:center;margin-top:8px}
+@media(max-width:640px){.ekran.kaydir{overflow-x:auto;-webkit-overflow-scrolling:touch}.ekran.kaydir img{width:780px;max-width:none}.ekran-ipucu{display:block}}
+.kurallar{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.arti{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:860px){.arti{grid-template-columns:1fr 1fr}}@media(max-width:560px){.arti{grid-template-columns:1fr}}
 .akis4{grid-template-columns:repeat(4,1fr)}@media(max-width:860px){.akis4{grid-template-columns:1fr 1fr}}
 </style>
 <style>.ts-wm{text-transform:uppercase;letter-spacing:.02em;font-weight:700;white-space:nowrap}.ts-wm b{color:#234386;font-weight:700}.ts-wm i{font-style:normal;color:#ed7328}.logo img,.brand img{border-radius:50%!important}.logo img{width:36px!important;height:36px!important}</style>
@@ -190,30 +186,17 @@ table.takvim{width:100%;border-collapse:separate;border-spacing:0;background:#ff
   <span class="eyebrow">Malzeme deposu</span>
   <h2>Ne kadar kaldı, kaç gün yeter?</h2>
   <p class="lede">"Kaç gün yeter" son 7 günün satışından hesaplanır. Kritik seviyeye inen malzeme yöneticinin Telegram'ına bildirilir.</p>
-  <div class="depo"><table aria-label="Örnek malzeme deposu">
-    <thead><tr><th>Malzeme</th><th style="text-align:right">Mevcut</th><th>Durum</th><th style="text-align:right">Kaç gün yeter</th></tr></thead>
-    <tbody><tr><td><b>Dana kıyma</b></td><td class="s">3,4 kg</td><td><span class="rz k">Kritik</span></td><td class="s">2 gün</td></tr><tr><td><b>Kuzu kuşbaşı</b></td><td class="s">7,9 kg</td><td><span class="rz i">Yeterli</span></td><td class="s">6 gün</td></tr><tr><td><b>Lavaş</b></td><td class="s">46 adet</td><td><span class="rz a">Azalıyor</span></td><td class="s">3 gün</td></tr><tr><td><b>Tereyağı</b></td><td class="s">2,1 kg</td><td><span class="rz i">Yeterli</span></td><td class="s">9 gün</td></tr><tr><td><b>Ayran (200 ml)</b></td><td class="s">120 adet</td><td><span class="rz i">Yeterli</span></td><td class="s">11 gün</td></tr></tbody>
-  </table></div>
-  <p class="notu">Tablodaki isim ve rakamlar örnektir.</p>
+  <figure class="ekran kaydir"><img src="/assets/site/c_depo.webp" width="1200" height="500" loading="lazy" alt="TabServe Malzeme Deposu ekranı: malzemelerin mevcut miktarı, durumu, kaç gün yeteceği, birim maliyeti ve değeri"></figure>
+  <p class="ekran-ipucu">← Tabloyu yana kaydırın →</p>
+  <p class="notu">Panelden gerçek ekran; demo şubemizin örnek verileri.</p>
 </div></section>
 
 <section id="maliyet"><div class="wrap">
   <span class="eyebrow">Gerçek maliyet</span>
   <h2>Bir porsiyon size kaça mal oluyor?</h2>
   <p class="lede">Malzeme fiyatı değişince birim maliyeti güncellemeniz yeter; tüm reçetelerin maliyeti ve kâr oranı yeniden hesaplanır.</p>
-  <div class="recete">
-    <div class="mcard"><span class="etk" style="background:#eef2ff;color:#234386">Reçete · Adana Kebap</span>
-      <div class="urun"><div><b>Dana kıyma</b><small>180 g × 600 ₺/kg</small></div><span class="fiyat">108,00 ₺</span></div>
-      <div class="urun"><div><b>Lavaş</b><small>1 adet × 5 ₺</small></div><span class="fiyat">5,00 ₺</span></div>
-      <div class="urun"><div><b>Kuyruk yağı</b><small>20 g × 400 ₺/kg</small></div><span class="fiyat">8,00 ₺</span></div>
-      <div class="urun"><div><b>Közlenmiş biber, domates</b><small>150 g × 46,67 ₺/kg</small></div><span class="fiyat">7,00 ₺</span></div>
-      <div class="toplam"><span>Porsiyon maliyeti</span><span>128,00 ₺</span></div>
-    </div>
-    <div class="mcard sonra" style="display:flex;flex-direction:column;justify-content:center;text-align:center;gap:6px"><span class="etk" style="align-self:center">Satış 340 ₺</span>
-      <div class="kar">%62</div><b>kâr oranı</b>
-      <p style="color:var(--muted);font-size:14.5px">Maliyet, Stok &amp; Fiyat ekranında "uygula" ile ürünün maliyetine yazılır; kâr raporu gerçek rakamla çıkar.</p></div>
-  </div>
-  <p class="notu">Örnek hesap; fiyatlar temsilidir.</p>
+  <figure class="ekran"><img src="/assets/site/c_recete.webp" width="1200" height="276" loading="lazy" alt="Adana Kebap reçetesi: 180 g dana kıyma, 80 g domates, 1 lavaş, 10 g tereyağı; reçete maliyeti 120,40 TL, satış 320 TL, yüzde 62,4 kâr, depodaki malzemeyle 14 porsiyon yapılır"></figure>
+  <p class="notu">Panelden gerçek ekran; demo şubemizin örnek verileri. Adana Kebap: satış 320 ₺, reçete maliyeti 120,40 ₺, %62,4 kâr.</p>
 </div></section>
 
 <section><div class="wrap">
