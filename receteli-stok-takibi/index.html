@@ -104,7 +104,7 @@ table.takvim{width:100%;border-collapse:separate;border-spacing:0;background:#ff
 
 .arti{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .arti div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;font-size:14.5px;color:#333;box-shadow:var(--shadow)}
-.arti b{display:block;color:var(--brand);margin-bottom:3px}
+.arti b{display:block;color:var(--brand);margin-bottom:3px}.arti i{display:block;margin-top:8px;font-style:normal;font-size:12.5px;font-weight:600;color:#6b7280}
 
 .sss{max-width:780px;margin:0 auto;display:grid;gap:10px}
 .sss details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;box-shadow:var(--shadow)}
@@ -182,6 +182,13 @@ table.takvim{width:100%;border-collapse:separate;border-spacing:0;background:#ff
   <div class="akis akis4"><div><b>Malzemeyi tanıtın</b>Ad, birim (kg, lt, adet), elinizdeki miktar, kritik seviye ve birim maliyet.</div><div><b>Reçeteyi girin</b>Bir porsiyonda kaç gram, ml ya da adet kullanıldığını yazın.</div><div><b>Satış depoyu düşürür</b>QR menü, NFC ya da garson siparişi; kullanılan malzeme otomatik düşer.</div><div><b>Mal gelince ekleyin</b>Tedarikçi teslimatı tek tıkla depoya girer; fire ve sayım da kayda geçer.</div></div>
 </div></section>
 
+<section id="sekmeler"><div class="wrap">
+  <span class="eyebrow">Ekranda ne var?</span>
+  <h2>Kilerinizin dijital defteri, altı sekme</h2>
+  <p class="lede">Günlük işiniz yalnız ikisi: mal gelince "Mal kabul", ayda bir "Sayım". Diğer sekmeler bir kez kurulur ya da rapor okumak için açılır.</p>
+  <div class="arti"><div><b>Malzemeler</b>Kilerde ne var, ne kadar kaldı, kilosu kaç lira. Fiyatı eksik malzemeler tek kutuda toplanır; hepsini bir seferde girersiniz. <i>Her gün göz atın.</i></div><div><b>Reçeteler &amp; maliyet</b>Ürünün tarifi: 1 burger = 140 g kıyma + 1 ekmek + 1 cheddar. Maliyet ve kâr buradan çıkar. <i>Bir kez kurulur.</i></div><div><b>Mal kabul</b>Tedarikçiden gelen malı kilere ekleyin; tedarikçi teslimatı tek tıkla düşer. <i>Mal geldikçe.</i></div><div><b>Tüketim &amp; fire</b>Ne kullanıldı, ne çöpe gitti, ne kayıp; tutarıyla. <i>Haftada bir.</i></div><div><b>Hareketler</b>Kilere giren çıkan her kayıt: kim, ne zaman, ne kadar. Yanlış girişi "Geri al" ile düzeltirsiniz; kayıt silinmez. <i>Bir şey tutmadığında.</i></div><div><b>Ayarlar</b>Malzeme azalınca Telegram'dan haber, bitince menüde "Tükendi". Telegram'ınızı buradan tek tıkla bağlarsınız. <i>Bir kez.</i></div></div>
+</div></section>
+
 <section><div class="wrap">
   <span class="eyebrow">Malzeme deposu</span>
   <h2>Ne kadar kaldı, kaç gün yeter?</h2>
@@ -203,7 +210,7 @@ table.takvim{width:100%;border-collapse:separate;border-spacing:0;background:#ff
   <span class="eyebrow">Bağlantılı</span>
   <h2>Panelin geri kalanıyla tek sistem</h2>
   <p class="lede">Reçeteli stok ayrı bir program değil; siparişten tedarikçiye her ekranla konuşur.</p>
-  <div class="arti"><div><b>Siparişle</b>QR menü, NFC ve garson siparişleri malzemeyi düşürür; aynı sipariş iki kez düşülmez.</div><div><b>Tedarikçiyle</b>Azalan malzeme için talep tek dokunuşla açılır; teslim alınan mal depoya girer.</div><div><b>Stok &amp; Fiyat ile</b>Reçete maliyeti ürünün maliyetine aktarılır; ürün bazlı stok uyarıları da çalışmaya devam eder.</div><div><b>Telegram ile</b>Kritik malzeme yöneticinin telefonuna gelir, garson grubuna gitmez.</div><div><b>Menüyle (isteğe bağlı)</b>Malzemesi yetmeyen ürün müşteri menüsünde "Tükendi" görünür.</div><div><b>Sürdürülebilirlikle</b>Karbon ayak izi için girdiğiniz reçeteler tek tıkla malzeme reçetesine aktarılır.</div></div>
+  <div class="arti"><div><b>Siparişle</b>QR menü, NFC ve garson siparişleri malzemeyi düşürür; aynı sipariş iki kez düşülmez.</div><div><b>Tedarikçiyle</b>Azalan malzeme için talep tek dokunuşla açılır; teslim alınan mal depoya girer.</div><div><b>Günlük kârla</b>Kaydedilen maliyet panelin "Günlük Kâr" kutusuna, kâr raporuna (Excel, PDF) ve gün sonu Telegram raporuna yansır. Ciro aynı kalır, kâr gerçek maliyetle hesaplanır.</div><div><b>Stok &amp; Fiyat ile</b>Reçete maliyeti ürünün maliyetine aktarılır; ürün bazlı stok uyarıları da çalışmaya devam eder.</div><div><b>Telegram ile</b>Kritik malzeme yöneticinin telefonuna gelir, garson grubuna gitmez.</div><div><b>Menüyle (isteğe bağlı)</b>Malzemesi yetmeyen ürün müşteri menüsünde "Tükendi" görünür.</div><div><b>Sürdürülebilirlikle</b>Karbon ayak izi için girdiğiniz reçeteler tek tıkla malzeme reçetesine aktarılır.</div></div>
 </div></section>
 
 <section><div class="wrap">

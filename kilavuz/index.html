@@ -200,17 +200,27 @@ section > h2 .sayi{font-family:'Inter',sans-serif;font-size:12px;font-weight:700
         <p class="ornek"><b>Örnek:</b> Cheesecake stoğuna 12, uyarı limitine 3 yazarsınız. Her satışta stok düşer; 3'e inince panelde stok uyarısı çıkar, 0 olunca menüde "Tükendi" görünür ve sipariş alınmaz. Ayranı "bar" seçerseniz ayran siparişi mutfağa değil bar ekranına düşer.</p></div></article>
       <article class="kart" id="malzeme-deposu"><a class="gorsel" href="/assets/kilavuz/malzeme-deposu.jpg"><img src="/assets/kilavuz/malzeme-deposu.jpg" alt="Malzeme Deposu ekranı: malzemeler, mevcut miktar, durum, kaç gün yeteceği ve birim maliyet" loading="lazy"></a><div class="ic">
         <h3>Malzeme Deposu &amp; Reçete</h3>
-        <p class="ne">Ürün yerine malzemeyi takip edersiniz. Bir ürünün reçetesini bir kez girersiniz (ör. 1 burger = 180 g kıyma + 1 ekmek); her satışta malzemeler kendiliğinden düşer. Stok &amp; Fiyat'taki ürün stoğu eskisi gibi çalışmaya devam eder; ikisini birlikte ya da yalnız birini kullanabilirsiniz.</p>
+        <p class="ne"><b>Kilerinizin dijital defteri.</b> Ürünün tarifini (reçetesini) bir kez girersiniz: "1 burger = 140 g kıyma + 1 ekmek + 1 dilim cheddar". Sonra her satışta malzemeler kilerden kendiliğinden düşer, malzeme azalınca Telegram'ınıza haber gelir ve her ürünün size kaça mal olduğu, yani gerçek kârınız ortaya çıkar. Stok &amp; Fiyat'taki ürün stoğu eskisi gibi çalışmaya devam eder.</p>
+        <p style="margin:10px 0 4px;font-weight:600">Sayfadaki 6 sekme ne işe yarar?</p>
+        <ul style="padding-left:18px;font-size:14px;color:#3f3f3f">
+          <li><b>Malzemeler:</b> kilerde ne var, ne kadar kaldı, kilosu kaç lira. Her gün göz atın.</li>
+          <li><b>Reçeteler &amp; maliyet:</b> ürünlerin tarifi. Bir kez kurulur; tarif değişince düzeltilir. Maliyet ve kâr buradan çıkar.</li>
+          <li><b>Mal kabul:</b> tedarikçiden gelen malı kilere ekleyin; miktar artar. Mal geldikçe.</li>
+          <li><b>Tüketim &amp; fire:</b> ne kullanıldı, ne çöpe gitti, ne kayıp. Patronun haftalık raporu.</li>
+          <li><b>Hareketler:</b> kilere giren çıkan her kayıt (kim, ne zaman, ne kadar). Yanlış girilen fire, mal kabul ya da sayımı buradan <b>Geri al</b> ile düzeltin; kayıt silinmez, ters kayıt eklenir.</li>
+          <li><b>Ayarlar:</b> malzeme azalınca Telegram'dan haber ve malzemesi bitince menüde "Tükendi". Telegram'ınızı buradan tek tıkla bağlarsınız.</li>
+        </ul>
+        <p style="margin:10px 0 4px;font-weight:600">İlk kurulum (bir kez)</p>
         <ol>
-          <li>Sol menüden <b>Malzeme Deposu &amp; Reçete</b>'yi açın. <b>Malzemeler</b> sekmesinde malzemeyi birimiyle (kg, lt ya da adet), elinizdeki miktarla, kritik seviyesiyle ve birim maliyetiyle ekleyin.</li>
-          <li><b>Reçeteler &amp; maliyet</b> sekmesinde ürünü açıp bir porsiyonda kullanılan miktarı gram, ml ya da adet olarak yazın. Ürünün gerçek maliyeti, kâr oranı ve depodaki malzemeyle kaç porsiyon yapılabileceği hemen çıkar.</li>
-          <li>Tedarikçiden gelen mal: tedarikçi talebinde "Tamamlandı" dediğiniz ürün <b>Mal kabul</b> sekmesine düşer; malzemeyi seçip "Depoya ekle" deyin. Tedarikçi dışı alımları, bozulan malı (fire) ve sayım sonucunu malzeme satırının <b>⋯</b> menüsünden girin.</li>
-          <li><b>Ayarlar</b>'dan kritik malzeme bildirimini yöneticinin Telegram'ına açın. İsterseniz "malzemesi yetmeyen ürünü menüde Tükendi göster" ayarını da açın (önce mevcut miktarları girin).</li>
+          <li><b>Fiyatları girin.</b> Malzemeler sekmesinin üstündeki sarı kutuda fiyatı eksik bütün malzemeler alt alta gelir; kg, lt ya da adet fiyatını yazıp tek seferde kaydedin. Gram hesabını sistem yapar.</li>
+          <li><b>Elinizdekini sayın.</b> Her malzemenin <b>⋯</b> menüsünden <b>Sayım</b> ile mevcut miktarı yazın.</li>
+          <li><b>Maliyeti aktarın.</b> Stok &amp; Fiyat'ta ürünün altında "Reçete … ₺ · uygula" çıkar; uygula deyip Kaydet'e basın.</li>
         </ol>
-        <p class="ipucu"><b>Stok &amp; Fiyat ile:</b> Reçetesi olan ürünün maliyet kutusunun altında "Reçete: … ₺ · uygula" yazar. "Uygula" deyip kaydederseniz kâr raporları gerçek maliyetle hesaplanır.</p>
-        <p class="ipucu"><b>Tedarikçi ile:</b> Kritik ya da azalan malzemenin yanındaki sepet düğmesi, malzemenin adı ve birimi dolu olarak tedarikçi talep formunu açar. Sürdürülebilirlik için karbon reçetesi girdiyseniz "Karbon reçetelerinden aktar" ile tek tıkla reçeteye dönüşür.</p>
-        <p class="ipucu"><b>Tüketim &amp; fire:</b> Son 7 günde satışla ne kadar tüketildiğini, ne kadar fire ve sayım eksiği çıktığını ve bunun maliyetini gösterir. Kayıp oranı yüksekse porsiyonu, saklamayı ya da kayıt dışı kullanımı kontrol edin. İptal edilen siparişin malzemesi depoya geri eklenmez; gerekirse sayımla düzeltin.</p>
-        <p class="ornek"><b>Örnek:</b> Depoda 10 kg kıyma var, kritik seviye 2 kg. Burger reçetesi 180 g kıyma. 2 burger satılınca kıyma 9,64 kg olur. Kıyma 2 kg'ın altına inince yöneticinin Telegram'ına "Kritik malzeme: Dana kıyma" mesajı gelir. Kıyma kilosu 600 ₺ ise burgerin kıyma maliyeti 108 ₺'dir.</p></div></article>
+        <p class="ipucu"><b>Günlük işiniz yalnız ikisi:</b> mal gelince <b>⋯ → Mal kabul</b> (fiyat değiştiyse birim maliyeti de yazın), ayda bir <b>⋯ → Sayım</b>. Gerisini sistem yapar.</p>
+        <p class="ipucu"><b>Günlük kâr ve raporlar:</b> Stok &amp; Fiyat'ta kaydedilen maliyet; paneldeki "Günlük Kâr" kutusunu, Kâr Raporu'nu (Excel ve PDF dahil) ve Telegram gün sonu raporunu besler. Ciro değişmez, kâr gerçek maliyetle hesaplanır. Bir malzemenin fiyatı eksikse sistem yarım rakam göstermez, "malzeme fiyatı eksik" der.</p>
+        <p class="ipucu"><b>Tedarikçi ile:</b> Tedarikçi talebinde "Tamamlandı" dediğiniz ürün Mal kabul sekmesine düşer; malzemeyi seçip "Depoya ekle" deyin. Azalan malzemenin yanındaki sepet düğmesi tedarikçi talep formunu hazır açar.</p>
+        <p class="not">Satıştan gelen düşüşler geri alınmaz; iptal edilen siparişin malzemesi depoya kendiliğinden eklenmez, gerekirse sayımla düzeltin.</p>
+        <p class="ornek"><b>Örnek:</b> Kıyma 1.200 ₺/kg, burger reçetesi 140 g kıyma + ekmek + cheddar + sos. Sistem burgerin maliyetini 205,10 ₺ hesaplar; 590 ₺'ye satılan burgerden 384,90 ₺ kalır (%65). 3 burger satılınca kilerde 3 kg kıyma 2,58 kg olur; kıyma kritik seviyenin altına inince yöneticinin Telegram'ına "Kritik malzeme: Dana kıyma" mesajı gelir.</p></div></article>
       <article class="kart" id="surdurulebilirlik"><a class="gorsel" href="/assets/kilavuz/surdurulebilirlik.jpg"><img src="/assets/kilavuz/surdurulebilirlik.jpg" alt="Sürdürülebilirlik ekranı" loading="lazy"></a><div class="ic">
         <h3>Sürdürülebilirlik</h3>
         <p class="ne">Her ürününüzün karbon ayak izi, malzemelerine göre otomatik hesaplanır. Misafir bu bilgiyi ürün detayında görür.</p>
