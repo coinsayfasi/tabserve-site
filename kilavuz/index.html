@@ -161,6 +161,7 @@ section > h2 .sayi{font-family:'Inter',sans-serif;font-size:12px;font-weight:700
       <article class="kart" id="dashboard"><a class="gorsel" href="/assets/kilavuz/dashboard.jpg"><img src="/assets/kilavuz/dashboard.jpg" alt="Dashboard ekranı" loading="lazy"></a><div class="ic">
         <h3>Dashboard</h3>
         <p class="ne">Panele girince ilk gördüğünüz özet. Üstte dört kart: bugünkü ciro, kâr (marj ve maliyetle), sipariş sayısı ve ortalama teslim süresi; her kartta dünkü değer ve fark yazar. Kartların altındaki "Bu ay" şeridinde ayın cirosu, sipariş sayısı ve geçen aya göre değişim; en altta saatlik satış grafiği, ciroya göre en çok satan ürünler ve stok uyarıları.</p>
+        <p class="ipucu"><b>Bugün dikkat:</b> Bugün bakmanız gereken bir şey varsa sayfanın üstünde önem sırasıyla listelenir; yoksa "Bugün bakmanız gereken bir şey yok" yazar. Sağdaki okla listeyi gizleyebilirsiniz; yeni kritik bir durum çıkarsa liste kendiliğinden açılır.</p>
         <p class="ipucu">Yeşil rozet iyiye, kırmızı rozet kötüye gidişi gösterir. Teslim süresinde düşüş yeşildir, çünkü daha hızlı servis demektir.</p>
         <p class="ornek"><b>Örnek:</b> Bugün ciro 12.840 TL, dün 11.200 TL ise Ciro kartında yeşil "↑ %14,6" ve "Dün ₺11.200" yazar. Grafikte 12:00–14:00 sütunu en uzunsa öğle yoğunluğuna göre personel planlayabilirsiniz.</p></div></article>
       <article class="kart" id="siparis-loglari"><a class="gorsel" href="/assets/kilavuz/siparis-loglari.jpg"><img src="/assets/kilavuz/siparis-loglari.jpg" alt="Sipariş Logları ekranı" loading="lazy"></a><div class="ic">
@@ -219,6 +220,9 @@ section > h2 .sayi{font-family:'Inter',sans-serif;font-size:12px;font-weight:700
         <p class="ipucu"><b>Günlük işiniz yalnız ikisi:</b> mal gelince <b>⋯ → Mal kabul</b> (fiyat değiştiyse birim maliyeti de yazın), ayda bir <b>⋯ → Sayım</b>. Gerisini sistem yapar.</p>
         <p class="ipucu"><b>Günlük kâr ve raporlar:</b> Stok &amp; Fiyat'ta kaydedilen maliyet; paneldeki "Günlük Kâr" kutusunu, Kâr Raporu'nu (Excel ve PDF dahil) ve Telegram gün sonu raporunu besler. Ciro değişmez, kâr gerçek maliyetle hesaplanır. Bir malzemenin fiyatı eksikse sistem yarım rakam göstermez, "malzeme fiyatı eksik" der.</p>
         <p class="ipucu"><b>Tedarikçi ile:</b> Tedarikçi talebinde "Tamamlandı" dediğiniz ürün Mal kabul sekmesine düşer; malzemeyi seçip "Depoya ekle" deyin. Azalan malzemenin yanındaki sepet düğmesi tedarikçi talep formunu hazır açar.</p>
+        <p class="ipucu"><b>Koli, şişe, paket:</b> Malzemenin <b>⋯</b> menüsündeki "Ambalaj" bölümünde bir kez tanımlayın (ör. 1 koli = 30 adet). Mal kabulde "3 koli" yazınca depoya 90 adet girer, birim maliyet koli fiyatından hesaplanır.</p>
+        <p class="ipucu"><b>Hangi üründe ne kadar gidiyor?</b> Malzeme adının altındaki ürün sayısına dokunun: porsiyonda ne kadar kullanıldığını, eldeki stokla kaç porsiyon çıkacağını ve son 7 günde ne kadar gittiğini görürsünüz.</p>
+        <p class="ipucu"><b>Birimi yanlış mı?</b> Ayran kg olarak açıldıysa aynı menüdeki "Birimi yanlış mı?" ile adet'e çevirin; elde olanı ve porsiyon başına miktarı yeni birimle yazın. Bu işlemden önceki kayıtlar geri alınamaz.</p>
         <p class="not">Satıştan gelen düşüşler geri alınmaz; iptal edilen siparişin malzemesi depoya kendiliğinden eklenmez, gerekirse sayımla düzeltin.</p>
         <p class="ornek"><b>Örnek:</b> Kıyma 1.200 ₺/kg, burger reçetesi 140 g kıyma + ekmek + cheddar + sos. Sistem burgerin maliyetini 205,10 ₺ hesaplar; 590 ₺'ye satılan burgerden 384,90 ₺ kalır (%65). 3 burger satılınca kilerde 3 kg kıyma 2,58 kg olur; kıyma kritik seviyenin altına inince yöneticinin Telegram'ına "Kritik malzeme: Dana kıyma" mesajı gelir.</p></div></article>
       <article class="kart" id="surdurulebilirlik"><a class="gorsel" href="/assets/kilavuz/surdurulebilirlik.jpg"><img src="/assets/kilavuz/surdurulebilirlik.jpg" alt="Sürdürülebilirlik ekranı" loading="lazy"></a><div class="ic">
@@ -267,7 +271,7 @@ section > h2 .sayi{font-family:'Inter',sans-serif;font-size:12px;font-weight:700
       <article class="kart" id="anomaliler"><a class="gorsel" href="/assets/kilavuz/anomaliler.jpg"><img src="/assets/kilavuz/anomaliler.jpg" alt="Anomaliler ekranı" loading="lazy"></a><div class="ic">
         <h3>Anomaliler</h3>
         <p class="ne">Kasada beklenmeyen farklar ve olağandışı işlemler, önem sırasına göre listelenir.</p>
-        <ol><li>Her kaydı inceleyin, sonra "çözüldü" olarak işaretleyin.</li></ol>
+        <ol><li>Her kaydı inceleyin, sonra "çözüldü" olarak işaretleyin.</li><li>Birden çok kaydı birlikte kapatmak için kutularını işaretleyip kısa bir not yazın. Kayıtlar silinmez, notla saklanır.</li></ol>
         <p class="ornek"><b>Örnek:</b> Gece 01:30'da kasaya nakit işlem girilirse sistem bunu seviye 5 olarak işaretler; sabah ilk iş bunu kontrol edersiniz.</p></div></article>
       <article class="kart" id="kasiyer-raporu"><a class="gorsel" href="/assets/kilavuz/kasiyer-raporu.jpg"><img src="/assets/kilavuz/kasiyer-raporu.jpg" alt="Kasiyer Raporu ekranı" loading="lazy"></a><div class="ic">
         <h3>Kasiyer Raporu</h3>
