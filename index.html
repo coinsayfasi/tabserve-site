@@ -274,7 +274,7 @@ section{position:relative}
 .toolset a{border-radius:8px;background:#ffffff0d;padding:11px 14px;margin-bottom:5px;text-decoration:none;font-size:16px}
 .toolset a:after{content:"→";font-size:18px;color:#ffb27d}
 .toolset a:hover,.toolset a:focus-visible{background:#234386}
-.toolset a[hidden]{display:none}
+.toolset a[hidden]{display:none}.toolset .kz{margin:-4px 0 10px;color:#c9d4ee;font-size:14.5px;line-height:1.45}.toolset a .tx{display:flex;flex-direction:column;gap:2px;min-width:0}.toolset a .tx b{font-weight:600}.toolset a .tx small{color:#b9c6e4;font-size:13.5px;line-height:1.4;font-weight:400}
 #tool-status:not(:empty){margin-bottom:14px}
 @media(max-width:860px){
   .board{padding:34px 24px}.toolsets{display:block}.bill-demo{grid-template-columns:1fr}
@@ -692,74 +692,75 @@ footer{background:var(--navy-ink);color:#c9d4ee;padding:60px 0 26px;font-size:15
   <div class="wrap">
     <div class="board">
       <h2 class="sign" id="board-t">Panelde <em class="mark">neler var?</em></h2>
-      <p class="lead">Bir bölüm seçin. Her düğme sizi kılavuzdaki ilgili örneğe götürür. Panelde gördüğünüz seçenekler yetkinize göre değişir.</p>
+      <p class="lead">Altı başlık, tek panel. Her başlık işletmenin bir derdini çözer; bir maddeye dokunun, kılavuzda örneğiyle açılsın. Panelde gördüğünüz seçenekler yetkinize göre değişir.</p>
       <div class="find-tool">
-        <input type="search" id="panel-search" placeholder="Özellik ara" aria-label="Panelde özellik ara">
+        <input type="search" id="panel-search" placeholder="Ne arıyorsunuz? ör. hesap bölme, stok, kasa" aria-label="Panelde özellik ara">
         <a class="btn btn-primary" href="/kilavuz/">Panel Kılavuzu →</a>
       </div>
       <p id="tool-status" role="status"></p>
       <div class="toolsets">
         <div>
-        <details class="toolset"><summary>Siparişler <small>4</small></summary>
-          <a href="/kilavuz/#dashboard">Dashboard</a>
-          <a href="/kilavuz/#siparis-loglari">Sipariş Logları</a>
-          <a href="/kilavuz/#aktif-siparisler">Aktif Siparişler</a>
-          <a href="/kilavuz/#rezervasyonlar">Rezervasyonlar</a>
+        <details class="toolset" open><summary>Sipariş ve servis <small>9</small></summary>
+          <p class="kz">Sipariş saniyeler içinde mutfakta; kimse not kâğıdı aramaz, misafir garson beklemez.</p>
+          <a href="/kilavuz/#aktif-siparisler"><span class="tx"><b>Aktif Siparişler</b><small>Her kalemin durumu tek ekranda: hazırlanıyor, hazır, teslim edildi.</small></span></a>
+          <a href="/kilavuz/#mutfak-paneli"><span class="tx"><b>Mutfak Paneli</b><small>Yemek siparişleri mutfak ekranına, sırasıyla ve notuyla düşer.</small></span></a>
+          <a href="/kilavuz/#bar-paneli"><span class="tx"><b>Bar Paneli</b><small>İçecekler bara ayrı gider; mutfak ve bar birbirini beklemez.</small></span></a>
+          <a href="/kilavuz/#mutfak-tam-ekran"><span class="tx"><b>Mutfak ve Bar Tam Ekran</b><small>Mutfaktaki tablet ya da TV için büyük ekran; 8 dakikayı geçen sipariş sarıya, 15'i geçen kırmızıya döner.</small></span></a>
+          <a href="/kilavuz/#ortak-kontrol"><span class="tx"><b>Ortak Kontrol</b><small>Mutfak ve bar tek ekranda: kaç ürün bekliyor, en uzun bekleyen kaç dakikadır.</small></span></a>
+          <a href="/kilavuz/#telegram"><span class="tx"><b>Garson Telegram'ı</b><small>Yeni sipariş, garson çağırma ve hesap isteği garsonun telefonuna gelir.</small></span></a>
+          <a href="/kilavuz/#yazici-yonetimi"><span class="tx"><b>Yazıcı Yönetimi</b><small>Mevcut termal yazıcınızdan adisyon ve mutfak fişi çıkar.</small></span></a>
+          <a href="/kilavuz/#rezervasyonlar"><span class="tx"><b>Rezervasyonlar</b><small>Onaylandı, masada, tamamlandı; not ve kişi sayısıyla.</small></span></a>
+          <a href="/kilavuz/#siparis-loglari"><span class="tx"><b>Sipariş Logları</b><small>Kim, ne zaman, ne sipariş etti; her siparişin geçmişi.</small></span></a>
         </details>
-        <details class="toolset"><summary>Menü ve kampanya <small>7</small></summary>
-          <a href="/kilavuz/#menu-duzenle">Menü Düzenle</a>
-          <a href="/kilavuz/#stok-fiyat">Stok &amp; Fiyat</a>
-          <a href="/kilavuz/#malzeme-deposu">Malzeme Deposu &amp; Reçete</a>
-          <a href="/kilavuz/#surdurulebilirlik">Sürdürülebilirlik</a>
-          <a href="/kilavuz/#kampanya-banner">Kampanya Banner</a>
-          <a href="/kilavuz/#happy-hour">Happy Hour</a>
-          <a href="/kilavuz/#hava-onerileri">Hava Önerileri</a>
+        <details class="toolset"><summary>Hesap ve ödeme <small>6</small></summary>
+          <p class="kz">Hesap masada kapanır, bölüşülür; kasa gün sonunda kendiliğinden tutar.</p>
+          <a href="/kilavuz/#online-odeme"><span class="tx"><b>Masada ödeme ve hesap bölme</b><small>Misafir kartla öder; eşit bölüşür ya da herkes kendi ürününü seçer. Para doğrudan sizin hesabınıza.</small></span></a>
+          <a href="/kilavuz/#kasa-acilis"><span class="tx"><b>Kasa Açılış</b><small>Vardiya başında kasadaki para kayda girer.</small></span></a>
+          <a href="/kilavuz/#kasa-kapanis"><span class="tx"><b>Kasa Kapanış</b><small>Gün sonu kasadaki parayı sayıp yazarsınız; sistem olması gerekenle karşılaştırır, fark hemen çıkar.</small></span></a>
+          <a href="/kilavuz/#nakit-kontrol"><span class="tx"><b>Nakit Kontrol</b><small>Açık kasalar, bekleyen nakit ödemeler ve dikkat edilmesi gereken farklar.</small></span></a>
+          <a href="/kilavuz/#anomaliler"><span class="tx"><b>Anomaliler</b><small>Kasada beklenmeyen fark ve olağandışı işlem (ör. gece 01:30'da nakit) önem sırasıyla işaretlenir.</small></span></a>
+          <a href="/kilavuz/#kasiyer-raporu"><span class="tx"><b>Kasiyer Raporu</b><small>Her kasiyerin nakit işlemleri ve kapanışlarda fark verip vermediği.</small></span></a>
         </details>
-        <details class="toolset"><summary>Ekip <small>3</small></summary>
-          <a href="/kilavuz/#telegram">Telegram</a>
-          <a href="/kilavuz/#personel-performans">Personel Performans</a>
-          <a href="/kilavuz/#kullanici-yonetimi">Kullanıcı Yönetimi</a>
-        </details>
-        <details class="toolset"><summary>Tedarikçiler <small>7</small></summary>
-          <a href="/kilavuz/#tedarikciler-liste">Tedarikçilerim</a>
-          <a href="/kilavuz/#fiyat-al">Tedarikçiden fiyat al</a>
-          <a href="/kilavuz/#fiyat-karsilastirma">Fiyat Karşılaştırma</a>
-          <a href="/kilavuz/#urun-talepleri">Ürün Talepleri</a>
-          <a href="/kilavuz/#talep-fatura">Fatura ve kilit</a>
-          <a href="/kilavuz/#tedarikci-telegram">Telegram bildirimleri</a>
-          <a href="/kilavuz/#tedarikci-paneli">Tedarikçi paneli</a>
+        <details class="toolset"><summary>Ciro, kâr ve muhasebe <small>4</small></summary>
+          <p class="kz">Gün bitmeden ne kazandığınızı bilirsiniz; ay sonu hesap kâğıtla değil panelden.</p>
+          <a href="/kilavuz/#dashboard"><span class="tx"><b>Dashboard</b><small>Bugünkü ciro, kâr, sipariş sayısı ve teslim süresi; dünle karşılaştırmalı.</small></span></a>
+          <a href="/kilavuz/#gunluk-k-r"><span class="tx"><b>Günlük Kâr</b><small>Ürün ürün gerçek kâr; Excel ve PDF olarak indirilir.</small></span></a>
+          <a href="/kilavuz/#muhasebe"><span class="tx"><b>Muhasebe</b><small>Gelir, gider ve KDV; mali müşavirinize CSV olarak gider.</small></span></a>
+          <a href="/kilavuz/#personel-performans"><span class="tx"><b>Personel Performans</b><small>Kim kaç sipariş aldı, ne kadar sürede teslim etti, ne kadar ciro yaptı.</small></span></a>
         </details>
         </div><div>
-        <details class="toolset"><summary>Kasa ve finans <small>8</small></summary>
-          <a href="/kilavuz/#nakit-kontrol">Nakit Kontrol</a>
-          <a href="/kilavuz/#kasa-acilis">Kasa Açılış</a>
-          <a href="/kilavuz/#kasa-kapanis">Kasa Kapanış</a>
-          <a href="/kilavuz/#anomaliler">Anomaliler</a>
-          <a href="/kilavuz/#kasiyer-raporu">Kasiyer Raporu</a>
-          <a href="/kilavuz/#gunluk-k-r">Günlük Kâr</a>
-          <a href="/kilavuz/#muhasebe">Muhasebe</a>
-          <a href="/kilavuz/#online-odeme">Online Ödeme</a>
+        <details class="toolset"><summary>Menü ve satış artırma <small>8</small></summary>
+          <p class="kz">Menü kendisi satar: doğru saatte doğru ürünü, misafirin dilinde önerir.</p>
+          <a href="/kilavuz/#menu-duzenle"><span class="tx"><b>Menü Düzenle</b><small>Fotoğraf ve fiyat; içerik, alerjen ve tahmini kalori yapay zekâyla dolar, menü 4 dilde açılır.</small></span></a>
+          <a href="/kilavuz/#happy-hour"><span class="tx"><b>Happy Hour</b><small>Boş saatlerde otomatik indirim; saat bitince fiyat kendiliğinden döner.</small></span></a>
+          <a href="/kilavuz/#hava-onerileri"><span class="tx"><b>Hava Önerileri</b><small>Soğukta sıcak içecek, sıcakta limonata; havaya göre öneri.</small></span></a>
+          <a href="/kilavuz/#kampanya-banner"><span class="tx"><b>Kampanya Banner</b><small>Menünün üstünde kampanya duyurusu ya da anlaşmalı markanın reklamı.</small></span></a>
+          <a href="/kilavuz/#yorum-yonetimi"><span class="tx"><b>Yorum Yönetimi</b><small>Misafirin menüden bıraktığı puan ve yorumlar; tekrar eden şikâyeti erken görürsünüz.</small></span></a>
+          <a href="/kilavuz/#surdurulebilirlik"><span class="tx"><b>Sürdürülebilirlik</b><small>Her ürünün karbon ayak izi, misafirin ekranında.</small></span></a>
+          <a href="/kilavuz/#sosyal-medya"><span class="tx"><b>Sosyal Medya</b><small>Hesaplarınız menüde; 4-5 yıldız veren misafir Google yorum sayfanıza yönlendirilir.</small></span></a>
+          <a href="/kilavuz/#menuyu-onizle"><span class="tx"><b>Menüyü Önizle</b><small>Misafirin göreceği menüyü yayınlamadan önce görün.</small></span></a>
         </details>
-        <details class="toolset"><summary>Ekranlar ve yazıcı <small>8</small></summary>
-          <a href="/kilavuz/#mutfak-paneli">Mutfak Paneli</a>
-          <a href="/kilavuz/#bar-paneli">Bar Paneli</a>
-          <a href="/kilavuz/#mutfak-tam-ekran">Mutfak Tam Ekran</a>
-          <a href="/kilavuz/#bar-tam-ekran">Bar Tam Ekran</a>
-          <a href="/kilavuz/#ortak-kontrol">Ortak Kontrol</a>
-          <a href="/kilavuz/#yazici-yonetimi">Yazıcı Yönetimi</a>
-          <a href="/kilavuz/#print-agent-kurulumu">Print Agent Kurulumu</a>
-          <a href="/kilavuz/#menuyu-onizle">Menüyü Önizle</a>
+        <details class="toolset"><summary>Stok, maliyet ve tedarik <small>8</small></summary>
+          <p class="kz">Malzeme bitmeden haber alırsınız; her ürünün size kaça mal olduğunu bilirsiniz.</p>
+          <a href="/kilavuz/#stok-fiyat"><span class="tx"><b>Stok &amp; Fiyat</b><small>Fiyat, maliyet ve kâr marjı; azalan ürün uyarısı.</small></span></a>
+          <a href="/kilavuz/#malzeme-deposu"><span class="tx"><b>Malzeme Deposu &amp; Reçete</b><small>Reçeteyi bir kez girin; her satışta kıyma, ekmek, peynir kendiliğinden düşer.</small></span></a>
+          <a href="/kilavuz/#fiyat-karsilastirma"><span class="tx"><b>Fiyat Karşılaştırma</b><small>Tedarikçilerin güncel fiyatları yan yana; en uygunu yeşil.</small></span></a>
+          <a href="/kilavuz/#fiyat-al"><span class="tx"><b>Tedarikçiden fiyat al</b><small>Fiyatı tedarikçi kendi panelinden yazar; siz telefonla uğraşmazsınız.</small></span></a>
+          <a href="/kilavuz/#urun-talepleri"><span class="tx"><b>Ürün Talepleri</b><small>Azalan malzemeyi tek dokunuşla sipariş edin; teslim gelince depoya girer.</small></span></a>
+          <a href="/kilavuz/#tedarikciler-liste"><span class="tx"><b>Tedarikçilerim</b><small>Tüm tedarikçiler, kategorileri ve iletişim bilgileriyle.</small></span></a>
+          <a href="/kilavuz/#talep-fatura"><span class="tx"><b>Fatura ve kilit</b><small>Faturası eklenip tamamlanan talep kilitlenir; ne siz ne tedarikçi sonradan değiştirebilir.</small></span></a>
+          <a href="/kilavuz/#tedarikci-telegram"><span class="tx"><b>Telegram bildirimleri</b><small>Talep tedarikçinin, cevabı sizin Telegram'ınıza anında gelir.</small></span></a>
         </details>
-        <details class="toolset"><summary>Şube ve ayarlar <small>9</small></summary>
-          <a href="/kilavuz/#masa-qr-kartlari">Masa QR Kartları</a>
-          <a href="/kilavuz/#masa-qr-nfc">Masa QR &amp; NFC</a>
-          <a href="/kilavuz/#sube-profili">Şube Profili</a>
-          <a href="/kilavuz/#sube-yonetimi">Şube Yönetimi</a>
-          <a href="/kilavuz/#sube-haritasi">Şube Haritası</a>
-          <a href="/kilavuz/#sosyal-medya">Sosyal Medya</a>
-          <a href="/kilavuz/#lisans-yonetimi">Lisans Yönetimi</a>
-          <a href="/kilavuz/#recaptcha-guvenligi">reCAPTCHA Güvenliği</a>
-          <a href="/kilavuz/#yorum-yonetimi">Yorum Yönetimi</a>
+        <details class="toolset"><summary>Şube, ekip ve güvenlik <small>8</small></summary>
+          <p class="kz">Her şubeyi, her vardiyayı oradaymış gibi yönetirsiniz; herkes yalnız yetkisi kadarını görür.</p>
+          <a href="/kilavuz/#kullanici-yonetimi"><span class="tx"><b>Kullanıcı Yönetimi</b><small>Garson, kasiyer, şube yetkilisi; her rol kendi ekranını görür.</small></span></a>
+          <a href="/kilavuz/#sube-yonetimi"><span class="tx"><b>Şube Yönetimi</b><small>Şubelerin kayıt bilgileri; yeni şubeyi birlikte kurarız, her şubenin verisi ayrı tutulur.</small></span></a>
+          <a href="/kilavuz/#masa-qr-nfc"><span class="tx"><b>Masa QR &amp; NFC</b><small>Sipariş yalnız masadan: QR'ın fotoğrafını çeken evden sipariş veremez, PIN ister.</small></span></a>
+          <a href="/kilavuz/#masa-qr-kartlari"><span class="tx"><b>Masa QR Kartları</b><small>Logonuzla baskıya hazır masa kartları.</small></span></a>
+          <a href="/kilavuz/#sube-profili"><span class="tx"><b>Şube Profili</b><small>Logo, çalışma saatleri, adres; misafir menüde görür.</small></span></a>
+          <a href="/kilavuz/#sube-haritasi"><span class="tx"><b>Şube Haritası</b><small>Bütün şubelerinizin konumu haritada; yanlış adres hemen göze çarpar.</small></span></a>
+          <a href="/kilavuz/#recaptcha-guvenligi"><span class="tx"><b>reCAPTCHA Güvenliği</b><small>Giriş ekranı robot saldırılarına karşı korunur.</small></span></a>
+          <a href="/kilavuz/#lisans-yonetimi"><span class="tx"><b>Lisans Yönetimi</b><small>Lisansınızın bitiş tarihi ve kalan gün sayısı.</small></span></a>
         </details>
         </div>
       </div>
