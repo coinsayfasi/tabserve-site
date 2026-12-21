@@ -181,7 +181,7 @@ section > h2 .sayi{font-family:'Inter',sans-serif;font-size:12px;font-weight:700
   </section>
 
   <section id="menu">
-    <h2>Menü &amp; Kampanya <span class="sayi">6 bölüm</span></h2>
+    <h2>Menü &amp; Kampanya <span class="sayi">7 bölüm</span></h2>
     <p class="alt">Menünüzü, fiyatlarınızı ve kampanyalarınızı yönettiğiniz yer.</p>
     <div class="izgara">
       <article class="kart" id="menu-duzenle"><a class="gorsel" href="/assets/kilavuz/menu-duzenle.jpg"><img src="/assets/kilavuz/menu-duzenle.jpg" alt="Menü Düzenle ekranı" loading="lazy"></a><div class="ic">
@@ -197,6 +197,19 @@ section > h2 .sayi{font-family:'Inter',sans-serif;font-size:12px;font-weight:700
         <p class="ipucu"><b>Yasal zorunluluk:</b> Menüde her ürünün içeriği ve kalorisi gösterilmeli (aynı ilde 3+ şubesi olanlar için son tarih 31.12.2026). Eksik olan ürünler burada ve Dashboard'da kırmızı "Kalori eksik / İçerik eksik" uyarısıyla çıkar; "Sadece eksik bilgi" kutusuyla hepsini tek listede görüp tamamlayın.</p>
         <p class="ipucu">Stok bitince ürün menüde otomatik "Tükendi" görünür.</p>
         <p class="ornek"><b>Örnek:</b> Cheesecake stoğuna 12, uyarı limitine 3 yazarsınız. Her satışta stok düşer; 3'e inince panelde stok uyarısı çıkar, 0 olunca menüde "Tükendi" görünür ve sipariş alınmaz. Ayranı "bar" seçerseniz ayran siparişi mutfağa değil bar ekranına düşer.</p></div></article>
+      <article class="kart" id="malzeme-deposu"><div class="ic">
+        <h3>Malzeme Deposu &amp; Reçete</h3>
+        <p class="ne">Ürün yerine malzemeyi takip edersiniz. Bir ürünün reçetesini bir kez girersiniz (ör. 1 burger = 180 g kıyma + 1 ekmek); her satışta malzemeler kendiliğinden düşer. Stok &amp; Fiyat'taki ürün stoğu eskisi gibi çalışmaya devam eder; ikisini birlikte ya da yalnız birini kullanabilirsiniz.</p>
+        <ol>
+          <li>Sol menüden <b>Malzeme Deposu &amp; Reçete</b>'yi açın. <b>Malzemeler</b> sekmesinde malzemeyi birimiyle (kg, lt ya da adet), elinizdeki miktarla, kritik seviyesiyle ve birim maliyetiyle ekleyin.</li>
+          <li><b>Reçeteler &amp; maliyet</b> sekmesinde ürünü açıp bir porsiyonda kullanılan miktarı gram, ml ya da adet olarak yazın. Ürünün gerçek maliyeti, kâr oranı ve depodaki malzemeyle kaç porsiyon yapılabileceği hemen çıkar.</li>
+          <li>Tedarikçiden gelen mal: tedarikçi talebinde "Tamamlandı" dediğiniz ürün <b>Mal kabul</b> sekmesine düşer; malzemeyi seçip "Depoya ekle" deyin. Tedarikçi dışı alımları, bozulan malı (fire) ve sayım sonucunu malzeme satırının <b>⋯</b> menüsünden girin.</li>
+          <li><b>Ayarlar</b>'dan kritik malzeme bildirimini yöneticinin Telegram'ına açın. İsterseniz "malzemesi yetmeyen ürünü menüde Tükendi göster" ayarını da açın (önce mevcut miktarları girin).</li>
+        </ol>
+        <p class="ipucu"><b>Stok &amp; Fiyat ile:</b> Reçetesi olan ürünün maliyet kutusunun altında "Reçete: … ₺ · uygula" yazar. "Uygula" deyip kaydederseniz kâr raporları gerçek maliyetle hesaplanır.</p>
+        <p class="ipucu"><b>Tedarikçi ile:</b> Kritik ya da azalan malzemenin yanındaki sepet düğmesi, malzemenin adı ve birimi dolu olarak tedarikçi talep formunu açar. Sürdürülebilirlik için karbon reçetesi girdiyseniz "Karbon reçetelerinden aktar" ile tek tıkla reçeteye dönüşür.</p>
+        <p class="ipucu"><b>Tüketim &amp; fire:</b> Son 7 günde satışla ne kadar tüketildiğini, ne kadar fire ve sayım eksiği çıktığını ve bunun maliyetini gösterir. Kayıp oranı yüksekse porsiyonu, saklamayı ya da kayıt dışı kullanımı kontrol edin. İptal edilen siparişin malzemesi depoya geri eklenmez; gerekirse sayımla düzeltin.</p>
+        <p class="ornek"><b>Örnek:</b> Depoda 10 kg kıyma var, kritik seviye 2 kg. Burger reçetesi 180 g kıyma. 2 burger satılınca kıyma 9,64 kg olur. Kıyma 2 kg'ın altına inince yöneticinin Telegram'ına "Kritik malzeme: Dana kıyma" mesajı gelir. Kıyma kilosu 600 ₺ ise burgerin kıyma maliyeti 108 ₺'dir.</p></div></article>
       <article class="kart" id="surdurulebilirlik"><a class="gorsel" href="/assets/kilavuz/surdurulebilirlik.jpg"><img src="/assets/kilavuz/surdurulebilirlik.jpg" alt="Sürdürülebilirlik ekranı" loading="lazy"></a><div class="ic">
         <h3>Sürdürülebilirlik</h3>
         <p class="ne">Her ürününüzün karbon ayak izi, malzemelerine göre otomatik hesaplanır. Misafir bu bilgiyi ürün detayında görür.</p>
