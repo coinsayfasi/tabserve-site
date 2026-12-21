@@ -518,12 +518,13 @@ footer{background:var(--navy-ink);color:#c9d4ee;padding:60px 0 26px;font-size:15
   <div class="wrap">
     <div class="sec-head">
       <h2 class="sign" id="roles-t">Herkes kendi ekranında.</h2>
-      <p class="lead">Misafir siparişini verir, ekip hazırlığı takip eder, siz satışları görürsünüz.</p>
+      <p class="lead">Misafir siparişini verir, ekip hazırlığı takip eder, siz satışları görürsünüz, tedarikçiniz fiyatını kendisi yazar.</p>
     </div>
     <div class="shelf-tabs" role="tablist" aria-label="Rol seçin">
       <button role="tab" id="tab-g" aria-controls="sh-g" aria-selected="true">Misafir</button>
       <button role="tab" id="tab-k" aria-controls="sh-k" aria-selected="false" tabindex="-1">Mutfak ve garson</button>
       <button role="tab" id="tab-b" aria-controls="sh-b" aria-selected="false" tabindex="-1">Patron</button>
+      <button role="tab" id="tab-t" aria-controls="sh-t" aria-selected="false" tabindex="-1">Tedarikçi</button>
     </div>
 
     <div class="shelf" id="sh-g" role="tabpanel" aria-labelledby="tab-g">
@@ -578,6 +579,28 @@ footer{background:var(--navy-ink);color:#c9d4ee;padding:60px 0 26px;font-size:15
       <div class="stage stage-boss">
         <div class="tray s1"><span class="tag">Stok ve kâr marjı</span><div class="tray-in"><img src="/assets/site/c_stok.webp" width="1200" height="705" loading="lazy" alt="Stok ve fiyat ekranı: Mercimek Çorbası fiyat 120 ₺, maliyet 35 ₺, kâr marjı yüzde 70,8"></div></div>
         <div class="tray s2"><span class="tag">Giderler</span><div class="tray-in"><img src="/assets/site/muh_gider.webp" width="770" height="284" loading="lazy" alt="Son gider kayıtları: tedarikçi bazında malzeme ve fatura giderleri"></div></div>
+      </div>
+    </div>
+
+    <div class="shelf" id="sh-t" role="tabpanel" aria-labelledby="tab-t" hidden>
+      <div>
+        <h3>Tedarikçi de aynı sistemde.</h3>
+        <p class="lead">Kasap, manav, içecek bayi kendi paneline girer; telefonla fiyat sormak, sipariş yazdırmak biter.</p>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Kendi paneli:</b> kullanıcı adını ve şifresini siz açarsınız; sizin menünüzü, kasanızı ve diğer tedarikçileri görmez.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Fiyatını kendisi yazar:</b> ürün listeniz hazır gelir, yeni fiyatı yazıp kaydeder; siz karşılaştırmada anında görürsünüz.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Talep anında gelir:</b> ürün talebiniz tedarikçinin Telegram'ına düşer; durumu, notu ve faturayı panelden günceller.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Depoyla bağlı:</b> teslim edilen mal reçeteli stokta tek tıkla depoya girer.</span></li>
+        </ul>
+        <a href="/kilavuz/#tedarikci-paneli" class="btn btn-quiet">Tedarikçi paneli kılavuzu →</a>
+      </div>
+      <div class="stage stage-kitchen">
+        <div class="tray s1"><span class="tag">Tedarikçinin paneli</span><div class="tray-in"><img src="/assets/site/ted_portal.webp" width="1200" height="765" loading="lazy" alt="Tedarikçi paneli, Fiyatlarım ekranı: şubenin aldığı ürünler listeli, tedarikçi yeni fiyatı yazıp kaydediyor"></div></div>
+        <div class="tray s2"><span class="tag">Tedarikçinin telefonu</span><div class="tray-in tg">
+          <div class="tg-top"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6 12.6 1.2 11c-1-.3-1-1 .2-1.5l18.9-7.3c.9-.3 1.7.2 1.6 2.1z"/></svg></i><div><b>SmartGarson</b><small>Telegram · şimdi</small></div></div>
+          <b>Yeni ürün talebi</b> · Merkez Şube<br>Dana kıyma · 25 kg<br><span style="color:#5b6680">Not: Sabah 9'dan önce lazım</span>
+          <div class="tg-btns" style="grid-template-columns:1fr"><span class="on">Panelde aç</span></div>
+        </div></div>
       </div>
     </div>
   </div>
