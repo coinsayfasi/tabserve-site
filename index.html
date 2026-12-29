@@ -365,9 +365,13 @@ section{position:relative}
 .legal-links{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:30px}
 .legal-links a{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:900px){.signup{grid-template-columns:minmax(0,1fr);gap:24px}.form{padding:22px}.form .btn{padding:14px 15px}}
-.used-by{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;text-align:center}
-.used-by #used-by-t{font:700 13px/1 var(--body);text-transform:uppercase;letter-spacing:.06em;color:#aebadd}
-.used-by-card{font:700 20px/1 var(--sign);color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:10px 20px}
+.marquee-band{background:var(--navy-ink);overflow:hidden;padding:26px 0}
+.marquee-track{display:flex;width:max-content;animation:marquee 14s linear infinite}
+.marquee-band:hover .marquee-track{animation-play-state:paused}
+.marquee-group{display:flex;align-items:center;gap:56px;padding-right:56px}
+.marquee-track img{height:44px;width:44px;border-radius:10px;background:#fdf0d9}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
 /* ---------- footer ---------- */
 footer{background:var(--navy-ink);color:#c9d4ee;padding:60px 0 26px;font-size:15px}
 .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
@@ -886,10 +890,20 @@ footer{background:var(--navy-ink);color:#c9d4ee;padding:60px 0 26px;font-size:15
   </div>
 </section>
 
-<section class="sec band" style="padding:50px 0" aria-labelledby="used-by-t">
-  <div class="wrap used-by">
-    <p id="used-by-t">TabServe'i kullanıyor</p>
-    <span class="used-by-card">İmaret Kahvecisi</span>
+<section class="marquee-band" aria-label="TabServe kullanan işletmeler">
+  <div class="marquee-track">
+    <div class="marquee-group">
+      <img src="/assets/imaret-kahvecisi-logo.png" alt="İmaret Kahvecisi" width="44" height="44" loading="lazy">
+      <img src="/assets/imaret-kahvecisi-logo.png" alt="İmaret Kahvecisi" width="44" height="44" loading="lazy">
+      <img src="/assets/imaret-kahvecisi-logo.png" alt="İmaret Kahvecisi" width="44" height="44" loading="lazy">
+      <img src="/assets/imaret-kahvecisi-logo.png" alt="İmaret Kahvecisi" width="44" height="44" loading="lazy">
+    </div>
+    <div class="marquee-group" aria-hidden="true">
+      <img src="/assets/imaret-kahvecisi-logo.png" alt="" width="44" height="44" loading="lazy">
+      <img src="/assets/imaret-kahvecisi-logo.png" alt="" width="44" height="44" loading="lazy">
+      <img src="/assets/imaret-kahvecisi-logo.png" alt="" width="44" height="44" loading="lazy">
+      <img src="/assets/imaret-kahvecisi-logo.png" alt="" width="44" height="44" loading="lazy">
+    </div>
   </div>
 </section>
 </main>
