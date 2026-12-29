@@ -365,6 +365,9 @@ section{position:relative}
 .legal-links{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:30px}
 .legal-links a{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:900px){.signup{grid-template-columns:minmax(0,1fr);gap:24px}.form{padding:22px}.form .btn{padding:14px 15px}}
+.used-by{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;text-align:center}
+.used-by #used-by-t{font:700 13px/1 var(--body);text-transform:uppercase;letter-spacing:.06em;color:#aebadd}
+.used-by-card{font:700 20px/1 var(--sign);color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:10px 20px}
 /* ---------- footer ---------- */
 footer{background:var(--navy-ink);color:#c9d4ee;padding:60px 0 26px;font-size:15px}
 .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
@@ -882,6 +885,13 @@ footer{background:var(--navy-ink);color:#c9d4ee;padding:60px 0 26px;font-size:15
     </div>
   </div>
 </section>
+
+<section class="sec band" style="padding:50px 0" aria-labelledby="used-by-t">
+  <div class="wrap used-by">
+    <p id="used-by-t">TabServe'i kullanıyor</p>
+    <span class="used-by-card">İmaret Kahvecisi</span>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -903,7 +913,7 @@ footer{background:var(--navy-ink);color:#c9d4ee;padding:60px 0 26px;font-size:15
       </div>
     </div>
     <div class="legal-links"><b>Güvenlik ve yasal bilgiler</b><a href="/guvenlik.html">Bilgi güvenliği</a><a href="/kvkk.html">KVKK aydınlatma metni</a><a href="/basvuru.html">KVKK başvurusu</a><a href="/saklama.html">Saklama ve imha</a><a href="/odeme-iade.html">Ödeme, iptal ve iade</a></div>
-    <div class="foot-bottom"><span>© 2026 TabServe · Aycan Merve Güneş</span><span>TabServe ile çalışıyor: İmaret Kahvecisi</span></div>
+    <div class="foot-bottom"><span>© 2026 TabServe · Aycan Merve Güneş</span><span>Türkiye'de yapıldı</span></div>
   </div>
 </footer>
 
