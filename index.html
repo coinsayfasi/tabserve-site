@@ -191,6 +191,17 @@ section{position:relative}
 .pain article:last-child{border-right:0}
 .pain .was{font-size:15.5px;color:var(--orange-deep);font-weight:650;margin-bottom:14px}
 .pain h3{color:var(--navy-ink);margin-bottom:10px}
+/* heading names each pain in turn; the matching column lights up with it */
+.dert-w{display:grid}
+.dert-w em{grid-area:1/1;opacity:0;transform:translateY(.42em);transition:opacity .22s ease-out,transform .22s ease-out}
+.dert-w em.on{opacity:1;transform:none;transition:opacity .4s var(--ease) .16s,transform .55s var(--ease) .16s}
+.dert-w em.off{transform:translateY(-.42em)}
+.pain article{position:relative;transition:background-color .4s var(--ease)}
+.pain article::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--orange);transform:scaleX(0);transform-origin:left}
+.pain article.on{background:#fff8f3}
+.pain article.on::before{transform:none}
+.pain article.run::before{animation:dert-bar 2600ms linear both}
+@keyframes dert-bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .pain p{color:var(--ink-2);font-size:16px}
 @media(max-width:860px){.pain{grid-template-columns:1fr}.pain article{border-right:0;border-bottom:1px dashed var(--steel-2)}}
 
@@ -487,8 +498,8 @@ footer{background:var(--navy-ink);color:#c9d4ee;padding:60px 0 26px;font-size:15
 <section class="sec tiles" aria-labelledby="pain-t">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="sign" id="pain-t">İşletmenizi yavaşlatan <em class="mark">asıl dert ne?</em></h2>
-      <p class="lead">Yoğun saatte garson yetişemez, sipariş kulaktan dolma mutfağa gider, masa devri yavaşlar. TabServe bu üç derdi de masadan kasaya tek akışta çözer.</p>
+      <h2 class="sign dert" id="pain-t"><span class="sr">Yoğun saatte sipariş karışmasın, garson koşturmasın, stok şaşırtmasın.</span><span aria-hidden="true">Yoğun saatte <span class="dert-w"><em class="mark on">sipariş karışmasın.</em><em class="mark">garson koşturmasın.</em><em class="mark">stok şaşırtmasın.</em></span></span></h2>
+      <p class="lead">Garson yetişemez, sipariş kulaktan dolma mutfağa gider, masa devri yavaşlar. TabServe bu üç derdi de masadan kasaya tek akışta çözer.</p>
     </div>
     <div class="pain">
       <article>
@@ -989,6 +1000,21 @@ addEventListener('scroll',function(){var y=scrollY;nav.classList.toggle('scrolle
   var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
   document.querySelectorAll('[data-rv]').forEach(function(e){io.observe(e)});
   requestAnimationFrame(function(){requestAnimationFrame(function(){trays.classList.add('in');hero.querySelectorAll('[data-rv]').forEach(function(e){e.classList.add('in')})})});
+})();
+
+/* pain heading: runs through the three pains twice while in view, then rests;
+   pointing at a column shows its line */
+(function(){
+  var words=[].slice.call(document.querySelectorAll('.dert-w em')),cols=[].slice.call(document.querySelectorAll('.pain article')),at=0,left=6,timer=0;
+  if(words.length!==cols.length||!words.length)return;
+  function show(n,run){
+    words.forEach(function(w,i){w.classList.toggle('off',i===at&&n!==at);w.classList.toggle('on',i===n)});
+    cols.forEach(function(c,i){c.classList.toggle('on',i===n);c.classList.toggle('run',run&&i===n)});at=n}
+  function stop(){clearTimeout(timer);timer=0}
+  function step(){if(left<=0){timer=0;show(at,false);return}left--;timer=setTimeout(function(){show((at+1)%words.length,left>0);step()},2600)}
+  cols.forEach(function(c,i){c.addEventListener('pointerenter',function(e){if(e.pointerType!=='mouse')return;stop();left=0;show(i,false)})});
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)||/[?&]statik\b/.test(location.search)){show(0,false);return}
+  new IntersectionObserver(function(en){var v=en[0].isIntersecting;if(!v)stop();else if(!timer&&left>0){show(at,true);step()}},{threshold:.6}).observe(document.getElementById('pain-t'));
 })();
 
 /* role shelves */
