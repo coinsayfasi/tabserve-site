@@ -963,7 +963,7 @@ addEventListener('scroll',function(){var y=scrollY;nav.classList.toggle('scrolle
     slip.animate([{transform:'translateX(0) scale(.92)',opacity:0},{transform:'translateX(0) scale(1)',opacity:1,offset:.12},{transform:'translateX('+d+'px)',opacity:1,offset:.8},{transform:'translateX('+d+'px) translateY(-30px) scale(.9)',opacity:0}],{duration:1700,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'}).onfinish=done}
   function arrive(o){
     body.classList.add('out');
-    later(function(){render(o);setState(0);body.classList.remove('out');
+    later(function(){try{render(o)}catch(e){}setState(0);body.classList.remove('out');
       tk.animate([{boxShadow:'0 0 0 0 rgba(237,115,40,0)'},{boxShadow:'0 0 0 7px rgba(237,115,40,.4)'},{boxShadow:'0 0 0 0 rgba(237,115,40,0)'}],{duration:1000,easing:'ease-out'});
       $('tnew').animate([{transform:'scale(.6)',opacity:0},{transform:'scale(1.15)',opacity:1},{transform:'scale(1)'}],{duration:500,easing:'cubic-bezier(.34,1.56,.64,1)'})},350);
     later(function(){setState(1)},1900);
