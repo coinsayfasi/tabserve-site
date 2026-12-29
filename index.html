@@ -366,9 +366,9 @@ section{position:relative}
 .legal-links a{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:900px){.signup{grid-template-columns:minmax(0,1fr);gap:24px}.form{padding:22px}.form .btn{padding:14px 15px}}
 .marquee-band{background:var(--navy-ink);overflow:hidden;padding:26px 0}
-.marquee-track{display:flex;width:max-content;animation:marquee 14s linear infinite}
+.marquee-track{display:flex;width:max-content;animation:marquee 10s linear infinite}
 .marquee-band:hover .marquee-track{animation-play-state:paused}
-.marquee-group{display:flex;align-items:center;gap:56px;padding-right:56px}
+.marquee-group{display:flex;align-items:center;padding-right:100vw}
 .marquee-track img{height:44px;width:44px;border-radius:10px;background:#fdf0d9}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
@@ -894,14 +894,8 @@ footer{background:var(--navy-ink);color:#c9d4ee;padding:60px 0 26px;font-size:15
   <div class="marquee-track">
     <div class="marquee-group">
       <img src="/assets/imaret-kahvecisi-logo.png" alt="İmaret Kahvecisi" width="44" height="44" loading="lazy">
-      <img src="/assets/imaret-kahvecisi-logo.png" alt="İmaret Kahvecisi" width="44" height="44" loading="lazy">
-      <img src="/assets/imaret-kahvecisi-logo.png" alt="İmaret Kahvecisi" width="44" height="44" loading="lazy">
-      <img src="/assets/imaret-kahvecisi-logo.png" alt="İmaret Kahvecisi" width="44" height="44" loading="lazy">
     </div>
     <div class="marquee-group" aria-hidden="true">
-      <img src="/assets/imaret-kahvecisi-logo.png" alt="" width="44" height="44" loading="lazy">
-      <img src="/assets/imaret-kahvecisi-logo.png" alt="" width="44" height="44" loading="lazy">
-      <img src="/assets/imaret-kahvecisi-logo.png" alt="" width="44" height="44" loading="lazy">
       <img src="/assets/imaret-kahvecisi-logo.png" alt="" width="44" height="44" loading="lazy">
     </div>
   </div>
